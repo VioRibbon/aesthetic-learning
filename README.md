@@ -9,21 +9,21 @@ AI 时代，查答案的成本趋近于零，于是有人问：基础知识还�
 
 用。**基础知识是我们这个时代的下限。** AI 能替你检索、生成、执行，但判断对不对、问得出问不出好问题、看不看得懂它给的东西，靠的全是你脑子里已有的知识结构。下限决定你用 AI 的上限：基础越扎实，AI 放大的倍数越大；基础是空的，AI 给你什么你都只能照单全收。
 
-所以问题不是「学不学」，而是「怎么学得快、记得牢、还愿意学」。这个项目把学习心理学里被反复验证的方法——提取练习、间隔重复、双重编码——做进每一张卡，再把卡片做得好看：美观是顺带，秩序感和美感本身就能降低认知负荷、提高继续学下去的意愿。
+每张卡围绕一个基础问题展开。先看图、调参数或转动模型，再试着回答一道题，揭晓答案后对照讲解。图下的「查阅出处」能打开教材章节、研究论文或作品原文。
 
-说清楚：这个项目不是为了学美学。美观是学习期间的顺带——卡片做得好看，是为了降低认知负荷、让人愿意继续学；真正的主角始终是各学科的基础知识本身。
+## 按学科学习
 
-目标很简单：**提升学习效率，抬高下限。**
+现有 15 张卡，按学科和专题归类。首页优先展示生物、地理和物理。点「科学」可集中看前五个学科，也可以直接选学科。
 
-每张卡做三件事：
+| 学科 | 专题 | 从哪里读起 |
+|---|---|---|
+| 生物 | 植物形态 | [Biology 2e §30.4](https://openstax.org/books/biology-2e/pages/30-4-leaves) · 先辨认茎上的节，再看叶片的排列 |
+| 地理 | 地球运动 | [Astronomy 2e §4.2](https://openstax.org/books/astronomy-2e/pages/4-2-the-seasons) · 比较同一天不同纬度的昼长 |
+| 物理 | 几何光学、机械振动 | University Physics [第 3 卷 §1.5](https://openstax.org/books/university-physics-volume-3/pages/1-5-dispersion) 和 [第 1 卷 §15.4](https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums) |
+| 化学 | 分子结构 | [Organic Chemistry §1.6](https://openstax.org/books/organic-chemistry/pages/1-6-sp3-hybrid-orbitals-and-the-structure-of-methane) · 对照甲烷结构式与空间模型 |
+| 数学 | 数列与比例、立体几何 | [Contemporary Mathematics §13.1](https://openstax.org/books/contemporary-mathematics/pages/13-1-math-and-art) 和 [Discrete Mathematics §4.3](https://discrete.openmathbooks.org/preview/sec_planar.html) |
 
-1. **一幅图讲清一个概念** —— 看图解、调参数或转动模型，把文字和图像对应起来（双重编码）
-2. **一道提取练习题** —— 先回忆、再揭晓答案，而不是重读（提取练习）
-3. **一个顺带看美的提示** —— 顺手观察这张卡的色彩、构图与字体。不是学美学，是让好看成为继续学下去的理由
-
-标记「已掌握 / 还需复习」后，卡片按 **1 天 → 3 天 → 7 天 → 30 天** 的间隔回到复习队列（间隔重复），进度存在浏览器 `localStorage`，无账号、无服务器、无追踪。
-
-当前 15 张卡。首页优先展示生物、地理、物理、化学和数学，点「科学」可集中学习这些内容。其余卡片覆盖文学、历史、艺术、计算机和心理学。
+其余学科有文学、历史、艺术、计算机和心理学。例如，读活字印刷术时可以打开沈括《梦溪笔谈》卷十八，核对制字、排版和拆版的描述。
 
 ## 如何选择卡片形式
 
@@ -35,20 +35,11 @@ AI 时代，查答案的成本趋近于零，于是有人问：基础知识还�
 | 顺序或因果 | 时间线（规划中） | 历史事件的先后与联系 |
 | 地理分布 | 地图（规划中） | 气候带分布 |
 
-互动卡的知识依据见 OpenStax 的[单摆](https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums)、[色散](https://openstax.org/books/university-physics-volume-3/pages/1-5-dispersion)和[甲烷结构](https://openstax.org/books/organic-chemistry/pages/1-6-sp3-hybrid-orbitals-and-the-structure-of-methane)，以及[叶序与黄金角研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC4607949/)、[NASA 地球资料](https://science.nasa.gov/earth/facts/)和 [MathWorld 正多面体表](https://mathworld.wolfram.com/PlatonicSolid.html)。
+## 练习与复习
 
-向日葵花盘示意参考[小花的螺旋排列](https://pmc.ncbi.nlm.nih.gov/articles/PMC9974144/)。地球模型取[北半球冬至的光照方向](https://www.noaa.gov/education/news/share-your-solstice-sunset-with-noaa-education)，按 [FAO 日长公式](https://www.fao.org/4/X0490e/x0490e07.htm)估算昼长，忽略大气折射和太阳视半径。
+卡片先展示问题，点击后才显示答案，便于做[提取练习](https://psychnet.wustl.edu/memory/wp-content/uploads/2018/04/Roediger-Karpicke-2006_PsychSci.pdf)。连续标记「已掌握」，分别在 1、3、7、30 天后回到待复习列表，之后维持 30 天。标记「还需复习」立即进入列表，建议次日再看，间隔从头计算。
 
-## 学习心理学依据
-
-| 原理 | 经典来源 | 在卡片设计中的落点 |
-|---|---|---|
-| 提取练习 Retrieval Practice | Roediger & Karpicke (2006) | 每卡一道题，答案默认隐藏，必须先主动回忆再揭晓；重读被刻意排除 |
-| 间隔重复 Spacing Effect | Cepeda et al. (2006)；Ebbinghaus (1885) | 复习间隔 1/3/7/30 天递增；「还需复习」重置为 1 天；到期卡进入待复习队列 |
-| 双重编码 Dual Coding | Paivio (1971) | 每个概念同时给文字讲解与图示，言语与视觉两条通道互相锚定 |
-| 认知负荷 Cognitive Load | Sweller (1988) | 一卡一概念、一句本质、短讲解；图解只保留结构必需元素，颜色即编码且全程一致 |
-| 生成效应 Generation Effect | Slamecka & Graf (1978) | 意象卡、留白卡要求学习者自己补全意义；审美观察先提问、后给观察角度 |
-| 美观设计 Aesthetic Design | Dewey, *Art as Experience* (1934) | 美观是顺带、不是目的：秩序感与美感降低认知负荷、提高继续学习的意愿；每卡一个顺带看美的提示，指向可迁移的规则（补色张力、留白、网格对齐） |
+这些天数是本站的安排。[分散练习的研究综述](https://wixtedlab.ucsd.edu/publications/wixted/Cepeda_et_al_%282006%29.pdf)指出，合适的间隔与需要保持记忆的时间有关。进度只保存在当前浏览器的 `localStorage`。
 
 ## 运行
 
@@ -74,6 +65,10 @@ python3 -m http.server 8000
   id: "unique-slug",            // 英文小写连字符，全站唯一
   form: "diagram",              // 见上表，由 app.js 的 forms 注册表渲染
   subject: "物理",               // 学科标签（新学科会自动出现在筛选器）
+  topic: "几何光学",
+  sources: [
+    ["《University Physics》第 3 卷 1.5　色散", "https://openstax.org/books/university-physics-volume-3/pages/1-5-dispersion"]
+  ],
   accent: "#3a6ea5",            // 学科色，同学科保持一致
   title: "概念标题",
   essence: "一句话本质，不超过 30 字。",
@@ -91,10 +86,10 @@ python3 -m http.server 8000
 
 - 二维卡在 `app.js` 的 `experiments` 中按卡片 id 登记参照值、滑杆和绘图函数，三维卡在 `showModel` 中按 id 创建模型
 - 同一张卡切换观察对象时，问题、图示和讲解要一起切换。
-- **事实准确**优先于文采；数字、年份、人名请核对后再写
+- 先按教材或原典核对知识点，列出支持该卡内容的书名、章节和直达链接。图、讲解与答案中的数字需一致，标清近似条件、示例参数和示意图。
 - SVG 用简单几何与本站配色（墨色 `#2b2620`、纸色底、学科色点缀），不要贴图、不要渐变堆砌
 - 一卡只讲一个概念；讲不完就拆成两张
-- 审美观察要具体（「红与青绿 7:3 并置」），不要空话（「画面很美」）
+- 观察提示指向图中能直接比较的细节，例如红光和紫光从哪里开始分开。
 
 ## 路线图
 

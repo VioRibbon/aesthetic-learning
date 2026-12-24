@@ -515,6 +515,10 @@
     };
   }
 
+  function category(card) {
+    return '<p class="tag">' + esc(card.subject) + " · " + esc(card.topic) + "</p>";
+  }
+
   function renderGrid() {
     var list = catalog.filter(function (c) {
       return (subject === "全部" || (subject === "科学" ? science.includes(c.subject) : c.subject === subject)) &&
@@ -524,7 +528,7 @@
       return '<article class="card" data-id="' + c.id + '" style="--accent:' + c.accent + '">' +
         '<div class="art"></div>' +
         badge(c) +
-        '<p class="tag">' + esc(c.subject) + "</p>" +
+        category(c) +
         "<h2>" + esc(c.title) + "</h2>" +
         '<p class="essence">' + esc(c.essence) + "</p></article>";
     }).join("");
@@ -553,17 +557,20 @@
     view.hidden = false;
     view.innerHTML =
       '<article class="detail" style="--accent:' + card.accent + '">' +
-      '<div class="lead"><div><p class="tag">' + esc(card.subject) + "</p>" +
+      '<div class="lead"><div>' + category(card) +
       "<h2>" + esc(card.title) + "</h2>" +
       '<p class="essence">' + esc(card.prompt || card.essence) + '</p></div><div class="readout"></div></div>' +
       '<figure class="art"></figure>' +
-      '<section class="block"><h3>' + esc(card.heading || "讲解") + '</h3><p>' + esc(card.explain) + "</p></section>" +
+      '<section class="block"><h3>' + esc(card.heading || "讲解") + '</h3><p>' + esc(card.explain) + "</p>" +
+      '<details class="sources"><summary>查阅出处</summary>' +
+      card.sources.map(([name, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>`).join("") +
+      '</details></section>' +
       '<section class="block"><h3>提取练习</h3><p>' + esc(card.question) + "</p>" +
       '<button class="reveal">先想一想，再看答案</button>' +
       '<p class="answer" hidden>' + esc(card.answer) + "</p></section>" +
       '<section class="block"><h3>顺带看美</h3><p>' + esc(card.aesthetic) + "</p></section>" +
       '<section class="block"><h3>间隔复习</h3>' +
-      "<p>按 1 天 → 3 天 → 7 天 → 30 天的间隔回看这张卡。每次标记「已掌握」，下一次间隔自动拉长；标记「还需复习」，明天再见。</p>" +
+      "<p>连续标记「已掌握」，复习间隔逐步延长，最长 30 天。标记「还需复习」，卡片立即进入待复习列表，建议明天再看。</p>" +
       '<div class="timeline">' + INTERVALS.map(function (d) {
         return "<span>" + d + " 天后</span>";
       }).join("") + "</div></section>" +
@@ -573,7 +580,7 @@
       "</div>" +
       '<p class="mark-note">' + (r
         ? "上次标记：" + (r.mark === "known" ? "已掌握" : "还需复习") +
-          " · 下次复习：" + new Date(r.due).toLocaleDateString("zh-CN")
+          " · 建议复习日期：" + new Date(r.due).toLocaleDateString("zh-CN")
         : "尚未学习这张卡。读完、答完题，再标记。") + "</p>" +
       "</article>";
     forms[card.form](view.querySelector(".art"), card, true);

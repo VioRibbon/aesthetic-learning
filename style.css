@@ -97,6 +97,10 @@ h1{font:900 23px var(--serif);letter-spacing:3px}
 .block{max-width:760px;margin-top:30px;line-height:1.95}
 .block+.block{border-top:1px solid var(--line);padding-top:20px}
 .block h3{font:800 22px var(--serif);margin-bottom:10px}
+.sources{margin-top:12px;font-size:15px;color:var(--muted)}
+.sources summary{cursor:pointer;width:fit-content}
+.sources a{display:block;width:fit-content;padding:4px 0;color:color-mix(in srgb,var(--accent) 65%,var(--ink));text-underline-offset:4px}
+.sources a:hover,.sources summary:hover{color:var(--vermilion)}
 .reveal{
   font:inherit;cursor:pointer;margin-top:12px;padding:7px 22px;border-radius:999px;
   border:1px solid var(--ink);background:transparent;color:var(--ink);transition:all .18s;
