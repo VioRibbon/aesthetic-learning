@@ -9,7 +9,7 @@
   const science = ["生物", "地理", "物理", "化学", "数学"];
   const topics = science.flatMap(name => CARDS.filter(card => card.subject === name));
   const byId = new Map(CARDS.map(card => [card.id, card]));
-  const first = ["phyllotaxis", "earth", "dispersion", "moon"];
+  const first = ["wilt", "phyllotaxis", "earth", "dispersion", "moon"];
   const catalog = first.map(id => byId.get(id)).concat(
     topics.filter(card => !first.includes(card.id)), CARDS.filter(card => !science.includes(card.subject)));
   const homeTitle = document.title;
@@ -82,7 +82,6 @@
     phyllotaxis: { label: "发散角", unit: "°", min: 90, max: 180, step: .5, value: 137.5, reference: 120, draw: phyllotaxis }
   };
 
-  let leafAngle = experiments.phyllotaxis.value, illustrated = false;
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   function animate(art, update) {
     const button = document.createElement("button");
@@ -111,7 +110,6 @@
   function drawExperiment(art, card, detail) {
     if (!detail && card.svg) return forms.diagram(art, card);
     const {label, unit, min, max, step, value, reference, draw} = experiments[card.id];
-    if (art.classList.contains("specimen")) return previewLeaves(art);
     const pair = detail || draw === pendulum;
     art.classList.add(card.id);
     if (pair) art.classList.add("compare");
@@ -153,7 +151,6 @@
       <input id="parameter" type="range" min="${min}" max="${max}" step="${step}" value="${value}">
     </figcaption>`);
     const input = art.querySelector("input");
-    if (draw === phyllotaxis) input.value = leafAngle;
     const readout = $(".readout");
     let frame;
     if (draw === phyllotaxis) {
@@ -163,7 +160,8 @@
         flowers = this.selectedIndex === 1;
         $(".lead .essence").textContent = flowers ? card.flowerPrompt : card.prompt;
         $(".block h3").textContent = flowers ? card.flowerHeading : card.heading;
-        $(".block p").textContent = flowers ? card.flowerExplain : card.explain;
+        $(".block p").textContent = flowers ? card.flowerEssence : card.essence;
+        $(".deeper p").textContent = flowers ? card.flowerExplain : card.explain;
         input.oninput();
         if (!reducedMotion.matches) trace();
       };
@@ -180,13 +178,12 @@
         const phase = 2 * Math.floor(current / 90) + (current % 90 ? 1 : 0);
         readout.innerHTML = '<span class="phase">' + names[phase % 8] + '</span>';
       }
-      if (draw === pendulum) readout.innerHTML = `<i>T = 2π√(L/g)</i><strong>${period(current).toFixed(3)}</strong> 秒`;
+      if (draw === pendulum) readout.innerHTML = `<i>右边一个来回</i><strong>${period(current).toFixed(3)}</strong> 秒`;
       if (draw === phyllotaxis) {
-        leafAngle = current;
         // 以半度为单位，计算最少转几步才能转过整数圈。
         let a = 720, b = current * 2;
         while (b) [a, b] = [b, a % b];
-        readout.innerHTML = `<i>回到原方向</i><strong>${720 / a}</strong> 步`;
+        readout.innerHTML = `<i>右图共有</i><strong>${Math.min(flowers ? 180 : 13, 720 / a)}</strong> 个方向`;
       }
       if (draw === dispersion) {
         const spread = (refract(current, 5).out - refract(current, 0).out) / rad;
@@ -393,7 +390,7 @@
     line(ctx, "#ebe6ad", .8, 0, 0, 0, -90);
   }
 
-  function phyllotaxis(ctx, angle, {width, progress, flowers, detail, scale}) {
+  function phyllotaxis(ctx, angle, {width, progress, flowers, detail}) {
     const count = flowers ? 180 : 13;
     ctx.save();
     ctx.translate(width / 2, 100);
@@ -416,21 +413,10 @@
     }
     ctx.restore();
     if (!flowers) dot(ctx, width/2, 100, 2, "#8b8a39");
-    if (scale) {
-      ctx.save();
-      ctx.translate(width / 2, 100);
-      for (let i = 0; i <= 180; i += 2) {
-        line(ctx, i % 30 ? "#55665c80" : "#325b4e", .55, 0, -102, 0, i % 10 ? -104 : -108);
-        if (i < 180) ctx.rotate(2 * rad);
-      }
-      ctx.rotate((angle - 180) * rad);
-      dot(ctx, 0, -104, 2.4, red);
-      ctx.restore();
-    }
     if (detail && !flowers) {
       const sweep = angle * rad * Math.max(0, Math.min(1, count * progress - 1));
       ctx.beginPath();
-      ctx.arc(width / 2, 100, scale ? 99 : 69, -Math.PI / 2, sweep - Math.PI / 2);
+      ctx.arc(width / 2, 100, 69, -Math.PI / 2, sweep - Math.PI / 2);
       ctx.lineWidth = 3.5;
       ctx.strokeStyle = "#fffcf0";
       ctx.stroke();
@@ -498,7 +484,7 @@
       spatial.textContent = "空间模型";
       caption.before(spatial);
       spatial.append(canvas);
-      caption.textContent = "拖动右图比较键的方向。墨色为碳，赭色为氢。";
+      caption.textContent = "拖动右图，看看四个橙色的氢原子怎样围住中间的碳原子。";
       const s = Math.SQRT2;
       const atoms = [vec(-s, 1), vec(s, 1), vec(0, -1, s), vec(0, -1, -s)];
       ball(vec(0, 0), .26, 0x39302a);
@@ -644,90 +630,30 @@
     return '<p class="tag">' + esc(card.subject) + " · " + esc(card.topic) + "</p>";
   }
 
-  function feature(card) {
-    const {min, max, step} = experiments.phyllotaxis;
-    return `<section class="feature" style="--accent:${card.accent}">
-      <a class="card" data-id="${card.id}" href="#${card.id}">
-        ${badge(card)}${category(card)}
-        <h2>${esc(card.title)}</h2>
-        <p class="essence">相邻两片叶绕茎错开的角度叫发散角。<br>对比 120° 和 137.5°，叶片怎样错开？</p>
-        <span class="open">对照观察</span>
-      </a>
-      <div class="art specimen">
-        <canvas width="1200" height="900" aria-label="从茎顶俯看的叶片排列，红弧表示发散角"></canvas>
-        <div class="angle">
-          <label for="angle">发散角 <output></output></label>
-          <input id="angle" type="range" min="${min}" max="${max}" step="${step}" value="${leafAngle}">
-          <div>${[90,120,137.5,180].map(n => `<button value="${n}" style="left:${(n-min)/(max-min)*100}%">${n}°</button>`).join("")}</div>
-        </div>
-      </div>
-    </section>`;
-  }
-
-  function previewLeaves(art) {
-    const ctx = art.querySelector("canvas").getContext("2d");
-    const input = art.querySelector("input");
-    ctx.scale(4, 4);
-    let frame;
-    function paint(angle, progress = 1) {
-      ctx.clearRect(0, 0, 300, 225);
-      ctx.save();
-      ctx.translate(0, 12);
-      phyllotaxis(ctx, angle, {width:300, progress, detail:true, scale:true});
-      ctx.restore();
-    }
-    function transition(draw, duration) {
-      const start = performance.now();
-      function tick(now) {
-        if (!art.isConnected) return;
-        const t = Math.min(1, (now - start) / duration);
-        draw(t);
-        if (t < 1) frame = requestAnimationFrame(tick);
-      }
-      frame = requestAnimationFrame(tick);
-    }
-    function update(animate) {
-      cancelAnimationFrame(frame);
-      const from = leafAngle;
-      leafAngle = input.valueAsNumber;
-      input.style.setProperty("--progress", (leafAngle - input.min) / (input.max - input.min) * 100 + "%");
-      art.querySelector("output").textContent = leafAngle + "°";
-      if (animate && !reducedMotion.matches) {
-        transition(t => paint(from + (leafAngle - from) * t*t*(3 - 2*t)), 380);
-      } else paint(leafAngle);
-    }
-    input.oninput = () => update(false);
-    for (const button of art.querySelectorAll("button")) {
-      button.onclick = () => {
-        input.value = button.value;
-        update(true);
-      };
-    }
-    update(false);
-    if (!illustrated && !reducedMotion.matches) transition(t => paint(leafAngle, .22 + .78*t), 1050);
-    illustrated = true;
-  }
-
   function renderGrid() {
     const topic = $("#topic").value;
     const normalize = text => text.toLowerCase().replace(/为什么|怎么|如何|[，。、？?]/g, "");
     const terms = normalize($("#search").value).trim().split(/\s+/);
     const list = catalog.filter(c => {
       if (!inSubject(c) || (topic && topic !== c.topic) || (status !== "all" && statusOf(c) !== status)) return false;
-      const text = normalize([c.subject, c.topic, c.title, c.keywords, c.essence, c.explain, c.flowerExplain].join(" "));
+      const text = normalize([c.subject, c.topic, c.title, c.keywords, c.preview, c.prompt, c.essence, c.explain, c.flowerExplain].join(" "));
       return terms.every(word => text.includes(word));
     });
     const featured = !topic && !$("#search").value && status === "all" && subject === "全部";
     $("#grid").innerHTML = list.map(function (c) {
-      if (featured && c.id === "phyllotaxis") return feature(c);
+      if (featured && c.id === "wilt") return '<section class="stage"></section>';
       return '<a class="card" href="#' + c.id + '" data-id="' + c.id + '" style="--accent:' + c.accent + '">' +
         '<div class="art"></div>' +
         badge(c) +
         category(c) +
         "<h2>" + esc(c.title) + "</h2>" +
-        '<p class="essence">' + esc(c.essence) + "</p></a>";
+        '<p class="essence">' + esc(c.preview || c.prompt) + "</p></a>";
     }).join("");
-    document.querySelectorAll("#grid .art").forEach((art, i) => forms[list[i].form](art, list[i]));
+    document.querySelectorAll("#grid > .card").forEach(link => {
+      const card = byId.get(link.dataset.id);
+      forms[card.form](link.querySelector(".art"), card);
+    });
+    if (featured) showGarden($(".stage"), reducedMotion);
     $("#empty").hidden = list.length > 0;
     const due = CARDS.filter(c => statusOf(c) === "due").length;
     const known = CARDS.filter(c => statusOf(c) === "known").length;
@@ -757,19 +683,20 @@
       '<article class="detail" style="--accent:' + card.accent + '">' +
       '<div class="lead"><div>' + category(card) +
       "<h2>" + esc(card.title) + "</h2>" +
-      '<p class="essence">' + esc(card.prompt || card.essence) + '</p></div><div class="readout"></div></div>' +
+      '<p class="essence">' + esc(card.prompt) + '</p></div><div class="readout"></div></div>' +
       '<figure class="art"></figure>' +
-      '<div class="reading"><section class="block"><h3>' + esc(card.heading || "讲解") + '</h3><p>' + esc(card.explain) + "</p>" +
+      '<div class="reading"><section class="block"><h3>' + esc(card.heading || "原来是这样") + '</h3><p>' + esc(card.essence) + "</p>" +
+      '<details class="deeper"><summary>再往深处看</summary><p>' + esc(card.explain) + "</p></details>" +
       '<details class="sources"><summary>查阅出处</summary>' +
       card.sources.map(([name, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>`).join("") +
       '</details></section>' +
+      '<section class="block"><h3>想一想</h3><p>' + esc(card.question) + "</p>" +
+      (card.choices || ["查看答案"]).map(label => '<button class="reveal">' + esc(label) + '</button>').join("") +
+      '<p class="answer" role="status" hidden>' + esc(card.answer) + "</p></section>" +
       '<section class="block related"><h3>接着问</h3>' +
       card.related.map(id => `<a href="#${id}">${esc(byId.get(id).title)}</a>`).join("") + "</section>" +
-      '<section class="block"><h3>想一想</h3><p>' + esc(card.question) + "</p>" +
-      '<button class="reveal">查看答案</button>' +
-      '<p class="answer" hidden>' + esc(card.answer) + "</p></section>" +
       (card.aesthetic ? '<section class="block"><h3>读图提示</h3><p>' + esc(card.aesthetic) + "</p></section>" : "") +
-      '<section class="block practice"><h3>间隔复习</h3>' +
+      '<section class="block practice"><h3>下次再练</h3>' +
       "<p>连续标记已掌握，依次在 " + INTERVALS.join("、") + " 天后复习。还需复习的问题会立即加入复习列表。</p>" +
       '<div class="mark">' +
       '<button class="known-btn">已掌握</button><button class="review-btn">还需复习</button>' +
@@ -777,10 +704,17 @@
     forms[card.form](view.querySelector(".art"), card, true);
     window.scrollTo(0, 0);
 
-    view.querySelector(".reveal").onclick = function () {
-      view.querySelector(".answer").hidden = false;
-      this.hidden = true;
-    };
+    const options = view.querySelectorAll(".reveal");
+    const answer = view.querySelector(".answer");
+    options.forEach((button, i) => button.onclick = () => {
+      if (card.choices) {
+        const correct = i === card.correct;
+        options.forEach(other => other.ariaPressed = other === button);
+        answer.classList.toggle("correct", correct);
+        answer.textContent = correct ? "猜对了！" + card.answer : "再想想。" + card.hint;
+      } else button.hidden = true;
+      answer.hidden = false;
+    });
     function updateMark() {
       const record = state[card.id];
       for (const button of view.querySelectorAll(".mark button")) {
