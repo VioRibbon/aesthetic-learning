@@ -81,7 +81,7 @@
       '<section class="block"><h3>提取练习</h3><p>' + esc(card.question) + "</p>" +
       '<button class="reveal">先想一想，再看答案</button>' +
       '<p class="answer" hidden>' + esc(card.answer) + "</p></section>" +
-      '<section class="block"><h3>审美观察</h3><p>' + esc(card.aesthetic) + "</p></section>" +
+      '<section class="block"><h3>顺带看美</h3><p>' + esc(card.aesthetic) + "</p></section>" +
       '<section class="block"><h3>间隔复习</h3>' +
       "<p>按 1 天 → 3 天 → 7 天 → 30 天的间隔回看这张卡。每次标记「已掌握」，下一次间隔自动拉长；标记「还需复习」，明天再见。</p>" +
       '<div class="timeline">' + INTERVALS.map(function (d) {
