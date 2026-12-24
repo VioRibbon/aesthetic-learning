@@ -6,6 +6,7 @@
   var INTERVALS = [1, 3, 7, 30]; // 间隔重复:天
   var state = load();
   var subject = "全部", status = "all";
+  let closeModel;
 
   function load() {
     try { return JSON.parse(localStorage.getItem(KEY)) || {}; }
@@ -44,6 +45,349 @@
     }).join("");
   }
 
+  const forms = {
+    diagram(art, card) { art.innerHTML = card.svg; },
+    "interactive-2d": drawExperiment,
+    "scene-3d"(art, card, detail) {
+      art.innerHTML = card.svg;
+      if (detail) import("three").then(THREE => {
+        if (art.isConnected) showModel(THREE, art, card);
+      });
+    }
+  };
+
+  const rad = Math.PI / 180, ink = "#2b2620", red = "#b03a2e", blue = "#3a6ea5";
+  const experiments = {
+    pendulum: { label: "摆长", unit: " 米", min: .25, max: 1.25, step: .05, value: 1, draw: pendulum },
+    dispersion: { label: "入射角", unit: "°", min: 49, max: 72, step: 1, value: 52, draw: dispersion },
+    phyllotaxis: { label: "发散角", unit: "°", min: 90, max: 180, step: .5, value: 137.5, draw: phyllotaxis }
+  };
+
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  function animate(art, update) {
+    const button = document.createElement("button");
+    art.querySelector("figcaption").append(button);
+    let playing = !reducedMotion.matches;
+    let frame, last;
+    function tick(now) {
+      if (!art.isConnected) return;
+      update((now - last) / 1000);
+      last = now;
+      frame = requestAnimationFrame(tick);
+    }
+    function play(active) {
+      playing = active;
+      button.textContent = playing ? "暂停" : "播放";
+      last = performance.now();
+      if (playing) frame = requestAnimationFrame(tick);
+      else cancelAnimationFrame(frame);
+    }
+    button.onclick = () => play(!playing);
+    play(playing);
+    return () => play(false);
+  }
+
+  function drawExperiment(art, card, detail) {
+    const {label, unit, min, max, step, value, draw} = experiments[card.id];
+    art.innerHTML = '<canvas width="960" height="600"></canvas>';
+    const ctx = art.firstChild.getContext("2d");
+    ctx.scale(3, 3);
+    ctx.font = '14px "Microsoft YaHei", sans-serif';
+    ctx.lineCap = "round";
+    let current = value, time = 0, frame;
+    function paint() {
+      ctx.clearRect(0, 0, 320, 200);
+      ctx.fillStyle = ink;
+      draw(ctx, current, time);
+    }
+    if (!detail) return paint();
+    art.insertAdjacentHTML("beforeend", `<figcaption>
+      <label for="parameter">${label} <output></output></label>
+      <input id="parameter" type="range" min="${min}" max="${max}" step="${step}" value="${value}">
+    </figcaption>`);
+    const input = art.querySelector("input");
+    input.oninput = () => {
+      const target = input.valueAsNumber;
+      art.querySelector("output").textContent = target + unit;
+      time = 0;
+      cancelAnimationFrame(frame);
+      const start = current, then = performance.now();
+      function move(now) {
+        const t = Math.min(1, (now - then) / 200);
+        current = target + (start - target) * (1 - t) ** 3;
+        paint();
+        if (t < 1 && art.isConnected) frame = requestAnimationFrame(move);
+      }
+      if (draw === phyllotaxis && start !== target && !reducedMotion.matches) {
+        frame = requestAnimationFrame(move);
+      } else {
+        current = target;
+        paint();
+      }
+    };
+    input.oninput();
+    if (draw === pendulum) animate(art, dt => { time += dt; paint(); });
+  }
+
+  function dot(ctx, x, y, r, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+  function line(ctx, color, width, ...points) {
+    ctx.beginPath();
+    for (let i = 0; i < points.length; i += 2) ctx.lineTo(points[i], points[i + 1]);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke();
+  }
+
+  function pendulum(ctx, length, time) {
+    const period = 2 * Math.PI * Math.sqrt(length / 9.81);
+    const wave = t => Math.cos(2 * Math.PI * t / period);
+    const angle = 10 * rad * wave(time), r = length * 110;
+    const x = 50 + r * Math.sin(angle), y = 22 + r * Math.cos(angle);
+    ctx.fillText("摆角", 83, 99);
+    ctx.fillText("0", 116, 154);
+    ctx.fillText("3 秒", 277, 154);
+    ctx.fillText(`T = 2π√(L/g) ≈ ${period.toFixed(2)} 秒`, 117, 186);
+    for (let i = 17; i < 87; i += 8) line(ctx, "#837664", 1, i, 22, i + 5, 15);
+    line(ctx, ink, 2, 13, 22, 87, 22);
+    ctx.setLineDash([3, 4]);
+    line(ctx, "#837664", 1, 50, 22, 50, 174);
+    ctx.setLineDash([]);
+    line(ctx, ink, 1.6, 50, 22, x, y);
+    dot(ctx, 50, 22, 3, ink);
+    const shade = ctx.createRadialGradient(x - 4, y - 4, 1, x, y, 11);
+    shade.addColorStop(0, "#c6dce3");
+    shade.addColorStop(.55, blue);
+    shade.addColorStop(1, "#143852");
+    dot(ctx, x, y, 10, shade);
+    line(ctx, "#837664", 1, 120, 49, 120, 137, 120, 94, 300, 94);
+    const end = 120 + period * 60;
+    line(ctx, red, 1.2, 120, 43, 120, 37, end, 37, end, 43);
+    ctx.fillStyle = red;
+    ctx.fillText("一个周期", 120 + period * 30 - 28, 27);
+    const curve = [];
+    for (let i = 0; i <= 180; i++) curve.push(120 + i, 94 - 38 * wave(i / 60));
+    line(ctx, "#8b9ca1", 1.4, ...curve);
+    const t = time % period;
+    line(ctx, blue, 2.1, ...curve.slice(0, 2 * (1 + Math.floor(t * 60))));
+    dot(ctx, 120 + t * 60, 94 - 38 * wave(t), 4.5, blue);
+  }
+
+  function dispersion(ctx, angle) {
+    const normal = 30 * rad, slope = Math.sqrt(3);
+    const top = 78 - 37 * slope;
+    ctx.fillStyle = "#3a6ea51a";
+    line(ctx, ink, 1.5, 137, top, 220, top + 83 * slope, 54, top + 83 * slope, 137, top);
+    ctx.fill();
+    ctx.fillStyle = ink;
+    ctx.fillText("三棱镜", 116, 181);
+    ctx.fillText("白光", 13, 88);
+    ctx.setLineDash([4, 4]);
+    line(ctx, "#746553", 1, 22, 78 - 78 / slope, 136, 78 + 36 / slope);
+    ctx.setLineDash([]);
+    const start = 78 + 86 * Math.tan(angle * rad - normal);
+    line(ctx, ink, 4, 14, start, 100, 78);
+    line(ctx, "white", 2, 14, start, 100, 78);
+    ctx.beginPath();
+    ctx.arc(100, 78, 26, Math.PI + normal - angle * rad, Math.PI + normal);
+    ctx.strokeStyle = red;
+    ctx.stroke();
+    // 两次用斯涅尔定律。出射点是折射光线与右侧镜面的交点。
+    ["#bc3428", "#dd7324", "#d6a019", "#31805c", blue, "#734593"].forEach((color, i) => {
+      const n = 1.62 + .01 * i;
+      const a = Math.asin(Math.sin(angle * rad) / n);
+      const m = Math.tan(normal - a);
+      const x = 100 + 74 / (1 - m / slope), y = 78 + (x - 100) * m;
+      const out = Math.asin(n * Math.sin(2 * normal - a)) - normal;
+      const end = y + (300 - x) * Math.tan(out);
+      line(ctx, color, 1, 100, 78, x, y);
+      line(ctx, color, 2.8, x, y, 300, end);
+      ctx.fillStyle = color;
+      if (i === 0) ctx.fillText("红", 294, end - 9);
+      if (i === 5) ctx.fillText("紫", 294, end + 19);
+    });
+  }
+
+  function phyllotaxis(ctx, angle) {
+    for (let i = 179; i >= 0; i--) {
+      const a = i * angle * rad, r = 6.8 * Math.sqrt(i + 1);
+      dot(ctx, 160 + r * Math.sin(a), 100 - r * Math.cos(a), 4.6,
+        i < 2 ? red : `hsl(139 30% ${29 + i * .13}%)`);
+    }
+  }
+
+  function showModel(T, art, card) {
+    const renderer = new T.WebGLRenderer({ alpha: true, antialias: true });
+    const width = Math.min(art.clientWidth - 28, 560) * devicePixelRatio;
+    renderer.setSize(width, width * 5 / 8, false);
+    const canvas = renderer.domElement;
+    canvas.tabIndex = 0;
+    canvas.setAttribute("aria-label", card.title + "，拖动或按方向键旋转");
+    const caption = document.createElement("figcaption");
+    art.replaceChildren(canvas, caption);
+    const scene = new T.Scene(), model = new T.Group();
+    const camera = new T.OrthographicCamera(-2.4, 2.4, 1.5, -1.5, .1, 10);
+    camera.position.z = 5;
+    const light = new T.DirectionalLight(0xfff5da, 2.4);
+    light.position.set(-3, 5, 4);
+    scene.add(model, light, new T.HemisphereLight(0xfff8e7, 0xd8b993, 1.65));
+    const render = () => renderer.render(scene, camera);
+    const vec = (x, y, z = 0) => new T.Vector3(x, y, z);
+    const material = color => new T.MeshStandardMaterial({ color });
+    function ball(point, size, color) {
+      const mesh = new T.Mesh(new T.SphereGeometry(size, 36, 24), material(color));
+      mesh.position.copy(point);
+      model.add(mesh);
+      return mesh;
+    }
+    function rod(a, b, radius, color) {
+      const mesh = new T.Mesh(new T.CylinderGeometry(radius, radius, a.distanceTo(b), 12), material(color));
+      mesh.position.lerpVectors(a, b, .5);
+      mesh.quaternion.setFromUnitVectors(vec(0, 1), b.clone().sub(a).normalize());
+      model.add(mesh);
+    }
+    function dispose(group) {
+      group.traverse(obj => {
+        if (obj.geometry) {
+          obj.geometry.dispose();
+          obj.material.dispose();
+        }
+      });
+      group.clear();
+    }
+    closeModel = () => { dispose(scene); renderer.dispose(); };
+
+    function methane() {
+      caption.innerHTML = "拖动旋转 · 墨色为碳，赭色为氢 <output>H–C–H ≈ 109.5°</output>";
+      const s = Math.SQRT2;
+      const atoms = [vec(-s, 1), vec(s, 1), vec(0, -1, s), vec(0, -1, -s)];
+      ball(vec(0, 0), .26, 0x39302a);
+      atoms.forEach((p, i) => {
+        p.multiplyScalar(.68);
+        ball(p, .185, 0xd0824a);
+        rod(vec(0, 0), p, .042, 0x67554b);
+        for (const q of atoms.slice(0, i)) {
+          const edge = new T.Line(new T.BufferGeometry().setFromPoints([p, q]),
+            new T.LineDashedMaterial({ color: 0x976341, dashSize: .05, gapSize: .04 }));
+          model.add(edge.computeLineDistances());
+        }
+      });
+      const half = Math.atan(s);
+      model.add(new T.Mesh(new T.TorusGeometry(.49, .015, 8, 64, 2 * half),
+        new T.MeshBasicMaterial({ color: red })).rotateZ(Math.PI / 2 - half));
+      model.rotation.set(.24, -.46, 0);
+    }
+
+    function solids() {
+      const shapes = [
+        ["正四面体", T.TetrahedronGeometry, 3], ["正方体", T.BoxGeometry, 4],
+        ["正八面体", T.OctahedronGeometry, 3], ["正十二面体", T.DodecahedronGeometry, 5],
+        ["正二十面体", T.IcosahedronGeometry, 3]
+      ];
+      caption.innerHTML = `<select aria-label="拖动旋转，选择正多面体">${shapes.map(([name]) =>
+        `<option>${name}</option>`).join("")}</select><output></output>`;
+      const select = caption.querySelector("select");
+      select.selectedIndex = 1;
+      model.rotation.set(.42, -.62, 0);
+      select.onchange = () => {
+        dispose(model);
+        const [, Shape, sides] = shapes[select.selectedIndex];
+        const geometry = Shape === T.BoxGeometry ? new Shape(1.38, 1.38, 1.38) : new Shape(1.2);
+        model.add(new T.Mesh(geometry, material(0xe2aa48)));
+        const edges = new T.EdgesGeometry(geometry);
+        const positions = edges.attributes.position, points = new Map();
+        for (let i = 0; i < positions.count; i += 2) {
+          const a = vec().fromBufferAttribute(positions, i), b = vec().fromBufferAttribute(positions, i + 1);
+          rod(a, b, .013, 0x60421d);
+          for (const p of [a, b]) points.set(p.toArray().join(), p);
+        }
+        edges.dispose();
+        points.forEach(p => ball(p, .037, 0x4b2a19));
+        const v = points.size, e = positions.count / 2, f = 2 * e / sides;
+        caption.querySelector("output").textContent = `顶点 ${v} − 棱 ${e} + 面 ${f} = ${v - e + f}`;
+        render();
+      };
+      select.onchange();
+    }
+
+    function earth() {
+      caption.innerHTML = "<span>向右拖动自转 · 地轴倾角约 23.5°</span><output></output>";
+      const status = caption.querySelector("output");
+      // 物体坐标中的经纬线随球转，世界坐标中的晨昏线固定。
+      model.add(new T.Mesh(new T.SphereGeometry(1.13, 96, 64), new T.ShaderMaterial({
+        vertexShader: `varying vec3 local;
+          varying float sun;
+          void main() {
+            local = normal;
+            sun = -(modelMatrix * vec4(normal, 0.)).x;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+          }`,
+        fragmentShader: `varying vec3 local;
+          varying float sun;
+          void main() {
+            vec3 p = normalize(local);
+            vec2 grid = vec2(atan(p.x, p.z), asin(p.y)) * 6. / 3.14159265;
+            vec2 d = abs(fract(grid + .5) - .5) / fwidth(grid);
+            float day = smoothstep(-.008, .008, sun);
+            vec3 color = mix(vec3(.10,.21,.23), vec3(.55,.77,.69) + .21 * sun, day);
+            vec3 ink = mix(vec3(.39,.57,.53), vec3(.18,.39,.35), day);
+            color = mix(color, ink, 1. - smoothstep(.35, 1., min(d.x,d.y)));
+            if (abs(p.y) < .009) color = ink;
+            gl_FragColor = vec4(color, 1.);
+          }`
+      })));
+      const tilt = 23.5 * rad;
+      model.rotation.order = "ZYX";
+      model.rotation.z = -tilt;
+      rod(vec(0, -1.5), vec(0, 1.5), .018, red);
+      const axis = new T.Line(new T.BufferGeometry().setFromPoints([vec(0, -1.13), vec(0, 1.13)]),
+        new T.LineDashedMaterial({ color: red, dashSize: .06, gapSize: .04, depthTest: false }));
+      axis.rotation.z = -tilt;
+      axis.renderOrder = 1;
+      scene.add(axis.computeLineDistances());
+      for (let y of [-.5, 0, .5]) {
+        scene.add(new T.ArrowHelper(vec(1, 0), vec(-2.22, y), .85, 0xa35920, .16, .1));
+      }
+      const point = ball(vec(0, 0, 1.14), .064, red);
+      model.rotation.y = -.7;
+      function spin(delta) {
+        model.rotation.y += delta;
+        const pos = point.getWorldPosition(vec());
+        status.textContent = (pos.x < 0 ? "红点在白昼" : "红点在黑夜") + (pos.z < 0 ? "（背面）" : "");
+        render();
+      }
+      spin(0);
+      const pause = animate(art, dt => spin(dt * .4));
+      return delta => { pause(); spin(delta); };
+    }
+
+    let rotate = (x, y) => {
+      model.rotateOnWorldAxis(vec(0, 1), x);
+      model.rotateOnWorldAxis(vec(1, 0), y);
+      render();
+    };
+    if (card.id === "earth") rotate = earth();
+    if (card.id === "methane") methane();
+    if (card.id === "platonic-solids") solids();
+    render();
+    canvas.onpointerdown = start => {
+      canvas.setPointerCapture(start.pointerId);
+      canvas.onpointermove = e => {
+        rotate((e.clientX - start.clientX) * .012, (e.clientY - start.clientY) * .012);
+        start = e;
+      };
+    };
+    canvas.onlostpointercapture = () => { canvas.onpointermove = null; };
+    canvas.onkeydown = e => {
+      const step = {ArrowLeft: [-.2, 0], ArrowRight: [.2, 0], ArrowUp: [0, -.2], ArrowDown: [0, .2]}[e.key];
+      if (step) { e.preventDefault(); rotate(...step); }
+    };
+  }
+
   function renderGrid() {
     var list = CARDS.filter(function (c) {
       return (subject === "全部" || c.subject === subject) &&
@@ -51,12 +395,13 @@
     });
     $("#grid").innerHTML = list.map(function (c) {
       return '<article class="card" data-id="' + c.id + '" style="--accent:' + c.accent + '">' +
+        '<div class="art"></div>' +
         badge(c) +
-        '<div class="art">' + c.svg + "</div>" +
         '<p class="tag">' + esc(c.subject) + "</p>" +
         "<h2>" + esc(c.title) + "</h2>" +
         '<p class="essence">' + esc(c.essence) + "</p></article>";
     }).join("");
+    document.querySelectorAll("#grid .art").forEach((art, i) => forms[list[i].form](art, list[i]));
     $("#empty").hidden = list.length > 0;
     var due = CARDS.filter(function (c) { return statusOf(c) === "due"; }).length;
     var known = CARDS.filter(function (c) { return statusOf(c) === "known"; }).length;
@@ -64,7 +409,14 @@
       " · 已掌握 " + known + " · 进度保存在本机浏览器";
   }
 
+  function clearDetail() {
+    closeModel?.();
+    closeModel = null;
+    $("#detail-view").replaceChildren();
+  }
+
   function renderDetail(card) {
+    clearDetail();
     var r = state[card.id];
     var step = r ? Math.min(r.step || 0, INTERVALS.length - 1) : 0;
     $("#list-view").hidden = true;
@@ -76,7 +428,7 @@
       '<p class="tag">' + esc(card.subject) + "</p>" +
       "<h2>" + esc(card.title) + "</h2>" +
       '<p class="essence">' + esc(card.essence) + "</p>" +
-      '<div class="art">' + card.svg + "</div>" +
+      '<figure class="art"></figure>' +
       '<section class="block"><h3>讲解</h3><p>' + esc(card.explain) + "</p></section>" +
       '<section class="block"><h3>提取练习</h3><p>' + esc(card.question) + "</p>" +
       '<button class="reveal">先想一想，再看答案</button>' +
@@ -96,9 +448,11 @@
           " · 下次复习：" + new Date(r.due).toLocaleDateString("zh-CN")
         : "尚未学习这张卡。读完、答完题，再标记。") + "</p>" +
       "</article>";
+    forms[card.form](view.querySelector(".art"), card, true);
     window.scrollTo(0, 0);
 
     view.querySelector(".back").onclick = function () {
+      clearDetail();
       view.hidden = true;
       $("#list-view").hidden = false;
       renderGrid();

@@ -17,13 +17,25 @@ AI 时代，查答案的成本趋近于零，于是有人问：基础知识还�
 
 每张卡做三件事：
 
-1. **一幅图讲清一个概念** —— 手工 SVG 图解，不用图库照片（双重编码）
+1. **一幅图讲清一个概念** —— 看图解、调参数或转动模型，把文字和图像对应起来（双重编码）
 2. **一道提取练习题** —— 先回忆、再揭晓答案，而不是重读（提取练习）
 3. **一个顺带看美的提示** —— 顺手观察这张卡的色彩、构图与字体。不是学美学，是让好看成为继续学下去的理由
 
 标记「已掌握 / 还需复习」后，卡片按 **1 天 → 3 天 → 7 天 → 30 天** 的间隔回到复习队列（间隔重复），进度存在浏览器 `localStorage`，无账号、无服务器、无追踪。
 
-当前 12 张卡，覆盖数学、物理、生物、文学、历史、艺术、计算机、心理学。
+当前 15 张卡，覆盖数学、物理、生物、文学、历史、艺术、计算机、心理学、化学、地理。
+
+## 如何选择卡片形式
+
+| 要理解的关系 | 形式 | 例子 |
+|---|---|---|
+| 固定结构或对照 | 静态图解 `diagram` | 二进制位值 |
+| 参数关系 | 二维滑杆 `interactive-2d` | 单摆、光的色散、叶序 |
+| 空间结构 | 可拖动的三维模型 `scene-3d` | 分子的形状、地球自转与昼夜、正多面体 |
+| 顺序或因果 | 时间线（规划中） | 历史事件的先后与联系 |
+| 地理分布 | 地图（规划中） | 气候带分布 |
+
+互动卡的知识依据见 OpenStax 的[单摆](https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums)、[色散](https://openstax.org/books/university-physics-volume-3/pages/1-5-dispersion)和[甲烷结构](https://openstax.org/books/organic-chemistry/pages/1-6-sp3-hybrid-orbitals-and-the-structure-of-methane)，以及[叶序与黄金角研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC4607949/)、[NASA 地球资料](https://science.nasa.gov/earth/facts/)和 [MathWorld 正多面体表](https://mathworld.wolfram.com/PlatonicSolid.html)。
 
 ## 学习心理学依据
 
@@ -31,14 +43,14 @@ AI 时代，查答案的成本趋近于零，于是有人问：基础知识还�
 |---|---|---|
 | 提取练习 Retrieval Practice | Roediger & Karpicke (2006) | 每卡一道题，答案默认隐藏，必须先主动回忆再揭晓；重读被刻意排除 |
 | 间隔重复 Spacing Effect | Cepeda et al. (2006)；Ebbinghaus (1885) | 复习间隔 1/3/7/30 天递增；「还需复习」重置为 1 天；到期卡进入待复习队列 |
-| 双重编码 Dual Coding | Paivio (1971) | 每个概念同时给文字讲解与图解 SVG，言语与视觉两条通道互相锚定 |
+| 双重编码 Dual Coding | Paivio (1971) | 每个概念同时给文字讲解与图示，言语与视觉两条通道互相锚定 |
 | 认知负荷 Cognitive Load | Sweller (1988) | 一卡一概念、一句本质、短讲解；图解只保留结构必需元素，颜色即编码且全程一致 |
 | 生成效应 Generation Effect | Slamecka & Graf (1978) | 意象卡、留白卡要求学习者自己补全意义；审美观察先提问、后给观察角度 |
 | 美观设计 Aesthetic Design | Dewey, *Art as Experience* (1934) | 美观是顺带、不是目的：秩序感与美感降低认知负荷、提高继续学习的意愿；每卡一个顺带看美的提示，指向可迁移的规则（补色张力、留白、网格对齐） |
 
 ## 运行
 
-零构建、零依赖。任选其一：
+零构建，无需安装依赖。仅在打开三维卡片时通过 import map 从 CDN 加载 Three.js，需要联网并启用 WebGL 2。
 
 ```bash
 # 直接打开
@@ -58,11 +70,12 @@ python3 -m http.server 8000
 ```js
 {
   id: "unique-slug",            // 英文小写连字符，全站唯一
+  form: "diagram",              // 见上表，由 app.js 的 forms 注册表渲染
   subject: "物理",               // 学科标签（新学科会自动出现在筛选器）
   accent: "#3a6ea5",            // 学科色，同学科保持一致
   title: "概念标题",
   essence: "一句话本质，不超过 30 字。",
-  svg: `<svg viewBox="0 0 320 200">…</svg>`,  // 手工图解，必须真的画出概念结构；禁用外部图片
+  svg: `<svg viewBox="0 0 320 200">…</svg>`,  // 静态图解或三维预览，二维卡省略
   explain: "短讲解：是什么、为什么、一个关键例子。事实须可核查。",
   question: "提取练习题：能凭回忆作答，不要是原文填空。",
   answer: "答案 + 一句为什么。",
@@ -72,6 +85,7 @@ python3 -m http.server 8000
 
 贡献准则：
 
+- 二维卡在 `app.js` 的 `experiments` 中按卡片 id 登记滑杆和绘图函数，三维卡在 `showModel` 中按 id 创建模型
 - **事实准确**优先于文采；数字、年份、人名请核对后再写
 - SVG 用简单几何与本站配色（墨色 `#2b2620`、纸色底、学科色点缀），不要贴图、不要渐变堆砌
 - 一卡只讲一个概念；讲不完就拆成两张
@@ -79,7 +93,8 @@ python3 -m http.server 8000
 
 ## 路线图
 
-- [ ] 更多学科卡片（化学、地理、音乐、经济学……），目标 100 张
+- [ ] 时间线呈现顺序与因果，地图呈现地理分布
+- [ ] 更多学科卡片（音乐、经济学……），目标 100 张
 - [ ] 卡片难度分级与学科内学习路径
 - [ ] 复习到期提醒（可选、本地通知）
 - [ ] 打印版式：A6 卡片 PDF，一页四卡
