@@ -12,7 +12,7 @@ window.CARDS = [
   title: "黄金比例是怎么算出来的？", keywords: "黄金比例 φ ≈ 1.618",
   related: ["phyllotaxis", "platonic-solids"],
   prompt: "遮住下方图解里左边的大正方形，把剩下的长方形转个方向。它和原来的长方形有多像？",
-  essence: "两个长方形一个大、一个小，长边除以短边却得到同一个数。这个数约等于 1.618，叫黄金比例。",
+  essence: "剪去正方形，剩下的长方形比例不变，长边仍是短边的约 1.618 倍。",
   svg: `<svg viewBox="0 0 320 200"><g stroke="#2b2620" stroke-width="1.5"><rect x="30" y="20" width="258.885" height="160" fill="none"/><rect x="30" y="20" width="160" height="160" fill="#b8860b" fill-opacity=".14"/><rect x="190" y="20" width="98.885" height="98.885" fill="#b8860b" fill-opacity=".28"/></g><g text-anchor="middle" font-size="16" fill="#2b2620"><text x="110" y="107">1</text><text x="239" y="76">≈ 0.618</text></g></svg>`,
   explain: "设长段为 a、短段为 b。若 (a + b)/a = a/b，这个比值就是黄金比例 φ。把 (a + b)/a 写成 1 + b/a，就得到 φ = 1 + 1/φ。解方程 φ² − φ − 1 = 0，取正根，得到 (1 + √5)/2 ≈ 1.618。图中大正方形的边长是 1，右侧小正方形的边长约为 0.618。切去大正方形，余下的矩形转过 90°，长宽比仍是 φ。斐波那契数列 1、1、2、3、5、8……中，从第三项起，每项是前两项之和，后一项与前一项的比值逐渐趋近 φ。",
   question: "黄金矩形的短边长 10 厘米，长边大约是多少？",
@@ -32,7 +32,7 @@ window.CARDS = [
   related: ["sky", "refraction"],
   prompt: "一道白光穿过三棱镜，出来时变成了好几种颜色。把角度从 52° 调到 65°，红光和紫光离得更远了，还是更近了？",
   heading: "颜色是从哪儿来的？",
-  essence: "白光里本来就有不同颜色的光。光斜着进出玻璃时会转弯。在这块三棱镜里，紫光比红光偏得更多，各种颜色就分开了。对比图中的两束光，入射角从 52° 增大到 65° 时，红光和紫光的夹角反而变小了。",
+  essence: "白光里本来就有各种色光。穿过棱镜时，紫光比红光偏折得更多。",
   explain: "入射角是光线与入射面法线（虚线）的夹角。普通玻璃对紫光的折射率比对红光的大，所以进入玻璃时，紫光更靠近法线。光离开玻璃时再次折射，红光与紫光分得更开。这里用六条光线代表连续光谱，棱镜顶角为 60°，折射率取 1.62 到 1.67 的示例值。在滑杆范围内，入射角越大，两束出射光的夹角越小。",
   question: "假如各种颜色的光经过三棱镜时都转过一样的角度，还能分出彩色光带吗？",
   choices: ["能分开", "不能分开"], correct: 1,
@@ -50,7 +50,7 @@ window.CARDS = [
   related: ["echo", "earth"],
   prompt: "两架秋千，一长一短。同时轻轻放开，哪架先荡回起点？看下面的小球试一试。",
   heading: "怎样才算一个来回？",
-  essence: "从右边出发，摆到左边，再回到右边，才算一个来回。这个时间叫周期。轻轻摆动时，绳子越长，摆得越慢。把右边调到 1 米，它摆一个来回，左边正好摆两个。",
+  essence: "轻轻一摆，从右到左再回来就是一个周期。绳越长，周期越长。",
   explain: "摆球从最右端出发，经过最低点，摆到最左端，再回到最右端，才算一个周期。左边的摆长固定在 0.25 米。把右边调到 1 米，长摆走一个来回，短摆正好走两个。小角度下，理想单摆的周期近似为 T = 2π√(L/g)。L 是悬点到摆球质心的距离，图中取 g = 9.81 m/s²。",
   question: "想让摆钟走慢一点，你会怎么调？",
   choices: ["缩短摆长", "增加摆长"], correct: 1,
@@ -71,11 +71,11 @@ window.CARDS = [
   flowerTitle: "向日葵的小花怎样排成螺旋？",
   flowerPrompt: "把右边的角度从 120° 调到 137.5°，小花的排列有什么变化？",
   flowerHeading: "花盘上的螺旋是怎样排出来的？",
-  flowerEssence: "一个点代表一朵小花。每次转 120°，点就挤在三个方向上。调到 137.5°，点点错开，沿着它们看，能找到向两边旋转的螺旋。",
+  flowerEssence: "每次转 120°，小花挤成三列。换成 137.5°，小花错开了，能看出两组螺旋。",
   flowerExplain: "向日葵的花盘由许多小花组成。图中两边各用 180 个点代表 180 朵小花。左边每次转 120°，每三步就回到同一方向，许多点挤在一起。右边调到 137.5°，相邻的点错开，能看见向两个方向延伸的螺旋。这里用固定角度模拟排列，真实花盘的小花数目和间距会有变化。",
   prompt: "两株模型各有 13 片叶子。把右边调到 120°，叶子也会排成三列吗？",
   heading: "第四片叶子藏在哪儿？",
-  essence: "每长一片新叶，方向就转过一个角度。每次转 120°，三次正好转一圈，第四片就和第一片对齐了。试试 137.5°，这 13 片叶子就都错开了。",
+  essence: "每次转 120°，三步转完一圈，第四片叶就和第一片对齐了。",
   explain: "叶序是叶片在茎上的排列。先找到茎上长叶的地方，叫作节。每节两片叶相对叫对生，三片或更多围成一圈叫轮生。图里每节只有一片叶。相邻两片叶绕茎错开的角度叫发散角，用红弧标出。每次转 120°，三步就回到原方向。许多植物在茎尖形成新叶时，发散角接近黄金角。模型取 137.5°，恰好 144 步转完 55 圈。这是取近似值后的结果。",
   question: "每次只转 90°，从上面看会排成几列？",
   choices: ["三列", "四列", "六列"], correct: 1,
@@ -93,7 +93,7 @@ window.CARDS = [
   title: "怎样看出两句诗的对仗？", keywords: "诗句中的对仗",
   related: ["yixiang", "negative-space"],
   prompt: "读一读「明月松间照，清泉石上流」。上句的「明月」和下句哪两个字正好配成一对？",
-  essence: "明月对清泉，都是景物。松间对石上，都说地点。照对流，都写动作。上下两句在相同的位置上这样一一对应，就能读出对仗的工整。",
+  essence: "明月对清泉，松间对石上，照对流。景物、地点、动作都配成了对。",
   svg: `<svg viewBox="0 0 320 200"><g fill="#2b2620" text-anchor="middle" font-size="22"><text x="80" y="56">明月</text><text x="170" y="56">松间</text><text x="248" y="56">照</text><text x="80" y="133">清泉</text><text x="170" y="133">石上</text><text x="248" y="133">流</text><text x="160" y="178" font-size="14">王维《山居秋暝》</text></g><path d="M80 68v34m90-34v34m78-34v34" stroke="#8e44ad" stroke-dasharray="4 4"/></svg>`,
   explain: "王维《山居秋暝》里，「明月」对「清泉」，都写景物。「松间」对「石上」，都交代位置。「照」对「流」，都是动词。读这两句，既能看到月光穿过松林，也能想象泉水流过山石。",
   question: "把下句改成「清泉流石上」，原来哪两组对应关系变了？",
@@ -110,7 +110,7 @@ window.CARDS = [
   title: "诗里的明月为什么能寄托思念？", keywords: "诗里的明月意象",
   related: ["duizhang", "moon"],
   prompt: "假如好朋友搬去了很远的地方，今晚你们却同时看见月亮。再读读诗里的「共」字，你想到了谁？",
-  essence: "「天涯」说两个人相隔很远，「共此时」却把他们放在同一个月夜里。想到远方的人也许正望着这轮月亮，思念就有了画面。",
+  essence: "「天涯」写两个人离得远，「共」却让他们在同一刻望见了同一轮月亮。",
   svg: `<svg viewBox="0 0 320 200"><circle cx="238" cy="52" r="30" fill="#e9c46a"/><circle cx="238" cy="52" r="30" fill="none" stroke="#b8860b"/><path d="M0 158 Q80 138 160 154 T320 148 L320 200 L0 200 Z" fill="#3a6ea5" opacity=".25"/><path d="M0 168 Q90 152 180 164 T320 160" fill="none" stroke="#3a6ea5" stroke-width="2"/><g stroke="#2b2620" stroke-width="2" fill="none"><path d="M137 150 l14 -26 l14 26"/><path d="M151 124 v-18"/></g><path d="M40 60 q10 -8 20 0 q10 -8 20 0" stroke="#2b2620" fill="none" stroke-width="1.8"/><text x="30" y="105" font-size="15" fill="#2b2620" font-family="'Noto Serif SC','Songti SC',serif">海上生明月</text><text x="30" y="128" font-size="15" fill="#2b2620" font-family="'Noto Serif SC','Songti SC',serif">天涯共此时</text></svg>`,
   explain: "张九龄《望月怀远》开头写「海上生明月，天涯共此时」。第一句写眼前所见，第二句想到远方的人。结合诗题和后文的「竟夕起相思」，可以把明月读作寄托思念的意象。",
   question: "同样写月亮，为什么这里能读出思念远人的意味？",
@@ -126,7 +126,7 @@ window.CARDS = [
   title: "活字印刷的字是怎么复用的？", keywords: "活字印刷术",
   related: ["duizhang", "binary"],
   prompt: "刚印完「山上」，下一页要印「上山」。手里的「山」还要重新刻吗？",
-  essence: "毕昇把字一个个刻在胶泥上，烧硬后排成一版。印完可以拆开。下次要用哪个字，就把那枚活字找出来重新排。",
+  essence: "毕昇把每个字做成一枚活字。印完拆开，换个位置就能再用。",
   svg: `<svg viewBox="0 0 320 200">${["松","林","泉","水","明","月","春","山","上","下","日","光"].map((c,i)=>{const x=45+(i%6)*40,y=35+Math.floor(i/6)*62;const hot=i===7;return `<g transform="rotate(${(i%3-1)*3} ${x+17} ${y+17})"><rect x="${x}" y="${y}" width="34" height="34" rx="3" fill="${hot?"#b03a2e":"#f3e9d2"}" stroke="#a0522d" stroke-width="1.5"/><text x="${x+17}" y="${y+24}" font-size="19" text-anchor="middle" fill="${hot?"#fff":"#2b2620"}" font-family="'Noto Serif SC','Songti SC',serif">${c}</text></g>`}).join("")}<text x="160" text-anchor="middle" y="185" font-size="13" fill="#2b2620">北宋庆历年间 · 毕昇的胶泥活字</text></svg>`,
   explain: "沈括在《梦溪笔谈》里记载，北宋庆历年间，毕昇用胶泥刻字，一字一枚，用火烧硬。排印时，先把字排进铁框，靠加热后变软的黏合材料固定，再把字面压平。印完重新加热，就能把字取下来。",
   question: "同一个字可以反复使用，为什么还要为常用字多做几枚？",
@@ -142,7 +142,7 @@ window.CARDS = [
   title: "怎样在色相环上找互补色？", keywords: "色相环上的互补色",
   related: ["leaf-green", "negative-space"],
   prompt: "红花衬着绿叶，特别显眼。从色相环上的红色出发，穿过圆心一直走到对面，你碰到了什么颜色？",
-  essence: "在这张绘画用的色相环上，红色正对绿色，蓝色正对橙色。这样隔着圆心相对的两种颜色，叫互补色。",
+  essence: "在这个色相环上，隔着圆心正对的两种颜色叫互补色，比如红和绿。",
   svg: `<svg viewBox="0 0 320 200"><g>${["#d64541","#e05b31","#e88722","#eda935","#efce44","#97b543","#368154","#2a908d","#3a6ea5","#5b5ea6","#844d99","#b44278"].map((c,i)=>{const a1=(i*30-90)*Math.PI/180,a2=((i+1)*30-90)*Math.PI/180;return `<path d="M115 100 L${(115+72*Math.cos(a1)).toFixed(1)} ${(100+72*Math.sin(a1)).toFixed(1)} A72 72 0 0 1 ${(115+72*Math.cos(a2)).toFixed(1)} ${(100+72*Math.sin(a2)).toFixed(1)} Z" fill="${c}"/>`}).join("")}</g><line x1="134" y1="30" x2="96" y2="170" stroke="#2b2620" stroke-width="2" stroke-dasharray="5 4"/><circle cx="115" cy="100" r="30" fill="#faf5ea"/><rect x="218" y="48" width="72" height="44" fill="#d64541"/><rect x="218" y="92" width="72" height="44" fill="#368154"/><text x="230" y="162" font-size="13" fill="#2b2620">红 ↔ 绿</text><text x="115" text-anchor="middle" y="105" font-size="13" fill="#2b2620">色相环</text></svg>`,
   explain: "图中采用传统绘画的红、黄、蓝色相环。沿直径从红色穿过圆心，对面是绿色。同样的方法还能找到蓝与橙、黄与紫。换用其他色彩模型，互补关系也可能不同。",
   question: "把色相环分成十二等份，从蓝色开始，沿圆周走几格能找到补色？",
@@ -159,7 +159,7 @@ window.CARDS = [
   title: "画里的空白有什么用？", keywords: "留白：空也是形",
   related: ["yixiang", "complementary"],
   prompt: "用手遮住红日和山脊之间的天空。这幅画看起来还像原来那么开阔吗？",
-  essence: "山脊和红日之间虽然没有画上东西，空出来的地方却让我们看到了天空，也让红日和山拉开了距离。",
+  essence: "画家没画天空，红日和山脊之间的空白却让我们看见了辽阔的天。",
   svg: `<svg viewBox="0 0 320 200"><rect x="25" y="18" width="270" height="164" fill="#fdfaf2" stroke="#2b2620" stroke-width="1.5"/><path d="M25 150 Q90 118 150 138 T295 128 L295 182 L25 182 Z" fill="#2b2620" opacity=".82"/><circle cx="248" cy="58" r="17" fill="#b03a2e"/><path d="M52 66 q9 -7 18 0 q9 -7 18 0" stroke="#2b2620" fill="none" stroke-width="1.8"/><text x="42" y="46" font-size="14" fill="#2b2620" font-family="'Noto Serif SC','Songti SC',serif">空山新雨后</text></svg>`,
   explain: "看这幅图，山的轮廓、红日和飞鸟占据了画面的一部分。它们周围的区域叫负空间。顺着山脊向右看，山的上缘也是天空的下缘。画山的同时，天空的形状也就定了下来。",
   question: "如果把整条山脊往上移，红日的位置不动，它们之间的空白会怎样变化？",
@@ -175,7 +175,7 @@ window.CARDS = [
   title: "只用 0 和 1 怎么表示数字？", keywords: "二进制的位值",
   related: ["recursion", "golden-ratio"],
   prompt: "左边的灯亮，记作 1，右边的灯灭，记作 0。现在给你六盏灯，怎么用它们表示 45？",
-  essence: "从右往左，每个位置依次值 1、2、4、8、16、32。只把写着 1 的位置加起来，图里就是 32 + 8 + 4 + 1 = 45。这种写法叫二进制。",
+  essence: "亮灯的位置代表 32、8、4 和 1，加起来正好是 45。",
   svg: `<svg viewBox="0 0 320 200">${[1,0,1,1,0,1].map((b,i)=>{const x=38+i*42;return `<rect x="${x}" y="52" width="36" height="48" rx="4" fill="${b?"#2a7f7f":"#efe7d6"}" stroke="#2a7f7f" stroke-width="1.5"/><text x="${x+18}" y="84" font-size="24" text-anchor="middle" fill="${b?"#fff":"#2b2620"}" font-family="monospace">${b}</text><text x="${x+18}" y="122" font-size="13" text-anchor="middle" fill="#666">${2**(5-i)}</text>`}).join("")}<text x="160" text-anchor="middle" y="175" font-size="16" fill="#2b2620">101101₂ = 32+8+4+1 = 45</text><text x="160" text-anchor="middle" y="40" font-size="13" fill="#666">位值（2 的幂）</text></svg>`,
   explain: "二进制每一位只能写 0 或 1。从个位向左，位值依次是 1、2、4、8、16、32……读 101101₂ 时，只把数字为 1 的各位对应的位值相加，得到 32 + 8 + 4 + 1 = 45。",
   question: "从右数第二格原来是 0。把它换成 1，原来的 45 会变成多少？",
@@ -193,7 +193,7 @@ window.CARDS = [
   title: "怎么用递归画出一棵树？", keywords: "用递归画一棵树",
   related: ["binary", "phyllotaxis"],
   prompt: "用手遮住树干和一边的树枝。剩下的半棵树，看起来像不像一棵更小的树？",
-  essence: "先画一根树枝，再从末端画两根短一些的树枝。每根新枝都照这个办法继续分叉。程序让画树枝的步骤再次调用自己，就叫递归。记得规定画到哪一层停下。",
+  essence: "每根新枝都调用同一套分叉步骤，直到枝条够短就停。这就是递归。",
   svg: `<svg viewBox="0 0 320 200">${(()=>{let s="";const branch=(x,y,len,ang,d)=>{if(d===0)return;const x2=x+len*Math.cos(ang),y2=y+len*Math.sin(ang);s+=`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${d>3?"#5d4037":"#4a7c59"}" stroke-width="${(d*0.7).toFixed(1)}" stroke-linecap="round"/>`;branch(x2,y2,len*0.72,ang-0.42,d-1);branch(x2,y2,len*0.72,ang+0.42,d-1)};branch(160,188,52,-Math.PI/2,8);return s})()}</svg>`,
   explain: "递归指函数直接或间接地调用自己。画这棵树时，每画完一根枝条，就从末端向左右各画一棵更小的树。子枝长度取上一层的 72%，每次调用时剩余层数减一，减到零就停止。",
   question: "主干算第一层。第八层有多少根枝条？如果层数一直不减，会怎样？",
@@ -211,7 +211,7 @@ window.CARDS = [
   title: "为什么分开几次学更容易记住？", keywords: "遗忘曲线与间隔效应",
   related: ["recursion", "binary"],
   prompt: "周五要听写，只有半小时练习时间。一次练完，还是分几天、每次练一会儿？",
-  essence: "总时间一样，分开几次练习，通常能记得更久。图中的红点是复习的时刻。每隔一段时间，再试着回想一次。",
+  essence: "总时间一样，分几次练，每次先试着回想，通常能记得更久。",
   svg: `<svg viewBox="0 0 320 200"><line x1="42" y1="18" x2="42" y2="162" stroke="#2b2620" stroke-width="1.5"/><line x1="42" y1="162" x2="300" y2="162" stroke="#2b2620" stroke-width="1.5"/><path d="M92 118 Q121 146 300 152" fill="none" stroke="#736c61" stroke-width="2" stroke-dasharray="5 4"/><path d="M42 30 Q66 92 92 118 L92 34 Q128 96 158 116 L158 36 Q200 92 232 110 L232 38 Q272 84 300 98" fill="none" stroke="#b03a2e" stroke-width="2.5"/><g fill="#b03a2e"><circle cx="92" cy="118" r="4"/><circle cx="158" cy="116" r="4"/><circle cx="232" cy="110" r="4"/></g><g font-size="12" fill="#2b2620"><text x="77" y="181">复习</text><text x="145" y="181">复习</text><text x="220" y="181">复习</text><text x="274" y="181">时间</text><text x="8" y="34">记忆</text><text x="8" y="50">保持</text><text x="244" y="35">分散复习</text><text x="245" y="127" fill="#665d51">不复习</text></g></svg>`,
   explain: "艾宾浩斯通过重新学习无意义音节来研究记忆保持，观察到遗忘先快后慢。另一个问题是怎样安排练习。研究发现，把练习分散到不同时间，通常比集中在一起更有利于日后的回忆。合适的间隔和想记多久有关。图中曲线只示意复习前后的变化，不代表个人测量结果。",
   question: "复习一组生词，总共用半小时。怎样安排才算分散练习？",
@@ -227,7 +227,7 @@ window.CARDS = [
   title: "甲烷分子里的氢原子怎样排列？", keywords: "分子的形状",
   related: ["platonic-solids", "ice"],
   prompt: "天然气里的甲烷，画在纸上像个十字。转动右边的模型，四个橙色小球能同时碰到桌面吗？",
-  essence: "中间的碳原子连着四个氢原子。把四个氢原子用虚线连起来，能围出四个三角形的面。这种立体形状叫正四面体。",
+  essence: "碳原子在中心，四个氢原子各占正四面体的一个顶点。",
   svg: `<svg viewBox="0 0 320 200"><path d="M71 53 238 36 185 168 129 117Z M71 53 185 168 M238 36 129 117" fill="none" stroke="#97532f" stroke-dasharray="4 4"/><path d="M71 53 156 94 238 36 M129 117 156 94 185 168" stroke="#544439" stroke-width="6" fill="none"/><path d="M127 80Q151 50 182 76" fill="none" stroke="#b03a2e" stroke-width="2"/><text x="130" y="32" fill="#b03a2e" font-size="15">109.5°</text><circle cx="156" cy="94" r="21" fill="#302923"/><g fill="#cb804b" stroke="#97532f"><circle cx="71" cy="53" r="15"/><circle cx="238" cy="36" r="14"/><circle cx="129" cy="117" r="11"/><circle cx="185" cy="168" r="17"/></g></svg>`,
   explain: "甲烷（CH₄）中，碳原子在正四面体的中心，四条碳氢键等长。转动模型，看看投影中的夹角怎样变化。实际的 H–C–H 键角都约为 109.5°，红弧标出了其中一个。",
   question: "如果四个氢原子排在同一平面的正方形四角，碳在中心，键角还会都相等吗？",
@@ -246,7 +246,7 @@ window.CARDS = [
   related: ["seasons", "moon"],
   prompt: "冬至这天，先看赤道上的红点，再选北纬 70°。地球转一圈，红点都能转到亮处吗？",
   heading: "红点为什么一直在暗处？",
-  essence: "地球斜着自转。北半球冬至时，北极朝远离太阳的方向倾斜。北纬 70° 的红点转了一整圈也没到亮处。像这样太阳一整天都在地平线以下，就叫极夜。",
+  essence: "北半球冬至时，北极背向太阳。北纬 70° 一整天都晒不到太阳，这叫极夜。",
   svg: `<svg viewBox="0 0 320 200">
     <defs>
       <radialGradient id="day" cx="18%" cy="37%" r="75%"><stop stop-color="#e8e9bf"/><stop offset="1" stop-color="#508777"/></radialGradient>
@@ -282,7 +282,7 @@ window.CARDS = [
   title: "换个立体形状，答案还是 2 吗？", keywords: "正多面体",
   related: ["methane", "cell-size"],
   prompt: "木块背面还有几个角？转动正方体，数一数它有几个角、几条棱、几个面。换一种形状，算式的结果变了吗？",
-  essence: "正方体有 8 个顶点、12 条棱和 6 个面。算一算，8 − 12 + 6 = 2。换成另外四种正多面体，顶点数减棱数再加面数，得到的也都是 2。",
+  essence: "五种正多面体都满足「顶点数 − 棱数 + 面数 = 2」。",
   svg: `<svg viewBox="0 0 320 200"><g stroke="#5c421a" stroke-width="2" stroke-linejoin="round"><path d="M90 53 177 25 230 60 143 88Z" fill="#f5dfa4"/><path d="M90 53 143 88V175L90 140Z" fill="#b27722"/><path d="M143 88 230 60V147L143 175Z" fill="#e8b855"/><path d="M177 25V112L90 140M177 112 230 147" fill="none" stroke-dasharray="4 5"/></g></svg>`,
   explain: "这里讨论凸正多面体。它的每个面都是全等的正多边形，每个顶点相接的面数也一样。转一转正方体，数出顶点 V、棱 E 和面 F，别漏掉背面。再换一种，看看哪一个结果始终不变。欧拉公式对所有凸多面体都成立。",
   question: "正四面体有 4 个顶点和 4 个面。它有几条棱？",
@@ -300,7 +300,7 @@ window.CARDS = [
   title: "叶子为什么是绿色的？", keywords: "绿叶 树叶 叶片为什么是绿色的",
   related: ["carbon", "sky"],
   prompt: "把一片绿叶举到亮窗前，再拿到白纸前。两次看到的绿光，走的是同一条路吗？",
-  essence: "阳光里有很多种颜色。叶子里的叶绿素吸收的红光和蓝光较多，吸收的绿光较少。反射回来和穿过叶子的光里，绿光就比较显眼。",
+  essence: "叶绿素吸收红光和蓝光较多，反射和透过叶片的光里，绿光更显眼。",
   svg: `<svg class="plate" viewBox="0 0 320 200">
     <path fill="#93b56d" stroke="#2b6945" d="M70 132Q111 68 253 93Q214 162 70 132Z"/>
     <path fill="none" stroke="#e9ecc0" d="M70 132L253 93M130 119L143 98M130 119L160 135M179 109L193 94M179 109L205 123"/>
@@ -325,7 +325,7 @@ window.CARDS = [
   title: "树干里的碳从哪里来？", keywords: "树木 植物生长 木头",
   related: ["stomata", "energy"],
   prompt: "一棵小树长成了大树。木头里的碳，主要是树根从土里吸来的，还是叶片从空气里得到的？",
-  essence: "叶片从空气中吸收二氧化碳，借助阳光，用二氧化碳和水制造糖。树再用糖里的碳造出纤维素，木头里就有了这些碳。",
+  essence: "叶片用空气中的二氧化碳制造糖，树用糖里的碳长出木头。",
   svg: `<svg class="plate" viewBox="0 0 320 200">
     <circle cx="58" cy="49" r="18" fill="#efc46b" stroke="#b5792a"/>
     <path stroke="#b5792a" d="M78 67l24 23-2-11m2 11-12-2"/>
@@ -351,12 +351,23 @@ window.CARDS = [
   related: ["xylem", "wilt"],
   prompt: "叶片上有许多小孔。看左图的箭头，谁从小孔进去，谁又从里面跑了出来？",
   heading: "叶子开一道缝，会失去什么？",
-  essence: "这道小缝叫气孔。两边的细胞吸水时，小缝通常会张开。二氧化碳进来了，水蒸气也更容易跑出去。",
+  essence: "气孔两边的细胞吸水时，孔通常会张开。二氧化碳进来，水蒸气也跑了出去。",
   svg: `<svg class="plate" viewBox="0 0 320 200">
-    <g stroke="#467554" fill="#a6c48b"><path d="M67 44C6 44 6 138 67 138C85 138 85 114 68 113C43 113 43 69 68 69C85 69 85 44 67 44ZM101 44C162 44 162 138 101 138C83 138 83 114 100 113C125 113 125 69 100 69C83 69 83 44 101 44Z"/>
-    <path d="M247 44C181 37 181 145 247 138Q242 91 247 44ZM251 44C317 37 317 145 251 138Q256 91 251 44Z"/></g>
-    <path stroke="#9e3d2c" d="M81 30V96l-5-8m5 8 5-8"/><path stroke="#316693" d="M89 105V39l-5 8m5-8 5 8"/>
-    <text x="51" y="22">CO₂ 入</text><text x="126" y="30">水汽出</text><text x="83" y="174">气孔张开</text><text x="249" y="174">气孔收窄</text>
+    <defs>
+      <radialGradient id="guard" cx=".33" cy=".37" r=".68">
+        <stop stop-color="#e1f78b"/><stop offset=".7" stop-color="#a3cf4e"/><stop offset="1" stop-color="#638e31"/>
+      </radialGradient>
+      <g id="plastids">
+        <path d="M-25-30Q-41-4-28 23" stroke="#f7ffb4" stroke-width="3"/>
+        <g fill="#539128" stroke="#609c31"><ellipse cx="-5" cy="-37" rx="6" ry="4"/><ellipse cx="-22" cy="-13" rx="4" ry="6"/><ellipse cx="-15" cy="11" rx="5" ry="6"/><ellipse cx="-15" cy="34" rx="6" ry="4"/></g>
+      </g>
+    </defs>
+    ${[84,244].map((x,i)=>`<g transform="translate(${x} 90)">
+      <ellipse rx="29" ry="48" fill="#27451d"/>
+      ${[-1,1].map(side=>`<g transform="scale(${side} 1)"><path class="${i ? "closing" : ""}" fill="url(#guard)" stroke="#3f692a" d="M0-51C-74-57-74 57 0 51Q0 41 ${i ? -1 : -9} 25Q${i ? -2 : -23} 0 ${i ? -1 : -9} -25Q0-41 0-51Z"/><use href="#plastids" x="-9"/></g>`).join("")}
+    </g>`).join("")}
+    <path stroke="#ffcb97" d="M80 66V101l-4-7m4 7 4-7"/><path stroke="#9cedff" d="M89 112V69l-4 7m4-7 4 7"/>
+    <text x="50" y="25">CO₂ 入</text><text x="120" y="25">水汽出</text><text x="83" y="174">气孔张开</text><text x="244" y="174">气孔收窄</text>
   </svg>`,
   explain: "在叶片表面，成对的保卫细胞围出一条小缝。保卫细胞吸水膨胀时，小缝通常张开。叶片进行光合作用、外界空气较干时，二氧化碳通过气孔向内扩散，水蒸气则向外扩散。缺水时，许多植物会缩小气孔开度，减慢失水。",
   question: "炎热干燥时关闭气孔能保水，代价是什么？",
@@ -371,14 +382,30 @@ window.CARDS = [
   title: "水怎么从树根爬到树梢？", keywords: "树木吸水 蒸腾作用 导管",
   related: ["stomata", "clouds"],
   prompt: "树根在土里，最高的叶片却在树顶。顺着蓝线找一找，水从哪里进，又从哪里出去？",
-  essence: "叶片里的水不断蒸发，拉着下面的水往上走。树干里有许多细管，管里的水连成一列，把这股拉力一直传到根部。",
+  essence: "叶片里的水蒸发，拉动导管里连成一列的水，从根一路往上走。",
   svg: `<svg class="plate" viewBox="0 0 320 200">
-    <path fill="#a7bc83" stroke="#436d4c" d="M120 109Q81 124 72 95Q31 100 47 68Q41 45 74 46Q97 15 128 42Q161 25 170 53Q216 67 180 95Q175 114 133 108Z"/>
-    <path fill="#c8a575" stroke="#765339" d="M94 177Q132 150 113 82L130 88Q122 154 162 177L126 163Z"/>
-    <path stroke="#886745" d="M22 157H290M115 167L60 187M145 168L200 187"/>
-    <path stroke="#28618b" d="M72 179L122 158V63l-6 12m6-12 6 12M88 66Q67 49 86 22l-10 4m10-4 2 10M148 63Q182 49 169 17l-4 10m4-10 11 6"/>
-    <path stroke="#335741" stroke-dasharray="3 4" d="M133 128H221M177 39H221"/>
-    <text x="250" y="44">蒸腾</text><text x="250" y="133">木质部</text><text x="251" y="182">根吸水</text>
+    <defs>
+      <linearGradient id="wood" x2="1" y2=".1"><stop stop-color="#713b22"/><stop offset=".55" stop-color="#bb7d3f"/><stop offset="1" stop-color="#533321"/></linearGradient>
+      <radialGradient id="canopy" cx=".28" cy=".1" r=".9"><stop stop-color="#cbdf60"/><stop offset=".45" stop-color="#76a93e"/><stop offset="1" stop-color="#205b36"/></radialGradient>
+      <g id="bough" fill="url(#canopy)">
+        <path d="M-32 5Q-38 1-32-5Q-35-12-25-13Q-25-20-15-17Q-10-26 0-21Q8-26 12-21Q20-25 24-14Q36-16 32-7Q41-4 34 2Q37 12 27 11Q25 19 16 16Q11 23 2 18Q-9 24-16 17Q-28 19-27 12Q-36 13-32 5Z"/>
+        <path stroke="#d5df655e" stroke-width="2.5" d="M-25-8l4-2m10-4 3-2M3-13l4 1m3-6h4M-12-6l-3 2M12 0l-3 2"/>
+      </g>
+      <path id="water-path" d="M59 184Q86 177 113 161Q123 155 122 135V98Q120 82 99 70M122 108Q132 87 157 70"/>
+    </defs>
+    <path fill="#dcc29a" d="M22 151Q120 140 214 151V193H22Z"/>
+    <path fill="#7b9936" d="M22 151Q120 140 214 151Q119 160 22 151Z"/>
+    <g stroke="#895328" stroke-width="1.5">
+      <path d="M117 154Q96 168 43 171m46-7-17 23m18-23-22-3m34 1-6 27m2-9-11 7m39-30q29 12 72 7m-34 0 19 21m-10-9 14 1m-56-17 10 30m-4-13 12 5m-28-26-4 33"/>
+    </g>
+    ${[[70,83,.96],[161,85,1.07],[111,78,1.3],[51,72,.8],[184,74,.78],[78,56,.97],[152,52,1],[114,43,1.03]].map(([x,y,k])=>`<use href="#bough" transform="translate(${x} ${y}) scale(${k})"/>`).join("")}
+    <path fill="url(#wood)" d="M53 184Q106 168 111 150Q122 99 101 87L68 74Q85 74 104 81L93 58Q109 69 116 82L121 53L126 97Q148 79 165 54L158 76L184 69Q133 92 132 111Q126 153 146 160L176 183L130 166L120 190L115 167Z"/>
+    <use href="#water-path" stroke="#e4feff" stroke-width="5"/>
+    <use href="#water-path" stroke="#146397" stroke-width="3.4"/>
+    <use href="#water-path" class="sap-flow" stroke="#a1f6ff"/>
+    <path stroke="#174d7f" d="M116 119l6-10 6 10M89 44Q73 33 82 11l-7 6m7-6 2 9M163 42Q188 33 173 9l-3 10m3-10 9 5"/>
+    <path stroke="#335741" stroke-dasharray="3 4" d="M133 128H221M183 28H221M181 178H221"/>
+    <text x="250" y="33">蒸腾</text><text x="250" y="133">木质部</text><text x="251" y="182">根吸水</text>
   </svg>`,
   explain: "水从叶肉细胞湿润的细胞壁表面蒸发，水蒸气经气孔离开叶片。细胞壁细孔里的水面变得更弯，产生拉动水的张力。水分子彼此吸引，使木质部里的水能连成水柱。上端的水被拉走，下方的水跟着补上，根再从土壤中吸水。",
   question: "空气变得更湿，如果温度和气孔开度不变，这股拉力通常怎样变化？",
@@ -396,11 +423,29 @@ window.CARDS = [
   related: ["stomata", "cell-size"],
   prompt: "向日葵的叶尖垂下来了。给它浇水后，叶片细胞里蓝色的部分会变大还是变小？",
   heading: "水怎么撑起叶子？",
-  essence: "叶子里有许多小小的细胞。根吸到的水沿着茎来到叶子里，进入细胞。图中蓝色的部分叫液泡，吸水后会变大。一个个细胞从里面把外壁撑紧，叶子就挺起来了。",
+  essence: "液泡吸水变大，细胞从里面撑紧细胞壁，叶子就挺起来了。",
   svg: `<svg class="plate" viewBox="0 0 320 200">
-    <g fill="#dce5c3" stroke="#4d784d" stroke-width="4"><rect x="29" y="35" width="106" height="113" rx="18"/><rect x="185" y="35" width="106" height="113" rx="18"/></g>
-    <g fill="#9acbd3" stroke="#367082"><rect class="vacuole" x="194" y="44" width="88" height="95" rx="24"/><ellipse cx="82" cy="91" rx="30" ry="33"/></g>
-    <path class="pressure" transform="translate(156)" stroke="#275675" d="M82 64V39m-5 7 5-7 5 7M82 118v26l-5-7m5 7 5-7M108 91h23l-7 5m7-5-7-5M56 91H33l7 5m-7-5 7-5"/>
+    <defs>
+      <radialGradient id="sap" cx=".32" cy=".24" r=".83">
+        <stop stop-color="#e3fffc"/><stop offset=".62" stop-color="#8cdae6"/><stop offset="1" stop-color="#46a1bd"/>
+      </radialGradient>
+      <linearGradient id="wall" x2=".2" y2="1">
+        <stop stop-color="#a1c962"/><stop offset="1" stop-color="#517933"/>
+      </linearGradient>
+      <g id="cell">
+        <rect x="22" y="24" width="120" height="131" rx="29" fill="url(#wall)" stroke="#476536"/>
+        <rect x="28" y="29" width="108" height="119" rx="24" fill="#e7efb1" stroke="#759536"/>
+        ${[[49,38,-12],[66,37,10],[113,38,-5],[36,63,68],[128,73,100],[36,107,94],[128,120,95],[51,137,30],[101,140,-9],[115,137,-27]].map(([x,y,r]) =>
+          `<g transform="translate(${x} ${y}) rotate(${r})"><ellipse rx="8" ry="4" fill="#669f35" stroke="#437c36"/><path d="M-4-1h7" stroke="#bfd66c"/></g>`).join("")}
+        <circle cx="123" cy="50" r="6" fill="#ae907b" stroke="#8e6458"/>
+      </g>
+    </defs>
+    <use href="#cell"/><use href="#cell" x="156"/>
+    <g fill="url(#sap)" stroke="#3388a0">
+      <rect x="52" y="58" width="60" height="66" rx="30"/>
+      <rect class="vacuole" x="198" y="46" width="80" height="88" rx="23"/>
+    </g>
+    <path class="pressure" transform="translate(156)" stroke="#275675" d="M82 64V34m-5 7 5-7 5 7M82 118v26l-5-7m5 7 5-7M108 91h23l-7 5m7-5-7-5M56 91H33l7 5m-7-5 7-5"/>
     <text x="82" y="96">液泡</text><text x="238" y="96">液泡</text><text x="82" y="176">缺水 · 叶子软</text><text x="238" y="176">吸水 · 叶子挺</text>
   </svg>`,
   explain: "叶片蒸腾失水比根吸水快时，叶肉细胞会逐渐失水。充水时，细胞里的大液泡把细胞内容物向外撑，细胞壁限制它继续膨胀。这种向外的压力叫膨压。水分减少，液泡缩小，膨压降低，叶片就可能软下来。图中演示的是轻度缺水。如果根或叶片已经严重受损，浇水也未必能让花恢复。",
@@ -418,7 +463,7 @@ window.CARDS = [
   title: "为什么多数细胞都很小？", keywords: "表面积体积比 细胞大小",
   related: ["wilt", "platonic-solids"],
   prompt: "把显微镜下的细胞想成小方块。把右边的棱长调到 2，表面积和体积各变成几倍？",
-  essence: "边长变成两倍，外面的面积变成四倍，里面的体积却变成八倍。细胞靠表面的膜进出物质。形状不变时，细胞越大，每一份体积能分到的表面就越少。",
+  essence: "棱长翻倍，表面积变成 4 倍，体积变成 8 倍，单位体积的表面积减半。",
   explain: "细胞通过细胞膜和外界交换物质。把细胞简化成立方体，图中用同一长度单位比较。棱长从 1 增到 2，表面积从 6 增到 24，体积却从 1 增到 8。表面积与体积的比值减半，单位体积可用的交换面积减少。这是限制细胞大小的因素之一，有些细胞会用扁平的形状或表面突起来增大交换面积。",
   question: "把一个大方块切成八个小方块，再把它们分开。露在外面的总面积怎么变？",
   choices: ["变小", "不变", "变大"], correct: 2,
@@ -434,7 +479,7 @@ window.CARDS = [
   title: "食物链越往上，能量为什么越少？", keywords: "能量金字塔 营养级",
   related: ["carbon", "leaf-green"],
   prompt: "兔子吃草，狐狸吃兔子。草里储存的能量，最后能全部传给狐狸吗？",
-  essence: "兔子不会吃掉所有的草。吃进去的能量，有些随粪便排出，有些用来活动、维持体温。只有留在兔子身体里的那部分，才有机会传给狐狸。",
+  essence: "兔子只吃掉部分草，还要消耗能量。只有留在兔子体内的能量才可能传给狐狸。",
   svg: `<svg class="plate" viewBox="0 0 320 200">
     <path d="M28 157L69 109H251L292 157Z" fill="#a5bd83"/><path d="M75 102L112 59H208L245 102Z" fill="#cda768"/><path d="M118 52L160 5L202 52Z" fill="#ad624a"/>
     <text x="160" y="139">草 · 生产者</text><text x="160" y="86">兔 · 草食动物</text><text x="258" y="34">狐 · 捕食者</text><path d="M193 30h17" stroke="#843929"/><text x="160" y="183">每一层能得到的能量（示意）</text>
@@ -452,7 +497,7 @@ window.CARDS = [
   title: "南北半球的季节为什么相反？", keywords: "四季 春夏秋冬 夏至 冬至",
   related: ["earth", "moon"],
   prompt: "六月，北京的小朋友穿上了短袖，悉尼的小朋友却穿起了外套。图里哪一幅的北极朝太阳倾斜？",
-  essence: "地球斜着绕太阳转。六月，北半球朝太阳倾斜，白天更长，阳光照得更直。南半球正好相反。半年后，两边换了过来。",
+  essence: "六月，北半球朝太阳倾斜，白天更长，阳光照得更直。半年后，南北对调。",
   svg: `<svg class="plate" viewBox="0 0 320 200">
     <g stroke="#9e692e" fill="#f4cd79"><circle cx="160" cy="94" r="25"/><path d="M129 79H104l7-5m-7 5 7 5M129 110H104l7-5m-7 5 7 5M191 79h25l-7-5m7 5-7 5M191 110h25l-7-5m7 5-7 5"/></g>
     <g fill="#244849"><circle cx="58" cy="94" r="40"/><circle cx="262" cy="94" r="40"/></g><path fill="#a4c8ac" d="M58 54a40 40 0 0 1 0 80ZM262 54a40 40 0 0 0 0 80Z"/>
@@ -472,7 +517,7 @@ window.CARDS = [
   title: "月亮为什么有圆缺？", keywords: "月亮为什么有时圆有时弯 月相 月牙 阴晴圆缺",
   related: ["earth", "seasons"],
   prompt: "有时月亮像一把弯弯的镰刀。拖动滑杆，左图里被太阳照亮的那一半也变小了吗？",
-  essence: "太阳总是照亮月球的大约一半，月食时例外。月球绕着地球转，我们能看到的亮面有时多、有时少，于是看到了满月和月牙。",
+  essence: "除了月食，太阳总照亮约半个月球。我们能看见的亮面却时多时少。",
   explain: "左图从北侧俯看，右图把月面北方朝上。模型把轨道简化为圆，忽略月食，大小和距离不按比例。月球绕地球运行时，朝太阳的半球始终被照亮。新月时，月球在靠近太阳的方向，亮面大多背对我们。上弦和下弦时，从地球看，月球和太阳的方向约成直角，月面看起来亮了一半。满月时，亮面几乎正对我们。平常的月相变化和月球进入地球影子的月食有不同的成因。",
   question: "我们看到半圆的月亮时，太阳照亮了整个月球表面的多少？",
   choices: ["约四分之一", "约一半"], correct: 1,
@@ -488,16 +533,20 @@ window.CARDS = [
   title: "看不见的水蒸气怎么变成云？", keywords: "云是怎么形成的 水汽 凝结 降水",
   related: ["rain-shadow", "xylem"],
   prompt: "水蒸气看不见，云为什么看得见？顺着上升的箭头，看看水发生了什么变化。",
-  essence: "湿空气上升时会变冷。冷到一定程度，水蒸气就能在细小的颗粒上凝成小水滴。许多小水滴或小冰晶聚在一起，散射阳光，我们就看到了云。",
+  essence: "湿空气上升变冷，水蒸气凝成小水滴。小水滴或冰晶散射阳光，云就显出来了。",
   svg: `<svg class="plate" viewBox="0 0 320 200">
+    <defs>
+      <radialGradient id="droplet" cx=".3" cy=".22" r=".8"><stop stop-color="#fff"/><stop offset=".4" stop-color="#b7eaf6"/><stop offset="1" stop-color="#4596b7"/></radialGradient>
+      <linearGradient id="cloud" x2="0" y2="1"><stop stop-color="white"/><stop offset=".58" stop-color="#f7faf7"/><stop offset="1" stop-color="#b2cbd5"/></linearGradient>
+    </defs>
     <path fill="#bad7db" d="M9 162Q44 150 85 162T164 162T245 162T311 162V191H9Z"/>
     <path stroke="#357592" d="M9 162Q44 150 85 162T164 162T245 162T311 162M49 148Q36 126 59 105T80 63l-5 13m5-13 8 10M91 148Q78 126 101 105T122 63l-5 13m5-13 8 10"/>
-    <path fill="#fdfdf7" stroke="#376779" d="M58 63C23 62 33 26 64 32C73 1 117 8 122 31Q160 18 162 48Q162 64 144 63Z"/>
+    <path fill="url(#cloud)" stroke="#376779" d="M58 63C23 62 33 26 64 32C73 1 117 8 122 31Q160 18 162 48Q162 64 144 63Z"/>
     <path stroke="#376779" stroke-dasharray="3 4" d="M143 39L216 57M142 57L203 101"/>
     <circle cx="248" cy="90" r="46" fill="#e0eef0" stroke="#376779"/>
-    <g stroke="#36728a" fill="#98cfdf"><circle cx="232" cy="78" r="13"/><circle cx="268" cy="80" r="9"/><circle cx="251" cy="110" r="16"/></g>
+    <g class="condense" stroke="#36728a" fill="url(#droplet)"><circle cx="232" cy="78" r="13"/><circle cx="268" cy="80" r="9"/><circle cx="251" cy="110" r="16"/></g>
     <path stroke="#805636" stroke-width="5" d="M232 78h.1M268 80h.1M251 110h.1"/>
-    <text x="155" y="106">水蒸气</text><text x="155" y="129">上升冷却</text><text x="82" y="183">水面</text><text x="249" y="154">颗粒与水滴</text>
+    <text x="155" y="106">水蒸气</text><text x="155" y="129">上升冷却</text><text x="82" y="183">水面</text><text x="248" y="31">颗粒与水滴</text>
   </svg>`,
   explain: "空气上升时，周围气压降低，空气膨胀并冷却。温度降到一定程度，水蒸气就能在细小颗粒上凝结。大量微小的水滴聚在一起，散射光线，我们就看到了云。很冷的云中还可能有冰晶。",
   question: "晴天看不到云，是因为空气里一点水都没有吗？",
@@ -513,14 +562,21 @@ window.CARDS = [
   title: "为什么一座山两侧雨量不同？", keywords: "地形雨 迎风坡 背风坡 气候",
   related: ["clouds", "seasons"],
   prompt: "风把湿空气从山的一边送到另一边。假如你住在山脚，哪一边更常需要带伞？",
-  essence: "湿空气沿山坡上升，越升越冷，容易成云下雨。越过山顶后，空气沿坡下降，渐渐变暖，云就不容易形成了。",
+  essence: "湿空气爬坡时变冷，容易下雨。翻过山后，空气下沉变暖，云就难形成了。",
   svg: `<svg class="plate" viewBox="0 0 320 200">
-    <path fill="#89ab88" d="M6 155L60 136L109 107L164 48V155Z"/><path fill="#d8b77c" d="M164 48L206 111L261 136L314 155H164Z"/>
-    <path stroke="#45604a" d="M6 155L60 136L109 107L164 48L206 111L261 136L314 155"/>
+    <defs>
+      <linearGradient id="wet" x2=".4" y2="1"><stop stop-color="#294d4c"/><stop offset=".65" stop-color="#528354"/><stop offset="1" stop-color="#a7c45b"/></linearGradient>
+      <linearGradient id="dry" x2=".4" y2="1"><stop stop-color="#905432"/><stop offset="1" stop-color="#efc780"/></linearGradient>
+    </defs>
+    <path fill="url(#wet)" d="M6 155L60 136L91 111L103 115L129 76L136 79L164 48V155Z"/>
+    <path fill="url(#dry)" d="M164 48L181 66L184 80L206 106L220 112L241 131L314 155H164Z"/>
+    <path fill="#3c593b" opacity=".6" d="M164 48L153 94L136 96L115 131L60 155L124 139L144 110L158 102Z"/>
+    <path fill="#fff1d0" opacity=".65" d="M164 48L181 66L184 80L206 106L220 112L241 131L207 118L197 107L187 101L175 71L176 87Z"/>
+    <path stroke="#3d5c3d" fill="#3d633e" d="M37 150l4-12 4 12m7-5 5-16 5 16m4-5 4-12 4 12m10-9 4-12 4 12m7-4 3-9 3 9"/>
     <path fill="#fffdf6" stroke="#426a79" d="M34 75C6 73 17 45 40 49C43 26 75 27 82 48Q115 36 115 64Q112 79 91 75Z"/>
-    <path stroke="#2e7096" d="M39 85l-7 14m23-14-7 14m23-14-7 14m23-14-7 14m-30 7-7 14m23-14-7 14M98 40Q120 20 158 21l-9-6m9 6-9 6"/>
+    <path class="rainfall" stroke="#2e7096" d="M39 85l-7 14m23-14-7 14m23-14-7 14m23-14-7 14m-30 7-7 14m23-14-7 14"/><path stroke="#2e7096" d="M98 40Q120 20 158 21l-9-6m9 6-9 6"/>
     <path stroke="#954927" d="M174 20C228 21 221 101 296 104l-8-7m8 7-9 6"/>
-    <text x="61" y="179">迎风坡 · 多雨</text><text x="254" y="179">背风坡 · 较干</text><text x="269" y="56">下沉</text><text x="269" y="76">变暖</text>
+    <text x="69" y="179">迎风坡 · 多雨</text><text x="246" y="179">背风坡 · 较干</text><text x="269" y="56">下沉</text><text x="269" y="76">变暖</text>
   </svg>`,
   explain: "潮湿的气流遇到山脉，被迫沿迎风坡上升。空气冷却后，水蒸气凝结成云，可能降下雨雪。越过山顶时，气流已经失去部分水分。沿背风坡下沉时，空气受到压缩而升温，相对湿度下降，不容易形成降水。山后较干的区域称为雨影区。",
   question: "如果湿润气流换了方向，原本较干的那一坡一定还是背风坡吗？",
@@ -535,7 +591,7 @@ window.CARDS = [
   title: "天空为什么是蓝色的？", keywords: "蓝天 蓝色 晚霞 日落 天为什么是蓝的",
   related: ["dispersion", "leaf-green"],
   prompt: "晴天，离太阳很远的那片天空也亮着。原本朝地面来的阳光，怎么从旁边跑进了眼睛？",
-  essence: "阳光碰到空气里的分子，有些光就改变了方向。蓝光比红光更容易这样散开，所以从天空各处照进眼睛的光里，蓝光很显眼。",
+  essence: "空气分子更容易把蓝光散向四面八方，所以从各处天空传来的蓝光特别显眼。",
   svg: `<svg class="plate" viewBox="0 0 320 200">
     <path d="M0 15H320V188H0Z" fill="#b7dbe5"/>
     <circle cx="45" cy="53" r="19" fill="#f6cf72" stroke="#af7e2c"/>
@@ -559,7 +615,7 @@ window.CARDS = [
   title: "为什么池水看起来比实际浅？", keywords: "水池 水变浅 视深 折射",
   related: ["dispersion", "sky"],
   prompt: "脸盆底有一枚硬币。加水后从斜上方看，硬币好像升高了。图里哪个位置才是真的？",
-  essence: "硬币反射的光斜着穿过水面时转了弯。沿着进入眼睛的光线往回直直地看，就会觉得硬币在更浅的地方。",
+  essence: "光斜着穿出水面时拐了弯。眼睛沿直线往回看，就觉得硬币变浅了。",
   svg: `<svg class="plate" viewBox="0 0 320 200">
     <path fill="#c2dfe5" d="M5 72H315V189H5Z"/><path stroke="#36778b" d="M5 72H315"/>
     <path stroke="#276481" d="M105 172L145 72L180 11M105 172L161 72L210 15"/>
@@ -584,7 +640,7 @@ window.CARDS = [
   title: "冰为什么能浮在水面上？", keywords: "冰块 结冰 浮力 氢键",
   related: ["clouds", "xylem"],
   prompt: "冰块越化越小，为什么总有一小截露在水面上？",
-  essence: "水结成普通的冰时，水分子之间留下了更多空隙。同样大的冰块比同样体积的水轻，所以冰只要一部分浸在水里，水就能把它托住。",
+  essence: "同样大小，冰比水轻。冰还没完全没入水中，水的浮力就能托住它。",
   svg: `<svg class="plate" viewBox="0 0 320 200">
     <path fill="#c2dfe5" d="M7 64H313V183H7Z"/>
     <path d="M92 54H228V153H92Z" fill="#eef8f7" stroke="#386a81"/><path stroke="#386a81" d="M7 64H92M228 64H313"/>
@@ -607,11 +663,13 @@ window.CARDS = [
   title: "怎样用回声估算距离？", keywords: "声音 声波 反射 测距",
   related: ["pendulum", "refraction"],
   prompt: "朝山谷对面的岩壁拍一下手，过一会儿又听到一声。图里的两支箭头，哪一支代表回来的声音？",
-  essence: "声音先跑到墙边，再反射回来。来回的路程是你到墙边距离的两倍，所以用声速乘以等到回声的时间，还要再除以二。常温下，声音在空气里每秒大约走 340 米。",
+  essence: "常温空气中，声音每秒约走 340 米。它跑了个来回，算距离要把路程除以 2。",
   svg: `<svg class="plate" viewBox="0 0 320 200">
-    <path fill="#b29976" d="M266 25h25v148h-25Z"/><path stroke="#4c4336" d="M266 25v148"/>
+    <path fill="#bf8355" d="M266 25L294 9L311 35V173H266Z"/><path fill="#885036" d="M266 25L283 36L277 97L291 173H266Z"/>
+    <path d="M275 70l17-9 10-31M286 131l15-19 9-2" stroke="#dda86c"/><path stroke="#4c4336" d="M266 25v148"/>
     <circle cx="44" cy="86" r="9" fill="#346687"/><path stroke="#346687" d="M44 98v32m-14-18 14-8 15-13m-15 39-14 24m14-24 12 24M68 82L266 82l-9-6m9 6-9 6"/>
     <path stroke="#a43322" d="M266 110H68l9-6m-9 6 9 6"/>
+    <path class="echo-wave" stroke="#316c8b" d="M64 75q5 7 0 14m6-17q7 10 0 20"/>
     <text x="159" y="68">发出声波</text><text x="159" y="136">反射回来</text><text x="159" y="176">往返路程 = 距离 × 2</text>
   </svg>`,
   explain: "面对一面远墙拍手，声波传到墙面，反射后又回到耳边。把拍手处和耳朵当作同一点，正对墙面时，往返路程约为到墙距离的两倍。用声速乘以等待时间，再除以 2，就得到距离。空气中的声速随温度变化，这里取约 340 米每秒。",

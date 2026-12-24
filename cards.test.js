@@ -20,6 +20,16 @@ test("每个问题都有独立的情境插画", () => {
   }
 });
 
+test("书页下方只放简短解释", () => {
+  for (const card of window.CARDS) {
+    const en = window.EN[card.id];
+    for (const field of card.flowerTitle ? ["essence", "flowerEssence"] : ["essence"]) {
+      assert.ok(card[field].length <= 40 && en[field].split(/\s+/).length <= 24,
+        `${card.id} 的 ${field} 请缩到中文 40 字符、英文 24 词以内，把细节移到「看原理」`);
+    }
+  }
+});
+
 test("先引导观察，再解释现象", () => {
   for (const card of window.CARDS) {
     for (const field of ["prompt", "essence", "explain", "question", "answer"]) {

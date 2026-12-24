@@ -50,7 +50,15 @@
   setLanguage(localStorage.getItem("zhimei-bilingual") !== "false");
   const homeTitle = document.title;
   let listY = 0;
-  let closeModel;
+  let closeModel, entrance;
+  function whenVisible(element, play) {
+    entrance = new IntersectionObserver(([entry], observer) => {
+      if (entry.intersectionRatio < .5) return;
+      observer.disconnect();
+      play();
+    }, { threshold: .5 });
+    entrance.observe(element);
+  }
 
   function load() {
     try { return JSON.parse(localStorage.getItem(KEY)) || {}; }
@@ -99,7 +107,13 @@
   }
 
   const forms = {
-    diagram(art, card) { art.innerHTML = card.svg; },
+    diagram(art, card) {
+      art.innerHTML = card.svg;
+      if (!reducedMotion.matches) {
+        art.classList.add("waiting");
+        whenVisible(art, () => art.classList.remove("waiting"));
+      }
+    },
     "interactive-2d": drawExperiment,
     "scene-3d"(art, card) {
       art.innerHTML = card.svg;
@@ -205,6 +219,7 @@
       };
     }
     input.oninput = () => {
+      entrance?.disconnect();
       cancelAnimationFrame(frame);
       current = input.valueAsNumber;
       right.set(current);
@@ -231,8 +246,9 @@
       paint();
     };
     input.oninput();
+    if (draw === moon && !lunar.complete) lunar.decode().then(() => { if (art.isConnected) paint(); });
     if (draw === pendulum) animate(art, dt => { time += dt; paint(); });
-    else if (!reducedMotion.matches) trace(800);
+    else if (!reducedMotion.matches) whenVisible(art, () => trace(800));
     function trace(delay = 0) {
       const start = performance.now() + delay;
       function stepFrame(now) {
@@ -285,11 +301,14 @@
     ctx.restore();
     ctx.textAlign = "center";
     ctx.font = "16px sans-serif";
-    ctx.fillText(`表面积 ${6*n*n} · 体积 ${n**3}`, 104, 194);
+    ctx.fillText(`表面积 ${6*n*n} · 体积 ${n**3}`, 104, 188);
   }
 
+  const lunar = new Image();
+  lunar.src = "art/lunar.webp";
+
   function moon(ctx, angle, {fixed, progress}) {
-    const a = angle * rad * progress, light = "#edc76d", dark = "#294551";
+    const a = angle * rad * progress;
     ctx.save();
     ctx.translate(104, 100);
     if (fixed) {
@@ -297,7 +316,10 @@
       ctx.arc(0, 0, 67, 0, 2 * Math.PI);
       ctx.strokeStyle = "#928977";
       ctx.stroke();
-      dot(ctx, 0, 0, 20, "#38776d");
+      const earth = ctx.createRadialGradient(10, -6, 0, 0, 0, 21);
+      earth.addColorStop(0, "#469b9c");
+      earth.addColorStop(1, "#132d46");
+      dot(ctx, 0, 0, 20, earth);
       ctx.fillStyle = "#fff";
       ctx.fillText("地球", -14, 5);
       ctx.fillStyle = ink;
@@ -308,12 +330,28 @@
     // 亮面边界的投影是半个椭圆。俯视图中朝向太阳的一半始终被照亮。
     const r = fixed ? 12 : 71;
     const k = fixed ? 0 : Math.cos(a);
-    dot(ctx, 0, 0, r, dark);
+    const night = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
+    night.addColorStop(0, "#374354");
+    night.addColorStop(1, "#101f2e");
+    dot(ctx, 0, 0, r, night);
     ctx.beginPath();
     ctx.arc(0, 0, r, -Math.PI/2, Math.PI/2);
     ctx.ellipse(0, 0, r * Math.abs(k), r, 0, Math.PI/2, -Math.PI/2, k >= 0);
-    ctx.fillStyle = light;
-    ctx.fill();
+    ctx.clip();
+    ctx.fillStyle = "#fff2d2";
+    ctx.fillRect(-r, -r, 2*r, 2*r);
+    if (!fixed && lunar.naturalWidth) {
+      // 亏月只翻转亮面边界，月海的位置不随月相左右翻转。
+      if (a > Math.PI) ctx.scale(-1, 1);
+      ctx.globalCompositeOperation = "multiply";
+      ctx.drawImage(lunar, -r, -r, 2*r, 2*r);
+      ctx.globalCompositeOperation = "source-over";
+      const limb = ctx.createRadialGradient(0, 0, r*.65, 0, 0, r);
+      limb.addColorStop(0, "#ffecbd26");
+      limb.addColorStop(1, "#59443057");
+      ctx.fillStyle = limb;
+      ctx.fillRect(-r, -r, 2*r, 2*r);
+    }
     ctx.restore();
   }
 
@@ -321,8 +359,13 @@
     const angle = 10 * rad * Math.cos(2 * Math.PI * time / period(length)), r = length * 130;
     const x = 80 + r * Math.sin(angle), y = 18 + r * Math.cos(angle);
     const color = fixed ? "#357769" : "#235075";
-    for (let i = 47; i < 117; i += 8) line(ctx, "#837664", 1, i, 18, i + 5, 11);
-    line(ctx, ink, 2, 43, 18, 117, 18);
+    const beam = ctx.createLinearGradient(0, 4, 0, 17);
+    beam.addColorStop(0, "#a46d36");
+    beam.addColorStop(.3, "#efd095");
+    beam.addColorStop(1, "#754221");
+    ctx.fillStyle = beam;
+    ctx.fillRect(26, 4, 108, 12);
+    for (const bolt of [32, 128]) dot(ctx, bolt, 10, 2, "#60503c");
     ctx.setLineDash([3, 4]);
     line(ctx, "#a59e90", 1, 80, 18, 80, 191);
     ctx.beginPath();
@@ -330,13 +373,17 @@
     ctx.strokeStyle = color;
     ctx.stroke();
     ctx.setLineDash([]);
-    line(ctx, ink, 1.4, 80, 18, x, y);
-    dot(ctx, 80, 18, 3, ink);
+    line(ctx, "#59432c", 2, 80, 18, x, y);
+    line(ctx, "#dabc7c", .8, 79.6, 18, x-.4, y);
+    dot(ctx, 80, 16, 5, "#795629");
+    dot(ctx, 80, 16, 3, "#ffe3a5");
+    dot(ctx, 80, 18, 1.6, ink);
     const shade = ctx.createRadialGradient(x - 4, y - 4, 1, x, y, 12);
     shade.addColorStop(0, "#e5f1ed");
     shade.addColorStop(.58, color);
     shade.addColorStop(1, "#142f36");
     dot(ctx, x, y, 11, shade);
+    dot(ctx, x-4, y-5, 1.5, "#ffffffcc");
   }
 
   // 光线在镜内与两侧法线所成的锐角之和为 60°。
@@ -350,17 +397,21 @@
     const normal = 30 * rad, slope = Math.sqrt(3);
     const top = 78 - 37 * slope;
     const glass = ctx.createLinearGradient(82, 62, 188, 164);
-    glass.addColorStop(0, "#91bbc77a");
+    glass.addColorStop(0, "#417e98bf");
+    glass.addColorStop(.17, "#b7dde4dc");
     glass.addColorStop(.45, "#ffffffab");
-    glass.addColorStop(1, "#78a4ba88");
+    glass.addColorStop(.52, "#d0edf0cc");
+    glass.addColorStop(.86, "#75a9babe");
+    glass.addColorStop(1, "#d3f2ef");
     ctx.fillStyle = glass;
     const base = top + 83 * slope;
+    line(ctx, "#47727b", 6, 56, base, 218, base);
     line(ctx, "#305463", 1.3, 137, top, 220, base, 54, base, 137, top);
     ctx.fill();
     ctx.fillStyle = ink;
     line(ctx, "#fffef8cc", 1.7, 137, top+5, 215, base-3, 59, base-3, 137, top+5);
     ctx.fillText("三棱镜", 116, 181);
-    ctx.fillText("白光", 13, 88);
+    ctx.fillText("白光", 12, 79);
     ctx.setLineDash([4, 4]);
     line(ctx, "#746553", 1, 22, 78 - 78 / slope, 136, 78 + 36 / slope);
     ctx.setLineDash([]);
@@ -383,10 +434,18 @@
       const x = 100 + 74 / (1 - m / slope), y = 78 + (x - 100) * m;
       const end = y + (300 - x) * Math.tan(out);
       line(ctx, color, 1, 100, 78, x, y);
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 8;
       line(ctx, color, 2.8, x, y, 300, end);
-      ctx.fillStyle = color;
-      if (i === 0) ctx.fillText("红", 294, end - 9);
-      if (i === 5) ctx.fillText("紫", 294, end + 19);
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = i ? "#562976" : "#9c251b";
+      if (i === 0 || i === 5) {
+        const yLabel = end + (i ? 19 : -9), label = i ? "紫" : "红";
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "#fffdf5";
+        ctx.strokeText(label, 294, yLabel);
+        ctx.fillText(label, 294, yLabel);
+      }
     });
     ctx.restore();
   }
@@ -394,12 +453,13 @@
   function leaf(ctx, i) {
     const blade = new Path2D();
     blade.moveTo(0, -8);
-    blade.bezierCurveTo(-30, -28, -18, -71, 0, -96);
-    blade.bezierCurveTo(8, -72, 38, -46, 0, -8);
+    blade.bezierCurveTo(-19, -31, -33, -72, 0, -96);
+    blade.bezierCurveTo(32, -74, 19, -33, 0, -8);
     const wash = ctx.createLinearGradient(0, -9, 2, -96);
     wash.addColorStop(0, "hsl(166 42% 15%)");
     wash.addColorStop(.55, `hsl(${154 - i*3} 35% ${28 + i*2}%)`);
-    wash.addColorStop(1, `hsl(${105 - i*2} 32% ${52 + i*2}%)`);
+    wash.addColorStop(.92, `hsl(${115 - i*2} 34% ${54 + i*2}%)`);
+    wash.addColorStop(1, "#ca6d4c");
     ctx.fillStyle = wash;
     ctx.save();
     ctx.shadowColor = "#17342245";
@@ -412,16 +472,21 @@
     ctx.stroke(blade);
     ctx.save();
     ctx.clip(blade);
-    ctx.fillStyle = "#d4d99542";
-    ctx.fillRect(0, -96, 21, 88);
-    for (let j = 0; j < 23; j++) {
-      const y = -12 - 3.4*j;
+    const ridge = ctx.createLinearGradient(-20, 0, 20, 0);
+    ridge.addColorStop(0, "#18381c66");
+    ridge.addColorStop(.44, "#48844715");
+    ridge.addColorStop(.54, "#d9f6c34f");
+    ridge.addColorStop(1, "#ffffdd00");
+    ctx.fillStyle = ridge;
+    ctx.fillRect(-23, -96, 46, 90);
+    for (let j = 0; j < 7; j++) {
+      const y = -19 - 9*j;
       ctx.beginPath();
       ctx.moveTo(-22, y-23);
       ctx.quadraticCurveTo(-14, y-9, 0, y);
       ctx.quadraticCurveTo(15, y-11, 20, y-26);
-      ctx.strokeStyle = j%3 ? "#fffaca45" : "#fffaca99";
-      ctx.lineWidth = j%3 ? .22 : .48;
+      ctx.strokeStyle = "#fcffe04a";
+      ctx.lineWidth = .5;
       ctx.stroke();
     }
     ctx.restore();
@@ -435,7 +500,11 @@
     for (let i = 0; i < count * progress; i++) {
       if (flowers) {
         const r = 6.8 * Math.sqrt(count - i);
-        dot(ctx, 0, -r, 4.5, `hsl(${31 + i / 12} 65% ${32 + i / 6}%)`);
+        const bud = ctx.createRadialGradient(-1, -r-1, 0, 0, -r, 5);
+        bud.addColorStop(0, i < 30 ? "#fff084" : "#fdb53e");
+        bud.addColorStop(.6, i < 30 ? "#d9790b" : "#a2510d");
+        bud.addColorStop(1, "#592410");
+        dot(ctx, 0, -r, 4.8, bud);
         ctx.strokeStyle = "#72482099";
         ctx.lineWidth = .6;
         ctx.stroke();
@@ -477,12 +546,15 @@
     const scene = new T.Scene(), model = new T.Group();
     const camera = new T.OrthographicCamera(-2.4, 2.4, 1.5, -1.5, .1, 10);
     camera.position.z = 5;
-    const light = new T.DirectionalLight(0xfff5da, 2.4);
+    const light = new T.DirectionalLight(0xfff5da, 2.75);
     light.position.set(-3, 5, 4);
+    const rim = new T.DirectionalLight(0xffdfa7, 1.55);
+    rim.position.set(2, 3, -4);
+    scene.add(rim);
     scene.add(model, light, new T.HemisphereLight(0xfff8e7, 0xd8b993, 1.65));
     const render = () => renderer.render(scene, camera);
     const vec = (x, y, z = 0) => new T.Vector3(x, y, z);
-    const material = color => new T.MeshStandardMaterial({ color });
+    const material = color => new T.MeshStandardMaterial({ color, roughness: .36 });
     function ball(point, size, color) {
       const mesh = new T.Mesh(new T.SphereGeometry(size, 36, 24), material(color));
       mesh.position.copy(point);
@@ -499,6 +571,7 @@
       group.traverse(obj => {
         if (obj.geometry) {
           obj.geometry.dispose();
+          obj.material.uniforms?.land?.value.dispose();
           obj.material.dispose();
         }
       });
@@ -585,26 +658,35 @@
       const latitude = caption.querySelector("select");
       const status = caption.querySelector("output");
       // 物体坐标中的经纬线随球转，世界坐标中的晨昏线固定。
+      const land = new T.TextureLoader().load(window.LAND, () => { if (art.isConnected) render(); });
       model.add(new T.Mesh(new T.SphereGeometry(1.13, 96, 64), new T.ShaderMaterial({
+        uniforms: { land: { value: land } },
         vertexShader: `varying vec3 local;
-          varying float sun;
+          varying float sun, facing;
           void main() {
             local = normal;
+            facing = (normalMatrix * normal).z;
             sun = -(modelMatrix * vec4(normal, 0.)).x;
             gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
           }`,
-        fragmentShader: `varying vec3 local;
-          varying float sun;
+        fragmentShader: `uniform sampler2D land;
+          varying vec3 local;
+          varying float sun, facing;
           void main() {
             vec3 p = normalize(local);
-            vec2 grid = vec2(atan(p.x, p.z), asin(p.y)) * 6. / 3.14159265;
-            vec2 d = abs(fract(grid + .5) - .5) / fwidth(grid);
-            float day = smoothstep(-.008, .008, sun);
-            vec3 color = mix(vec3(.10,.21,.23), vec3(.55,.77,.69) + .21 * sun, day);
-            vec3 ink = mix(vec3(.39,.57,.53), vec3(.18,.39,.35), day);
-            color = mix(color, ink, 1. - smoothstep(.35, 1., min(d.x,d.y)));
-            if (abs(p.y) < .009) color = ink;
-            gl_FragColor = vec4(color, 1.);
+            vec2 uv = vec2(atan(p.x,p.z), asin(clamp(p.y,-1.,1.))) / vec2(6.2831853,3.14159265);
+            float coast = texture2D(land, uv + .5).r;
+            vec3 terrain = mix(vec3(.34,.60,.34), vec3(.86,.75,.45), smoothstep(.1,.18,abs(uv.y)));
+            terrain = mix(terrain, vec3(.91,.94,.88), smoothstep(.26,.42,abs(uv.y)));
+            vec3 surface = mix(vec3(.075,.44,.61), terrain, coast);
+            float day = smoothstep(-.015,.015,sun);
+            vec3 color = mix(vec3(.035,.088,.17) + surface*.14, surface*(.68+.48*max(sun,0.)),day);
+            vec2 grid = uv*vec2(12.,6.);
+            vec2 d = abs(fract(grid+.5)-.5)/fwidth(grid);
+            float line = 1.-smoothstep(.1,.95,min(d.x,d.y));
+            color = mix(color,vec3(.80,.96,.94),abs(p.y)<.005 ? .72 : .25*line);
+            float edge = 1.-max(0.,facing);
+            gl_FragColor = vec4(color + vec3(.16,.32,.36)*pow(edge,4.),1.);
           }`
       })));
       const tilt = 23.5 * rad;
@@ -708,6 +790,7 @@
   }
 
   function clearDetail() {
+    entrance?.disconnect();
     closeModel?.();
     closeModel = null;
     $("#detail-view").replaceChildren();
@@ -757,22 +840,19 @@
       '<div><p class="essence">' + line("prompt") + '</p><div class="readout"></div></div></div>' +
       '<div class="exhibit"><div class="paperbook" aria-hidden="true"><div class="sheet"></div><div class="sheet"></div><div class="turning"></div></div><figure class="art"></figure></div>' +
       '<div class="reading"><section class="block"><h3>' + (card.heading ? line("heading") : "原来是这样" + translation("How it works")) + '</h3><p>' + line("essence") + "</p>" +
-      '<details class="deeper"><summary>再往深处看<span class="en" lang="en">Dig deeper</span></summary><p>' + line("explain") + "</p></details>" +
-      '<details class="sources"><summary>查阅出处<span class="en" lang="en">Sources</span></summary>' +
+      '<details class="deeper"><summary>看原理' + translation("Dig deeper") + '</summary><p>' + line("explain") + '</p>' +
+      (card.aesthetic ? '<p>' + line("aesthetic") + '</p>' : '') + '</details>' +
+      '<details class="sources"><summary>出处<span class="en" lang="en">Sources</span></summary>' +
       card.sources.map(([name, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>`).join("") +
       '</details></section>' +
       '<section class="block"><h3>想一想<span class="en" lang="en">Your turn</span></h3><p>' + line("question") + "</p>" +
       (card.choices || ["查看答案"]).map((label, i) => '<button class="reveal">' + esc(label) + translation(en.choices ? en.choices[i] : "Show answer") + '</button>').join("") +
       '<p class="answer" role="status" hidden>' + line("answer") + "</p></section>" +
-      '<section class="block related"><h3>接着问<span class="en" lang="en">Explore more</span></h3>' +
-      card.related.map(id => `<a href="#${id}"><span>${esc(byId.get(id).title)}${translation(EN[id].title)}</span></a>`).join("") + "</section>" +
-      (card.aesthetic ? '<section class="block"><h3>读图提示<span class="en" lang="en">Look closely</span></h3><p>' + line("aesthetic") + "</p></section>" : "") +
-      '<section class="block practice"><h3>下次再练<span class="en" lang="en">Review</span></h3>' +
-      "<p>连续标记已掌握，依次在 " + INTERVALS.join("、") + " 天后复习。还需复习的问题会立即加入复习列表。</p>" +
-      translation("If you keep marking a question as learned, review it after 1, 3, 7 and 30 days. Choose Practice again to put it back on your list now.") +
+      '<div class="practice"><details class="related"><summary>接着问' + translation("Explore more") + '</summary>' +
+      card.related.map(id => `<a href="#${id}"><span>${esc(byId.get(id).title)}${translation(EN[id].title)}</span></a>`).join("") + "</details>" +
       '<div class="mark">' +
       '<button class="known-btn">已掌握<span class="en" lang="en">Learned</span></button><button class="review-btn">还需复习<span class="en" lang="en">Practice again</span></button>' +
-      '</div><p class="mark-note" role="status"></p></section></div></article>');
+      '</div><p class="mark-note" role="status"></p></div></div></article>');
     forms[card.form](view.querySelector(".art"), card);
 
     const next = contents.options[contents.selectedIndex + 1];
