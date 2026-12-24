@@ -1,25 +1,18 @@
-# 知美学习 · Aesthetic Learning
+# 知美学习 · 问答百科
 
-> 开源知识卡：学各学科基础知识，做得好看只是顺带。
-> Open knowledge cards for learning fundamentals across subjects, built on learning science — beautiful by design, but beauty is the side effect, not the goal.
+从「叶子为什么是绿色的？」这样的问题出发，用图解、对照实验和三维模型学习各学科的基础知识。
 
-## 为什么做这个
-
-AI 时代，查答案的成本趋近于零，于是有人问：基础知识还用学吗？
-
-用。**基础知识是我们这个时代的下限。** AI 能替你检索、生成、执行，但判断对不对、问得出问不出好问题、看不看得懂它给的东西，靠的全是你脑子里已有的知识结构。下限决定你用 AI 的上限：基础越扎实，AI 放大的倍数越大；基础是空的，AI 给你什么你都只能照单全收。
-
-每张卡围绕一个基础问题展开。先看图、调参数或转动模型，再试着回答一道题，揭晓答案后对照讲解。图下的「查阅出处」能打开教材章节、研究论文或作品原文。
+在目录搜索问题或关键词，多个关键词用空格分开。搜索可与学科、专题和复习状态一起使用。点开问题后，在「查阅出处」核对原文，沿「接着问」读相关问题，也可以先自己回答「想一想」。每个问题都有独立的链接，例如打开首页后在地址末尾加 `#moon` 就能直达月相。返回目录时保留本次筛选和浏览位置。
 
 ## 按学科学习
 
-现有 15 张卡，按学科和专题归类。首页优先展示生物、地理和物理。点「科学」可集中看前五个学科，也可以直接选学科。
+现有 30 个问题，分属 10 个学科、24 个专题。首页优先展示生物、地理和物理。选「科学」可集中浏览下表五个学科的 22 个问题。
 
 | 学科 | 专题 | 从哪里读起 |
 |---|---|---|
-| 生物 | 植物形态 | [Biology 2e §30.4](https://openstax.org/books/biology-2e/pages/30-4-leaves) · 先辨认茎上的节，再看叶片的排列 |
-| 地理 | 地球运动 | [Astronomy 2e §4.2](https://openstax.org/books/astronomy-2e/pages/4-2-the-seasons) · 比较同一天不同纬度的昼长 |
-| 物理 | 几何光学、机械振动 | University Physics [第 3 卷 §1.5](https://openstax.org/books/university-physics-volume-3/pages/1-5-dispersion) 和 [第 1 卷 §15.4](https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums) |
+| 生物 | 植物形态、光合作用、植物水分、细胞结构、生态系统 | [Biology 2e §30.4](https://openstax.org/books/biology-2e/pages/30-4-leaves) · 先辨认茎上的节，再看叶片的排列 |
+| 地理 | 地球运动、日月运动、天气与水循环 | [Astronomy 2e §4.2](https://openstax.org/books/astronomy-2e/pages/4-2-the-seasons) · 比较同一天不同纬度的昼长 |
+| 物理 | 几何光学、机械振动、光与颜色、物质与密度、声波 | University Physics [第 3 卷 §1.5](https://openstax.org/books/university-physics-volume-3/pages/1-5-dispersion) 和 [第 1 卷 §15.4](https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums) |
 | 化学 | 分子结构 | [Organic Chemistry §1.6](https://openstax.org/books/organic-chemistry/pages/1-6-sp3-hybrid-orbitals-and-the-structure-of-methane) · 对照甲烷结构式与空间模型 |
 | 数学 | 数列与比例、立体几何 | [Contemporary Mathematics §13.1](https://openstax.org/books/contemporary-mathematics/pages/13-1-math-and-art) 和 [Discrete Mathematics §4.3](https://discrete.openmathbooks.org/preview/sec_planar.html) |
 
@@ -30,7 +23,7 @@ AI 时代，查答案的成本趋近于零，于是有人问：基础知识还�
 | 要理解的关系 | 形式 | 例子 |
 |---|---|---|
 | 固定结构或对照 | 静态图解 `diagram` | 二进制位值 |
-| 参数关系 | 二维滑杆 `interactive-2d` | 单摆、光的色散、叶序，固定一组参数与可调的一组对照 |
+| 参数关系 | 二维滑杆 `interactive-2d` | 单摆、光的色散、叶序、细胞大小做定值对照，月相对照轨道位置与所见亮面 |
 | 空间结构 | 可拖动的三维模型 `scene-3d` | 分子的形状、地球自转与昼夜、正多面体 |
 | 顺序或因果 | 时间线（规划中） | 历史事件的先后与联系 |
 | 地理分布 | 地图（规划中） | 气候带分布 |
@@ -70,15 +63,17 @@ python3 -m http.server 8000
     ["《University Physics》第 3 卷 1.5　色散", "https://openstax.org/books/university-physics-volume-3/pages/1-5-dispersion"]
   ],
   accent: "#3a6ea5",            // 学科色，同学科保持一致
-  title: "概念标题",
+  title: "白光为什么会分成彩色光？",
+  keywords: "光的色散",         // 常用说法或学科术语
+  related: ["sky", "refraction"], // 接着问，填写已有问题的 id
   essence: "一句话本质，不超过 30 字。",
   prompt: "引导读者观察什么？",  // 可选，省略时详情页沿用 essence
   heading: "为什么会这样？",    // 可选，讲解小标题
-  svg: `<svg viewBox="0 0 320 200">…</svg>`,  // 静态图解或三维预览，二维卡省略
+  svg: `<svg viewBox="0 0 320 200">…</svg>`,  // 静态图解或三维预览，二维卡可选目录预览
   explain: "短讲解：是什么、为什么、一个关键例子。事实须可核查。",
   question: "提取练习题：能凭回忆作答，不要是原文填空。",
   answer: "答案 + 一句为什么。",
-  aesthetic: "审美观察：指向这张卡自身的色彩/构图/字体，给出可迁移的规则。"
+  aesthetic: "可选的读图提示，指向图中能比较的细节。"
 }
 ```
 
@@ -94,7 +89,7 @@ python3 -m http.server 8000
 ## 路线图
 
 - [ ] 时间线呈现顺序与因果，地图呈现地理分布
-- [ ] 优先生物（细胞、光合作用、生态系统），再扩展地理（水循环、气候）和物理（力、能量、波），目标 100 张
+- [ ] 优先扩充生物（动物、遗传、生物多样性），再扩展地理（气候、地貌）和物理（力、能量、波），目标 100 问
 - [ ] 卡片难度分级与学科内学习路径
 - [ ] 复习到期提醒（可选、本地通知）
 - [ ] 打印版式：A6 卡片 PDF，一页四卡

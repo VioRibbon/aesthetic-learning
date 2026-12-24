@@ -8,10 +8,11 @@ window.CARDS = [
     ["MathWorld · 黄金比例", "https://mathworld.wolfram.com/GoldenRatio.html"],
     ["MathWorld · 黄金矩形", "https://mathworld.wolfram.com/GoldenRectangle.html"]
   ],
-  title: "黄金比例 φ ≈ 1.618",
+  title: "黄金比例是怎么算出来的？", keywords: "黄金比例 φ ≈ 1.618",
+  related: ["phyllotaxis", "platonic-solids"],
   essence: "整体与较长部分的比，等于较长与较短部分的比。",
   svg: `<svg viewBox="0 0 320 200"><g stroke="#2b2620" stroke-width="1.5"><rect x="30" y="20" width="258.885" height="160" fill="none"/><rect x="30" y="20" width="160" height="160" fill="#b8860b" fill-opacity=".14"/><rect x="190" y="20" width="98.885" height="98.885" fill="#b8860b" fill-opacity=".28"/></g><g text-anchor="middle" font-size="16" fill="#2b2620"><text x="110" y="107">1</text><text x="239" y="76">≈ 0.618</text></g></svg>`,
-  explain: "设长段为 a、短段为 b。若 (a + b)/a = a/b，这个比值就是黄金比例 φ，约为 1.618。图中大正方形的边长是 1，右侧小正方形的边长约为 0.618。切去大正方形，余下的矩形转过 90°，长宽比仍是 φ。斐波那契数列 1、1、2、3、5、8……中，从第三项起，每项是前两项之和，后一项与前一项的比值逐渐趋近 φ。",
+  explain: "设长段为 a、短段为 b。若 (a + b)/a = a/b，这个比值就是黄金比例 φ。把 (a + b)/a 写成 1 + b/a，就得到 φ = 1 + 1/φ。解方程 φ² − φ − 1 = 0，取正根，得到 (1 + √5)/2 ≈ 1.618。图中大正方形的边长是 1，右侧小正方形的边长约为 0.618。切去大正方形，余下的矩形转过 90°，长宽比仍是 φ。斐波那契数列 1、1、2、3、5、8……中，从第三项起，每项是前两项之和，后一项与前一项的比值逐渐趋近 φ。",
   question: "斐波那契数列 34、55 之后一项是多少？55/34 约等于多少？",
   answer: "34 + 55 = 89。55 ÷ 34 ≈ 1.618。",
   aesthetic: "遮住左边的大正方形。剩下的窄长矩形里，还能切出哪个正方形？"
@@ -22,7 +23,8 @@ window.CARDS = [
     ["《University Physics》第 3 卷 1.3　折射", "https://openstax.org/books/university-physics-volume-3/pages/1-3-refraction"],
     ["《University Physics》第 3 卷 1.5　色散", "https://openstax.org/books/university-physics-volume-3/pages/1-5-dispersion"]
   ],
-  title: "光的色散", heading: "为什么紫光偏折得更多？", prompt: "把入射角从 52° 调到 65°，红光和紫光张得更开，还是更靠近？",
+  title: "白光为什么会分成彩色光？", keywords: "光的色散", heading: "为什么紫光偏折得更多？", prompt: "把入射角从 52° 调到 65°，红光和紫光张得更开，还是更靠近？",
+  related: ["sky", "refraction"],
   essence: "白光穿过普通玻璃三棱镜，紫光比红光偏折得更多。",
   explain: "入射角是光线与入射面法线（虚线）的夹角。普通玻璃对紫光的折射率比对红光的大，所以进入玻璃时，紫光更靠近法线。光离开玻璃时再次折射，红光与紫光分得更开。这里用六条光线代表连续光谱，棱镜顶角为 60°，折射率取 1.62 到 1.67 的示例值。在滑杆范围内，入射角越大，两束出射光的夹角越小。",
   question: "如果三棱镜对所有颜色的折射率都相同，白光穿过后会怎样？",
@@ -34,7 +36,8 @@ window.CARDS = [
   topic: "机械振动", sources: [
     ["《University Physics》第 1 卷 15.4　单摆", "https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums"]
   ],
-  title: "单摆的周期", heading: "怎样才算一个周期？", prompt: "摆长变成四倍，来回摆一次要多久？",
+  title: "单摆越长，周期怎么变？", keywords: "单摆的周期", heading: "怎样才算一个周期？", prompt: "摆长变成四倍，来回摆一次要多久？",
+  related: ["echo", "earth"],
   essence: "同一地点小幅摆动，摆长变为四倍，周期约为两倍。",
   explain: "摆球从最右端出发，经过最低点，摆到最左端，再回到最右端，才算一个周期。左边的摆长固定在 0.25 米。把右边调到 1 米，长摆走一个来回，短摆正好走两个。小角度下，理想单摆的周期近似为 T = 2π√(L/g)。L 是悬点到摆球质心的距离，图中取 g = 9.81 m/s²。",
   question: "想让摆钟走慢一点，应该把摆长调长还是调短？换个更重的摆球呢？",
@@ -48,11 +51,12 @@ window.CARDS = [
     ["Okabe（2015）叶序与黄金角", "https://www.nature.com/articles/srep15358"],
     ["向日葵花盘上的小花排列", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9974144/"]
   ],
-  title: "叶序与黄金角", heading: "发散角怎样影响叶片的排列？", prompt: "从茎顶俯看，为什么左边的叶片只排成三列？",
+  title: "叶子怎样沿着茎错开长？", keywords: "叶序与黄金角", heading: "发散角怎样影响叶片的排列？", prompt: "从茎顶俯看，为什么左边的叶片只排成三列？",
+  related: ["leaf-green", "stomata"],
   flowerPrompt: "把右边的角度从 120° 调到 137.5°，小花的排列有什么变化？",
   flowerHeading: "花盘上的螺旋是怎样排出来的？",
   flowerExplain: "向日葵的花盘由许多小花组成。图中两边各用 180 个点代表 180 朵小花。左边每次转 120°，每三步就回到同一方向，许多点挤在一起。右边调到 137.5°，相邻的点错开，能看见向两个方向延伸的螺旋。这里用固定角度模拟排列，真实花盘的小花数目和间距会有变化。",
-  essence: "从茎顶俯看，叶片有的排成几列，有的沿螺旋错开。",
+  essence: "从茎顶俯看，相邻叶片绕茎错开的角度叫发散角。",
   explain: "叶序是叶片在茎上的排列。先找到茎上长叶的地方，叫作节。每节两片叶相对叫对生，三片或更多围成一圈叫轮生。图里每节只有一片叶。相邻两片叶绕茎错开的角度叫发散角，用红弧标出。每次转 120°，三步就回到原方向。许多植物在茎尖形成新叶时，发散角接近黄金角。模型取 137.5°，恰好 144 步转完 55 圈。这是取近似值后的结果。",
   question: "发散角为 120° 时，为什么只能看到三列？换成 90° 呢？",
   answer: "360° ÷ 120° = 3，第四片叶与第一片同向。换成 90°，每四步回到原方向，会看到四列。",
@@ -64,7 +68,8 @@ window.CARDS = [
     ["王维《山居秋暝》", "https://zh.wikisource.org/zh/山居秋暝"],
     ["《重编国语辞典修订本》「对仗」", "https://dict.revised.moe.edu.tw/dictView.jsp?ID=48195"]
   ],
-  title: "诗句中的对仗",
+  title: "怎样看出两句诗的对仗？", keywords: "诗句中的对仗",
+  related: ["yixiang", "negative-space"],
   essence: "上下两句结构相应，位置相同的词语也互相对应。",
   svg: `<svg viewBox="0 0 320 200"><g fill="#2b2620" text-anchor="middle" font-size="22"><text x="80" y="56">明月</text><text x="170" y="56">松间</text><text x="248" y="56">照</text><text x="80" y="133">清泉</text><text x="170" y="133">石上</text><text x="248" y="133">流</text><text x="160" y="178" font-size="14">王维《山居秋暝》</text></g><path d="M80 68v34m90-34v34m78-34v34" stroke="#8e44ad" stroke-dasharray="4 4"/></svg>`,
   explain: "王维《山居秋暝》里，「明月」对「清泉」，都写景物。「松间」对「石上」，都交代位置。「照」对「流」，都是动词。读这两句，既能看到月光穿过松林，也能想象泉水流过山石。",
@@ -78,7 +83,8 @@ window.CARDS = [
     ["张九龄《望月怀远》", "https://zh.wikisource.org/wiki/望月懷遠"],
     ["《重编国语辞典修订本》「意象」", "https://dict.revised.moe.edu.tw/dictView.jsp?ID=151656&la=1&powerMode=0"]
   ],
-  title: "诗里的明月意象",
+  title: "诗里的明月为什么能寄托思念？", keywords: "诗里的明月意象",
+  related: ["duizhang", "moon"],
   essence: "读诗时，把眼前的景物和诗中寄托的感情联系起来。",
   svg: `<svg viewBox="0 0 320 200"><circle cx="238" cy="52" r="30" fill="#e9c46a"/><circle cx="238" cy="52" r="30" fill="none" stroke="#b8860b"/><path d="M0 158 Q80 138 160 154 T320 148 L320 200 L0 200 Z" fill="#3a6ea5" opacity=".25"/><path d="M0 168 Q90 152 180 164 T320 160" fill="none" stroke="#3a6ea5" stroke-width="2"/><g stroke="#2b2620" stroke-width="2" fill="none"><path d="M137 150 l14 -26 l14 26"/><path d="M151 124 v-18"/></g><path d="M40 60 q10 -8 20 0 q10 -8 20 0" stroke="#2b2620" fill="none" stroke-width="1.8"/><text x="30" y="105" font-size="15" fill="#2b2620" font-family="'Noto Serif SC','Songti SC',serif">海上生明月</text><text x="30" y="128" font-size="15" fill="#2b2620" font-family="'Noto Serif SC','Songti SC',serif">天涯共此时</text></svg>`,
   explain: "张九龄《望月怀远》开头写「海上生明月，天涯共此时」。第一句写眼前所见，第二句想到远方的人。结合诗题和后文的「竟夕起相思」，可以把明月读作寄托思念的意象。",
@@ -91,7 +97,8 @@ window.CARDS = [
   topic: "科技史", sources: [
     ["沈括《梦溪笔谈》卷十八　毕昇制活版", "https://zh.wikisource.org/zh/夢溪筆談/卷18"]
   ],
-  title: "活字印刷术",
+  title: "活字印刷的字是怎么复用的？", keywords: "活字印刷术",
+  related: ["duizhang", "binary"],
   essence: "每个字单独制成字模，印完一版再拆开重排。",
   svg: `<svg viewBox="0 0 320 200">${["知","美","学","习","印","刷","活","字","毕","昇","宋","版"].map((c,i)=>{const x=45+(i%6)*40,y=35+Math.floor(i/6)*62;const hot=i===7;return `<g transform="rotate(${(i%3-1)*3} ${x+17} ${y+17})"><rect x="${x}" y="${y}" width="34" height="34" rx="3" fill="${hot?"#b03a2e":"#f3e9d2"}" stroke="#a0522d" stroke-width="1.5"/><text x="${x+17}" y="${y+24}" font-size="19" text-anchor="middle" fill="${hot?"#fff":"#2b2620"}" font-family="'Noto Serif SC','Songti SC',serif">${c}</text></g>`}).join("")}<text x="160" text-anchor="middle" y="185" font-size="13" fill="#2b2620">北宋庆历年间 · 毕昇的胶泥活字</text></svg>`,
   explain: "沈括在《梦溪笔谈》里记载，北宋庆历年间，毕昇用胶泥刻字，一字一枚，用火烧硬。排印时，先把字排进铁框，靠加热后变软的黏合材料固定，再把字面压平。印完重新加热，就能把字取下来。",
@@ -104,7 +111,8 @@ window.CARDS = [
   topic: "色彩", sources: [
     ["新墨西哥州立大学《A Guide to Color》色相环与互补色", "https://pubs.nmsu.edu/_c/C316.pdf#page=6"]
   ],
-  title: "色相环上的互补色",
+  title: "怎样在色相环上找互补色？", keywords: "色相环上的互补色",
+  related: ["leaf-green", "negative-space"],
   essence: "在同一个色相环上，正对的两种颜色互为补色。",
   svg: `<svg viewBox="0 0 320 200"><g>${["#d64541","#e05b31","#e88722","#eda935","#efce44","#97b543","#368154","#2a908d","#3a6ea5","#5b5ea6","#844d99","#b44278"].map((c,i)=>{const a1=(i*30-90)*Math.PI/180,a2=((i+1)*30-90)*Math.PI/180;return `<path d="M115 100 L${(115+72*Math.cos(a1)).toFixed(1)} ${(100+72*Math.sin(a1)).toFixed(1)} A72 72 0 0 1 ${(115+72*Math.cos(a2)).toFixed(1)} ${(100+72*Math.sin(a2)).toFixed(1)} Z" fill="${c}"/>`}).join("")}</g><line x1="134" y1="30" x2="96" y2="170" stroke="#2b2620" stroke-width="2" stroke-dasharray="5 4"/><circle cx="115" cy="100" r="30" fill="#faf5ea"/><rect x="218" y="48" width="72" height="44" fill="#d64541"/><rect x="218" y="92" width="72" height="44" fill="#368154"/><text x="230" y="162" font-size="13" fill="#2b2620">红 ↔ 绿</text><text x="115" text-anchor="middle" y="105" font-size="13" fill="#2b2620">色相环</text></svg>`,
   explain: "图中采用传统绘画的红、黄、蓝色相环。沿直径从红色穿过圆心，对面是绿色。同样的方法还能找到蓝与橙、黄与紫。换用其他色彩模型，互补关系也可能不同。",
@@ -118,7 +126,8 @@ window.CARDS = [
     ["普林斯顿大学艺术博物馆 · 正空间与负空间（第 7 页）", "https://static.artmuseum.princeton.edu/asian-art/docs/chinese_landscape_resource.pdf#page=7"],
     ["王维《山居秋暝》", "https://zh.wikisource.org/zh/山居秋暝"]
   ],
-  title: "留白：空也是形",
+  title: "画里的空白有什么用？", keywords: "留白：空也是形",
+  related: ["yixiang", "complementary"],
   essence: "主体周围和主体之间的空处也有形状。",
   svg: `<svg viewBox="0 0 320 200"><rect x="25" y="18" width="270" height="164" fill="#fdfaf2" stroke="#2b2620" stroke-width="1.5"/><path d="M25 150 Q90 118 150 138 T295 128 L295 182 L25 182 Z" fill="#2b2620" opacity=".82"/><circle cx="248" cy="58" r="17" fill="#b03a2e"/><path d="M52 66 q9 -7 18 0 q9 -7 18 0" stroke="#2b2620" fill="none" stroke-width="1.8"/><text x="42" y="46" font-size="14" fill="#2b2620" font-family="'Noto Serif SC','Songti SC',serif">空山新雨后</text></svg>`,
   explain: "看这幅图，山的轮廓、红日和飞鸟占据了画面的一部分。它们周围的区域叫负空间。顺着山脊向右看，山的上缘也是天空的下缘。画山的同时，天空的形状也就定了下来。",
@@ -131,7 +140,8 @@ window.CARDS = [
   topic: "数据表示", sources: [
     ["《Introduction to Computer Science》5.3　二进制表示", "https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation"]
   ],
-  title: "二进制的位值",
+  title: "只用 0 和 1 怎么表示数字？", keywords: "二进制的位值",
+  related: ["recursion", "golden-ratio"],
   essence: "从个位向左，每移一位，位值就翻一倍。",
   svg: `<svg viewBox="0 0 320 200">${[1,0,1,1,0,1].map((b,i)=>{const x=38+i*42;return `<rect x="${x}" y="52" width="36" height="48" rx="4" fill="${b?"#2a7f7f":"#efe7d6"}" stroke="#2a7f7f" stroke-width="1.5"/><text x="${x+18}" y="84" font-size="24" text-anchor="middle" fill="${b?"#fff":"#2b2620"}" font-family="monospace">${b}</text><text x="${x+18}" y="122" font-size="13" text-anchor="middle" fill="#666">${2**(5-i)}</text>`}).join("")}<text x="160" text-anchor="middle" y="158" font-size="16" fill="#2b2620">101101₂ = 32+8+4+1 = 45</text><text x="160" text-anchor="middle" y="40" font-size="13" fill="#666">位值（2 的幂）</text></svg>`,
   explain: "二进制每一位只能写 0 或 1。从个位向左，位值依次是 1、2、4、8、16、32……读 101101₂ 时，只把数字为 1 的各位对应的位值相加，得到 32 + 8 + 4 + 1 = 45。",
@@ -144,7 +154,8 @@ window.CARDS = [
   topic: "算法", sources: [
     ["Runestone · Visualizing Recursion　用递归画树", "https://author.runestone.academy/ns/books/published/httlacs/intro-recursion_visualizing-recursion.html"]
   ],
-  title: "用递归画一棵树",
+  title: "怎么用递归画出一棵树？", keywords: "用递归画一棵树",
+  related: ["binary", "phyllotaxis"],
   essence: "每根枝条末端都按同一规则分叉，直到达到指定层数。",
   svg: `<svg viewBox="0 0 320 200">${(()=>{let s="";const branch=(x,y,len,ang,d)=>{if(d===0)return;const x2=x+len*Math.cos(ang),y2=y+len*Math.sin(ang);s+=`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${d>3?"#5d4037":"#4a7c59"}" stroke-width="${(d*0.7).toFixed(1)}" stroke-linecap="round"/>`;branch(x2,y2,len*0.72,ang-0.42,d-1);branch(x2,y2,len*0.72,ang+0.42,d-1)};branch(160,188,52,-Math.PI/2,8);return s})()}</svg>`,
   explain: "递归指函数直接或间接地调用自己。画这棵树时，每画完一根枝条，就从末端向左右各画一棵更小的树。子枝长度取上一层的 72%，每次调用时剩余层数减一，减到零就停止。",
@@ -159,7 +170,8 @@ window.CARDS = [
     ["《Psychology 2e》8.4　记忆策略", "https://openstax.org/books/psychology-2e/pages/8-4-ways-to-enhance-memory"],
     ["Cepeda 等（2006）分散练习与言语回忆综述", "https://wixtedlab.ucsd.edu/publications/wixted/Cepeda_et_al_%282006%29.pdf"]
   ],
-  title: "遗忘曲线与间隔效应",
+  title: "为什么分开几次学更容易记住？", keywords: "遗忘曲线与间隔效应",
+  related: ["recursion", "binary"],
   essence: "同样的学习时间，分散练习通常更有利于长期记忆。",
   svg: `<svg viewBox="0 0 320 200"><line x1="42" y1="18" x2="42" y2="162" stroke="#2b2620" stroke-width="1.5"/><line x1="42" y1="162" x2="300" y2="162" stroke="#2b2620" stroke-width="1.5"/><path d="M92 118 Q121 146 300 152" fill="none" stroke="#736c61" stroke-width="2" stroke-dasharray="5 4"/><path d="M42 30 Q66 92 92 118 L92 34 Q128 96 158 116 L158 36 Q200 92 232 110 L232 38 Q272 84 300 98" fill="none" stroke="#b03a2e" stroke-width="2.5"/><g fill="#b03a2e"><circle cx="92" cy="118" r="4"/><circle cx="158" cy="116" r="4"/><circle cx="232" cy="110" r="4"/></g><g font-size="12" fill="#2b2620"><text x="77" y="181">复习</text><text x="145" y="181">复习</text><text x="220" y="181">复习</text><text x="274" y="181">时间</text><text x="8" y="34">记忆</text><text x="8" y="50">保持</text><text x="244" y="35">分散复习</text><text x="245" y="127" fill="#665d51">不复习</text></g></svg>`,
   explain: "艾宾浩斯通过重新学习无意义音节来研究记忆保持，观察到遗忘先快后慢。另一个问题是怎样安排练习。研究发现，把练习分散到不同时间，通常比集中在一起更有利于日后的回忆。合适的间隔和想记多久有关。图中曲线只示意复习前后的变化，不代表个人测量结果。",
@@ -172,7 +184,8 @@ window.CARDS = [
   topic: "分子结构", sources: [
     ["《Organic Chemistry》1.6　甲烷的结构（图 1.12）", "https://openstax.org/books/organic-chemistry/pages/1-6-sp3-hybrid-orbitals-and-the-structure-of-methane"]
   ],
-  title: "分子的形状", prompt: "纸上画成十字的甲烷，四个氢原子在同一平面上吗？",
+  title: "甲烷分子里的氢原子怎样排列？", keywords: "分子的形状", prompt: "纸上画成十字的甲烷，四个氢原子在同一平面上吗？",
+  related: ["platonic-solids", "ice"],
   essence: "甲烷的四个氢原子位于正四面体的四个顶点。",
   svg: `<svg viewBox="0 0 320 200"><path d="M71 53 238 36 185 168 129 117Z M71 53 185 168 M238 36 129 117" fill="none" stroke="#97532f" stroke-dasharray="4 4"/><path d="M71 53 156 94 238 36 M129 117 156 94 185 168" stroke="#544439" stroke-width="6" fill="none"/><path d="M127 80Q151 50 182 76" fill="none" stroke="#b03a2e" stroke-width="2"/><text x="130" y="32" fill="#b03a2e" font-size="15">109.5°</text><circle cx="156" cy="94" r="21" fill="#302923"/><g fill="#cb804b" stroke="#97532f"><circle cx="71" cy="53" r="15"/><circle cx="238" cy="36" r="14"/><circle cx="129" cy="117" r="11"/><circle cx="185" cy="168" r="17"/></g></svg>`,
   explain: "甲烷（CH₄）中，碳原子在正四面体的中心，四条碳氢键等长。转动模型，看看投影中的夹角怎样变化。实际的 H–C–H 键角都约为 109.5°，红弧标出了其中一个。",
@@ -187,7 +200,8 @@ window.CARDS = [
     ["《Astronomy 2e》4.2　四季与地轴倾斜", "https://openstax.org/books/astronomy-2e/pages/4-2-the-seasons"],
     ["联合国粮农组织《作物蒸散量》第 3 章　昼长计算", "https://www.fao.org/4/X0490e/x0490e07.htm"]
   ],
-  title: "地球自转与昼夜", heading: "红点什么时候越过晨昏线？", prompt: "北半球冬至这天，为什么赤道上有日出日落，北纬 70° 却整天看不到太阳？",
+  title: "为什么会出现极夜？", keywords: "地球自转与昼夜 极昼 太阳不落山", heading: "红点什么时候越过晨昏线？", prompt: "北半球冬至这天，为什么赤道上有日出日落，北纬 70° 却整天看不到太阳？",
+  related: ["seasons", "moon"],
   essence: "地球自转带来昼夜交替，地轴倾斜影响昼夜长短。",
   svg: `<svg viewBox="0 0 320 200"><g stroke="#97532f" fill="none" stroke-width="2"><path d="M15 70h57l-8 -5m8 5-8 5M15 100h57l-8 -5m8 5-8 5M15 130h57l-8 -5m8 5-8 5"/></g><circle cx="165" cy="100" r="74" fill="#203f43"/><path d="M165 26a74 74 0 0 0 0 148Z" fill="#b9d6c0"/><g transform="rotate(23.5 165 100)" fill="none"><path d="M165 0V200" stroke="#b03a2e" stroke-width="2"/><ellipse cx="165" cy="100" rx="39" ry="74" stroke="#709e91"/><path d="M91 100h148m-138 -37h128m-128 74h128" stroke="#709e91"/></g><g text-anchor="middle" font-size="15" stroke-width="5" paint-order="stroke"><text x="128" y="105" fill="#213f41" stroke="#b9d6c0">昼</text><text x="203" y="105" fill="#fffdf6" stroke="#203f43">夜</text></g><text x="218" y="30" fill="#97392c" font-size="14">23.5°</text></svg>`,
   explain: "地球自西向东转。图中太阳光从左边照来，昼夜的分界叫晨昏线。看赤道上的红点，从亮处转入暗处是日落，反过来是日出。地轴与公转轨道平面的垂线约成 23.5°。北半球冬至时，北极背向太阳，北纬 70° 的红点整圈都在暗处，南纬 70° 则整圈都在亮处。图中以太阳中心越过地平线为准，忽略大气折射和地形遮挡。",
@@ -201,12 +215,309 @@ window.CARDS = [
     ["《Discrete Mathematics: An Open Introduction》4.3　平面图与欧拉公式", "https://discrete.openmathbooks.org/preview/sec_planar.html"],
     ["MathWorld · 五种正多面体的顶点、棱和面", "https://mathworld.wolfram.com/PlatonicSolid.html"]
   ],
-  title: "正多面体", prompt: "换一种正多面体，顶点、棱和面之间的什么关系没变？",
+  title: "凸多面体的顶点、棱和面有何关系？", keywords: "正多面体", prompt: "换一种正多面体，顶点、棱和面之间的什么关系没变？",
+  related: ["methane", "cell-size"],
   essence: "五种凸正多面体都满足 V − E + F = 2。",
   svg: `<svg viewBox="0 0 320 200"><g stroke="#5c421a" stroke-width="2" stroke-linejoin="round"><path d="M90 53 177 25 230 60 143 88Z" fill="#f5dfa4"/><path d="M90 53 143 88V175L90 140Z" fill="#b27722"/><path d="M143 88 230 60V147L143 175Z" fill="#e8b855"/><path d="M177 25V112L90 140M177 112 230 147" fill="none" stroke-dasharray="4 5"/></g></svg>`,
   explain: "这里讨论凸正多面体。它的每个面都是全等的正多边形，每个顶点相接的面数也一样。转一转正方体，数出顶点 V、棱 E 和面 F，别漏掉背面。再换一种，看看哪一个结果始终不变。欧拉公式对所有凸多面体都成立。",
   question: "正十二面体有 12 个五边形面。它有多少条棱、多少个顶点？",
   answer: "每条棱由两个面共用，棱数是 12 × 5 ÷ 2 = 30。代入欧拉公式，顶点数是 2 + 30 − 12 = 20。",
   aesthetic: "同一种赭黄，朝向光源的面更亮。即使不画阴影，明暗交界处也能看出相邻两个面的折角。"
+},
+{
+  id: "leaf-green", form: "diagram", subject: "生物", accent: "#4a7c59",
+  topic: "光合作用", sources: [
+    ["《Biology 2e》8.2　叶绿素的吸收光谱（图 8.14）", "https://openstax.org/books/biology-2e/pages/8-2-the-light-dependent-reactions-of-photosynthesis"]
+  ],
+  title: "叶子为什么是绿色的？", keywords: "绿叶 树叶 叶片为什么是绿色的",
+  related: ["carbon", "sky"],
+  essence: "叶绿素较少吸收绿光，较多绿光被反射或透过。",
+  svg: `<svg class="plate" viewBox="0 0 320 200">
+    <path fill="#93b56d" stroke="#2b6945" d="M70 132Q111 68 253 93Q214 162 70 132Z"/>
+    <path fill="none" stroke="#e9ecc0" d="M70 132L253 93M130 119L143 98M130 119L160 135M179 109L193 94M179 109L205 123"/>
+    <path stroke="#b03a2e" d="M64 40l71 70"/><path stroke="#386aaa" d="M81 40l62 68"/>
+    <path stroke="#174629" d="M72 40l68 70 74-70m-16 3 16-3-3 16M140 110l59 55m-15-1 15 1-2-14"/>
+    <text x="71" y="29">白光</text><text x="236" y="31">反射的绿光</text><text x="239" y="180">透过的绿光</text>
+  </svg>`,
+  explain: "光照到绿叶上，有些光被吸收，有些被反射，还有些穿过叶片。叶绿素对不同颜色的光吸收程度不同。在白光下，反射回来的光里绿色成分相对突出，所以我们看见绿色。把叶子举到亮处，透过来的光也常带着绿色。叶片也会吸收一部分绿光。",
+  question: "一片叶子看起来很绿，能推断它把所有绿光都反射回来了吗？",
+  answer: "不能。看到的颜色取决于进入眼睛的光中各种颜色的相对比例，部分绿光还会透过叶片或被吸收。"
+},
+{
+  id: "carbon", form: "diagram", subject: "生物", accent: "#4a7c59",
+  topic: "光合作用", sources: [
+    ["《Biology 2e》8.3　碳固定与糖的合成", "https://openstax.org/books/biology-2e/pages/8-3-using-light-energy-to-make-organic-molecules"],
+    ["《Biology 2e》30.5　水分运输和气孔调节", "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"],
+    ["《Biology 2e》3.2　碳水化合物与纤维素", "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"]
+  ],
+  title: "树干里的碳从哪里来？", keywords: "树木 植物生长 木头",
+  related: ["stomata", "energy"],
+  essence: "木材里的碳主要来自空气中的二氧化碳。",
+  svg: `<svg class="plate" viewBox="0 0 320 200">
+    <circle cx="58" cy="49" r="18" fill="#efc46b" stroke="#b5792a"/>
+    <path stroke="#b5792a" d="M78 67l24 23-2-11m2 11-12-2"/>
+    <path fill="#719961" stroke="#366048" d="M152 136Q90 154 76 95Q142 82 152 136Z"/>
+    <path stroke="#366048" d="M87 101L152 136V177M152 135Q153 97 180 82"/>
+    <path fill="#a1b77c" stroke="#366048" d="M159 106Q152 55 216 58Q208 108 159 106Z"/>
+    <path stroke="#366048" d="M159 106L205 66"/>
+    <path stroke="#a43322" d="M150 39l30 22-2-10m2 10-11 1M193 111h47l-8-6m8 6-8 6M255 130v24l-6-8m6 8 6-8"/>
+    <text x="143" y="26">二氧化碳</text><text x="48" y="81">光能</text><text x="258" y="116">糖</text><text x="254" y="175">纤维素</text><text x="110" y="176">水</text><path stroke="#3a6ea5" d="M128 171v-23l-5 7m5-7 5 7"/>
+  </svg>`,
+  explain: "一棵小树长成大树，木材里的碳怎样进入树体？二氧化碳通过气孔进入叶片。叶绿体利用光能，把二氧化碳中的碳固定下来，合成糖类。糖被运到生长的部位，一部分用来制造细胞壁里的纤维素。根吸收的水和矿质元素也参与树木生长。",
+  question: "树根能吸到充足的水和矿质元素，如果一直没有二氧化碳，能单靠这些原料制造新的糖吗？",
+  answer: "不能。水和矿质元素无法替代二氧化碳提供光合作用固定的碳。短时间内，树还可以动用原先储存的有机物。"
+},
+{
+  id: "stomata", form: "diagram", subject: "生物", accent: "#4a7c59",
+  topic: "植物水分", sources: [
+    ["《Biology 2e》30.5　水分运输和气孔调节", "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"],
+    ["《Biology 2e》8.1　光合作用概述", "https://openstax.org/books/biology-2e/pages/8-1-overview-of-photosynthesis"]
+  ],
+  title: "叶片上的气孔为什么会开合？", keywords: "蒸腾 气体交换 叶子",
+  related: ["xylem", "wilt"],
+  essence: "气孔打开方便二氧化碳进入，也会让水分更容易散失。",
+  svg: `<svg class="plate" viewBox="0 0 320 200">
+    <g stroke="#467554" fill="#a6c48b"><path d="M67 44C6 44 6 138 67 138C85 138 85 114 68 113C43 113 43 69 68 69C85 69 85 44 67 44ZM101 44C162 44 162 138 101 138C83 138 83 114 100 113C125 113 125 69 100 69C83 69 83 44 101 44Z"/>
+    <path d="M247 44C181 37 181 145 247 138Q242 91 247 44ZM251 44C317 37 317 145 251 138Q256 91 251 44Z"/></g>
+    <path stroke="#9e3d2c" d="M81 30V96l-5-8m5 8 5-8"/><path stroke="#316693" d="M89 105V39l-5 8m5-8 5 8"/>
+    <text x="51" y="22">CO₂ 入</text><text x="126" y="30">水汽出</text><text x="83" y="174">气孔张开</text><text x="249" y="174">气孔收窄</text>
+  </svg>`,
+  explain: "在叶片表面，成对的保卫细胞围出一条小缝。保卫细胞吸水膨胀时，小缝通常张开。叶片进行光合作用、外界空气较干时，二氧化碳通过气孔向内扩散，水蒸气则向外扩散。缺水时，许多植物会缩小气孔开度，减慢失水。",
+  question: "炎热干燥时关闭气孔能保水，代价是什么？",
+  answer: "外界二氧化碳进入叶片的速度也会降低，光合作用可能因此受到限制。"
+},
+{
+  id: "xylem", form: "diagram", subject: "生物", accent: "#4a7c59",
+  topic: "植物水分", sources: [
+    ["《Biology 2e》30.5　水分运输和气孔调节", "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"]
+  ],
+  title: "水怎么从树根爬到树梢？", keywords: "树木吸水 蒸腾作用 导管",
+  related: ["stomata", "clouds"],
+  essence: "叶片蒸腾产生拉力，沿木质部的水柱向下传递。",
+  svg: `<svg class="plate" viewBox="0 0 320 200">
+    <path fill="#a7bc83" stroke="#436d4c" d="M120 109Q81 124 72 95Q31 100 47 68Q41 45 74 46Q97 15 128 42Q161 25 170 53Q216 67 180 95Q175 114 133 108Z"/>
+    <path fill="#c8a575" stroke="#765339" d="M94 177Q132 150 113 82L130 88Q122 154 162 177L126 163Z"/>
+    <path stroke="#886745" d="M22 157H290M115 167L60 187M145 168L200 187"/>
+    <path stroke="#28618b" d="M72 179L122 158V63l-6 12m6-12 6 12M88 66Q67 49 86 22l-10 4m10-4 2 10M148 63Q182 49 169 17l-4 10m4-10 11 6"/>
+    <path stroke="#335741" stroke-dasharray="3 4" d="M133 128H221M177 39H221"/>
+    <text x="250" y="44">蒸腾</text><text x="250" y="133">木质部</text><text x="251" y="182">根吸水</text>
+  </svg>`,
+  explain: "水从叶肉细胞湿润的细胞壁表面蒸发，水蒸气经气孔离开叶片。细胞壁细孔里的水面变得更弯，产生拉动水的张力。水分子彼此吸引，使木质部里的水能连成水柱。上端的水被拉走，下方的水跟着补上，根再从土壤中吸水。",
+  question: "空气变得更湿，如果温度和气孔开度不变，这股拉力通常怎样变化？",
+  answer: "叶片内外的水蒸气浓度差减小，蒸腾减慢，蒸腾产生的拉力通常也会减弱。"
+},
+{
+  id: "wilt", form: "diagram", subject: "生物", accent: "#4a7c59",
+  topic: "植物水分", sources: [
+    ["《Biology 2e》5.2　渗透与膨压（图 5.14）", "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"],
+    ["《Biology 2e》30.5　水分运输和气孔调节", "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"]
+  ],
+  title: "植物缺水为什么会打蔫？", keywords: "萎蔫 蔫了 枯萎",
+  related: ["stomata", "cell-size"],
+  essence: "细胞失水，膨压减小，柔嫩的组织就会变软。",
+  svg: `<svg class="plate" viewBox="0 0 320 200">
+    <g fill="#dce5c3" stroke="#4d784d" stroke-width="4"><rect x="29" y="35" width="106" height="113" rx="18"/><rect x="185" y="35" width="106" height="113" rx="18"/></g>
+    <g fill="#9acbd3" stroke="#367082"><rect x="38" y="44" width="88" height="95" rx="24"/><ellipse cx="238" cy="91" rx="30" ry="33"/></g>
+    <path stroke="#275675" d="M82 64V39m-5 7 5-7 5 7M82 118v26l-5-7m5 7 5-7M108 91h23l-7 5m7-5-7-5M56 91H33l7 5m-7-5 7-5"/>
+    <text x="82" y="96">液泡</text><text x="238" y="96">液泡</text><text x="82" y="176">充水 · 膨压高</text><text x="238" y="176">失水 · 膨压低</text>
+  </svg>`,
+  explain: "叶片蒸腾失水比根吸水快时，叶肉细胞会逐渐失水。充水时，细胞里的大液泡把细胞内容物向外撑，细胞壁限制它继续膨胀。这种向外的压力叫膨压。水分减少，液泡缩小，膨压降低，叶片就可能软下来。",
+  question: "为什么轻度萎蔫的草本植物补水后有时又能挺起来？",
+  answer: "如果细胞还没有严重受损，水可以通过渗透进入细胞，使液泡重新增大，膨压也随之恢复。"
+},
+{
+  id: "cell-size", form: "interactive-2d", subject: "生物", accent: "#4a7c59",
+  topic: "细胞结构", sources: [
+    ["《Biology 2e》4.2　细胞大小与表面积", "https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells"]
+  ],
+  title: "为什么多数细胞都很小？", keywords: "表面积体积比 细胞大小",
+  prompt: "左边固定棱长为 1。把右边放大，表面积和体积哪个增长更快？",
+  related: ["wilt", "platonic-solids"],
+  essence: "形状相同时，细胞越大，单位体积的表面积越小。",
+  svg: `<svg class="plate" viewBox="0 0 320 200">
+    <g stroke="#3a674a"><path fill="#a0bf89" d="M46 84l36 10v36l-36-10ZM169 58l72 20v72l-72-20Z"/>
+    <path fill="#568362" d="M82 94l22-14v36l-22 14ZM241 78l44-28v72l-44 28Z"/>
+    <path fill="#e3e9bd" d="M46 84l22-14 36 10-22 14ZM169 58l44-28 72 20-44 28Z"/>
+    <path stroke-dasharray="3 3" stroke-width="1" d="M205 140V68l44-28M169 94l72 20 44-28M191 44l72 20v72"/></g>
+    <text x="76" y="56">棱长 1</text><text x="173" y="27">棱长 2</text><text x="76" y="178">面积 6 · 体积 1</text><text x="228" y="178">面积 24 · 体积 8</text>
+  </svg>`,
+  explain: "细胞通过细胞膜和外界交换物质。把细胞简化成立方体，图中用同一长度单位比较。棱长从 1 增到 2，表面积从 6 增到 24，体积却从 1 增到 8。表面积与体积的比值减半，单位体积可用的交换面积减少。这是限制细胞大小的因素之一，有些细胞会用扁平的形状或表面突起来增大交换面积。",
+  question: "把棱长为 2 的立方体分成八个互相分开的单位小立方体，体积之和和表面积之和各怎样变化？",
+  answer: "总体积仍是 8。每个小立方体的表面积是 6，合计 48，是原来的两倍。切开后，内部的面也暴露出来了。"
+},
+{
+  id: "energy", form: "diagram", subject: "生物", accent: "#4a7c59",
+  topic: "生态系统", sources: [
+    ["《Biology 2e》46.2　生态系统的能量流动", "https://openstax.org/books/biology-2e/pages/46-2-energy-flow-through-ecosystems"]
+  ],
+  title: "食物链越往上，能量为什么越少？", keywords: "能量金字塔 营养级",
+  related: ["carbon", "leaf-green"],
+  essence: "每一层只有部分能量储存在新增的生物量里。",
+  svg: `<svg class="plate" viewBox="0 0 320 200">
+    <path d="M28 157L69 109H251L292 157Z" fill="#859f65"/><path d="M75 102L112 59H208L245 102Z" fill="#cda768"/><path d="M118 52L160 5L202 52Z" fill="#ad624a"/>
+    <text x="160" y="139">生产者</text><text x="160" y="86">草食动物</text><text x="241" y="34">捕食者</text><path d="M193 30h17" stroke="#843929"/><text x="160" y="183">各营养级的能量（示意）</text>
+  </svg>`,
+  explain: "草把部分光能存进有机物。草食动物只吃掉其中的一部分，吃进去的也有一部分没被消化。吸收的能量中，又有一部分用于呼吸等生命活动，最终以热的形式散到环境里。留在新增生物量里的能量才可能继续传给捕食者。实际传递比例随生态系统和生物种类而变。",
+  question: "没有被草食动物吃掉的草，其中的能量会凭空消失吗？",
+  answer: "不会。草枯死后，其中的有机物还能为分解者等提供能量。沿着这条食物链向上传递的只是其中一部分。"
+},
+{
+  id: "seasons", form: "diagram", subject: "地理", accent: "#24665f",
+  topic: "地球运动", sources: [
+    ["《Astronomy 2e》4.2　四季", "https://openstax.org/books/astronomy-2e/pages/4-2-the-seasons"]
+  ],
+  title: "南北半球的季节为什么相反？", keywords: "四季 春夏秋冬 夏至 冬至",
+  related: ["earth", "moon"],
+  essence: "地轴倾斜，南北半球的日照随季节发生相反的变化。",
+  svg: `<svg class="plate" viewBox="0 0 320 200">
+    <g stroke="#9e692e" fill="#f4cd79"><circle cx="160" cy="94" r="25"/><path d="M129 79H104l7-5m-7 5 7 5M129 110H104l7-5m-7 5 7 5M191 79h25l-7-5m7 5-7 5M191 110h25l-7-5m7 5-7 5"/></g>
+    <g fill="#244849"><circle cx="58" cy="94" r="40"/><circle cx="262" cy="94" r="40"/></g><path fill="#a4c8ac" d="M58 54a40 40 0 0 1 0 80ZM262 54a40 40 0 0 0 0 80Z"/>
+    <path stroke="#a43322" d="M36 145L80 43M240 145L284 43"/><path stroke="#f8e8c6" d="M22 78L94 110M226 78L298 110"/>
+    <text x="82" y="33">北</text><text x="286" y="33">北</text><text x="160" y="100">太阳</text><text x="58" y="173">六月至日</text><text x="262" y="173">十二月至日</text>
+  </svg>`,
+  explain: "地球绕太阳公转时，倾斜的地轴在一年内大致指向同一方向。六月至日前后，北半球中纬度白昼较长，正午太阳也较高。同样一束阳光照到的地面面积较小，单位面积得到的能量更多。此时南半球中纬度恰好相反。半年后，两边交换。",
+  question: "如果四季只由地球和太阳的距离决定，能解释南北半球同时一个是夏天、一个是冬天吗？",
+  answer: "不能。南北半球随同一颗地球公转，到太阳的距离几乎相同，日照角度和白昼长度的季节变化却相反。"
+},
+{
+  id: "moon", form: "interactive-2d", subject: "地理", accent: "#24665f",
+  topic: "日月运动", sources: [
+    ["《Astronomy 2e》4.5　月相与月球运动", "https://openstax.org/books/astronomy-2e/pages/4-5-phases-and-motions-of-the-moon"]
+  ],
+  title: "月亮为什么有圆缺？", keywords: "月亮为什么有时圆有时弯 月相 月牙 阴晴圆缺",
+  prompt: "阳光从右边照来。把月球从新月转到满月，哪一面始终亮着？",
+  related: ["earth", "seasons"],
+  essence: "月球朝向太阳的一半被照亮，我们看到的亮面比例在变。",
+  svg: `<svg class="plate" viewBox="0 0 320 200">
+    <g fill="#294551" stroke="#304a49"><circle cx="43" cy="91" r="31"/><circle cx="121" cy="91" r="31"/><circle cx="199" cy="91" r="31" fill="#f2d489"/><circle cx="277" cy="91" r="31"/></g>
+    <path fill="#f2d489" d="M121 61a30 30 0 0 1 0 60ZM277 61a30 30 0 0 0 0 60Z"/>
+    <text x="43" y="150">新月</text><text x="121" y="150">上弦</text><text x="199" y="150">满月</text><text x="277" y="150">下弦</text><text x="160" y="31">从地球看月面（北向上）</text>
+  </svg>`,
+  explain: "左图从北侧俯看，右图把月面北方朝上。模型把轨道简化为圆，忽略月食，大小和距离不按比例。月球绕地球运行时，朝太阳的半球始终被照亮。新月时，月球在靠近太阳的方向，亮面大多背对我们。上弦和下弦时，从地球看，月球和太阳的方向约成直角，月面看起来亮了一半。满月时，亮面几乎正对我们。平常的月相变化和月球进入地球影子的月食有不同的成因。",
+  question: "在上弦月或下弦月时，太阳只照亮了整个月球表面的四分之一吗？",
+  answer: "太阳依然照亮约半个月球。我们看到的月面中，明暗区域各占一半。"
+},
+{
+  id: "clouds", form: "diagram", subject: "地理", accent: "#24665f",
+  topic: "天气与水循环", sources: [
+    ["NASA · 云是怎样形成的", "https://science.nasa.gov/kids/earth/how-do-clouds-form/"]
+  ],
+  title: "看不见的水蒸气怎么变成云？", keywords: "云是怎么形成的 水汽 凝结 降水",
+  related: ["rain-shadow", "xylem"],
+  essence: "湿空气冷却至饱和后，水蒸气可凝结成小水滴。",
+  svg: `<svg class="plate" viewBox="0 0 320 200">
+    <path fill="#bad7db" d="M9 162Q44 150 85 162T164 162T245 162T311 162V191H9Z"/>
+    <path stroke="#357592" d="M9 162Q44 150 85 162T164 162T245 162T311 162M49 148Q36 126 59 105T80 63l-5 13m5-13 8 10M91 148Q78 126 101 105T122 63l-5 13m5-13 8 10"/>
+    <path fill="#fdfdf7" stroke="#376779" d="M58 63C23 62 33 26 64 32C73 1 117 8 122 31Q160 18 162 48Q162 64 144 63Z"/>
+    <path stroke="#376779" stroke-dasharray="3 4" d="M143 39L216 57M142 57L203 101"/>
+    <circle cx="248" cy="90" r="46" fill="#e0eef0" stroke="#376779"/>
+    <g stroke="#36728a" fill="#98cfdf"><circle cx="232" cy="78" r="13"/><circle cx="268" cy="80" r="9"/><circle cx="251" cy="110" r="16"/></g>
+    <path stroke="#805636" stroke-width="5" d="M232 78h.1M268 80h.1M251 110h.1"/>
+    <text x="155" y="106">水蒸气</text><text x="155" y="129">上升冷却</text><text x="82" y="183">水面</text><text x="249" y="154">颗粒与水滴</text>
+  </svg>`,
+  explain: "空气上升时，周围气压降低，空气膨胀并冷却。温度降到一定程度，水蒸气就能在细小颗粒上凝结。大量微小的水滴聚在一起，散射光线，我们就看到了云。很冷的云中还可能有冰晶。",
+  question: "晴天看不到云，是因为空气里一点水都没有吗？",
+  answer: "空气里可以含有看不见的水蒸气。只有形成足够多的小水滴或冰晶，才会出现可见的云。"
+},
+{
+  id: "rain-shadow", form: "diagram", subject: "地理", accent: "#24665f",
+  topic: "天气与水循环", sources: [
+    ["NASA 地球观测站 · 玻利维亚安第斯山脉的雨影", "https://science.nasa.gov/earth/earth-observatory/bolivian-andes-8830/"],
+    ["NASA · 云是怎样形成的", "https://science.nasa.gov/kids/earth/how-do-clouds-form/"]
+  ],
+  title: "为什么一座山两侧雨量不同？", keywords: "地形雨 迎风坡 背风坡 气候",
+  related: ["clouds", "seasons"],
+  essence: "湿空气沿迎风坡爬升冷却，越过山后下沉变暖，背风坡往往更干。",
+  svg: `<svg class="plate" viewBox="0 0 320 200">
+    <path fill="#89ab88" d="M6 155L60 136L109 107L164 48V155Z"/><path fill="#d8b77c" d="M164 48L206 111L261 136L314 155H164Z"/>
+    <path stroke="#45604a" d="M6 155L60 136L109 107L164 48L206 111L261 136L314 155"/>
+    <path fill="#fffdf6" stroke="#426a79" d="M34 75C6 73 17 45 40 49C43 26 75 27 82 48Q115 36 115 64Q112 79 91 75Z"/>
+    <path stroke="#2e7096" d="M39 85l-7 14m23-14-7 14m23-14-7 14m23-14-7 14m-30 7-7 14m23-14-7 14M98 40Q120 20 158 21l-9-6m9 6-9 6"/>
+    <path stroke="#954927" d="M174 20C228 21 221 101 296 104l-8-7m8 7-9 6"/>
+    <text x="61" y="179">迎风坡 · 多雨</text><text x="254" y="179">背风坡 · 较干</text><text x="269" y="56">下沉</text><text x="269" y="76">变暖</text>
+  </svg>`,
+  explain: "潮湿的气流遇到山脉，被迫沿迎风坡上升。空气冷却后，水蒸气凝结成云，可能降下雨雪。越过山顶时，气流已经失去部分水分。沿背风坡下沉时，空气受到压缩而升温，相对湿度下降，不容易形成降水。山后较干的区域称为雨影区。",
+  question: "如果湿润气流换了方向，原本较干的那一坡一定还是背风坡吗？",
+  answer: "不一定。迎风和背风取决于气流方向。当湿气从另一侧吹来，两坡的角色就可能对调。"
+},
+{
+  id: "sky", form: "diagram", subject: "物理", accent: "#3a6ea5",
+  topic: "光与颜色", sources: [
+    ["NASA Space Place · 天空为什么是蓝色的", "https://spaceplace.nasa.gov/blue-sky/en/"]
+  ],
+  title: "天空为什么是蓝色的？", keywords: "蓝天 蓝色 晚霞 日落 天为什么是蓝的",
+  related: ["dispersion", "leaf-green"],
+  essence: "空气分子更容易把短波的蓝光散射到各个方向。",
+  svg: `<svg class="plate" viewBox="0 0 320 200">
+    <path d="M0 15H320V188H0Z" fill="#b7dbe5"/>
+    <circle cx="45" cy="53" r="19" fill="#f6cf72" stroke="#af7e2c"/>
+    <path stroke="#ae6033" d="M68 53H293l-10-5m10 5-10 5"/>
+    <path stroke="#2b6093" d="M68 59H161L108 127l2-11m-2 11 11-4M161 59L227 152l-2-11m2 11-10-6M161 59l66-31-11-1m11 1-6 9"/>
+    <circle cx="161" cy="57" r="5" fill="#315d86"/>
+    <text x="154" y="40">空气分子</text><text x="68" y="114">散射光</text>
+    <path fill="#50745b" d="M0 173Q84 159 166 177T320 165V188H0Z"/>
+    <path fill="#fffdf6" stroke="#26464d" d="M210 165Q228 146 246 165Q228 183 210 165Z"/><circle cx="228" cy="164" r="6" fill="#26464d"/>
+  </svg>`,
+  explain: "阳光包含多种颜色。光经过大气时，空气分子会使一部分光改变传播方向，这叫散射。可见光中，蓝光的波长比红光短，受到的散射更强。晴天望向远离太阳的天空，从那个方向进入眼睛的散射光里，蓝色成分相对多。",
+  question: "为什么日落时，太阳附近的天空常常偏红？",
+  answer: "这时阳光斜穿大气，经过的路径较长。较多短波光在途中被散射到别处，沿原方向传来的光里红、橙成分相对增多。"
+},
+{
+  id: "refraction", form: "diagram", subject: "物理", accent: "#3a6ea5",
+  topic: "几何光学", sources: [
+    ["《University Physics》第 3 卷 2.3　折射成像（图 2.14）", "https://openstax.org/books/university-physics-volume-3/pages/2-3-images-formed-by-refraction"]
+  ],
+  title: "为什么池水看起来比实际浅？", keywords: "水池 水变浅 视深 折射",
+  related: ["dispersion", "sky"],
+  essence: "光在水面折射，池底的像看起来更靠近水面。",
+  svg: `<svg class="plate" viewBox="0 0 320 200">
+    <path fill="#c2dfe5" d="M5 72H315V189H5Z"/><path stroke="#36778b" d="M5 72H315"/>
+    <path stroke="#276481" d="M105 172L145 72L180 11M105 172L161 72L210 15"/>
+    <path stroke="#a33325" stroke-dasharray="4 3" d="M145 72L113 128M161 72L113 128"/>
+    <circle cx="113" cy="128" r="5" fill="#ae4536"/><circle cx="105" cy="172" r="6" fill="#355e73"/>
+    <path stroke="#5c675f" stroke-dasharray="3 4" d="M145 32V116"/>
+    <text x="42" y="61">水面</text><text x="62" y="133">看到的位置</text><text x="54" y="177">实际位置</text><text x="253" y="35">到眼睛</text><text x="244" y="106">虚线为反向延长线</text>
+  </svg>`,
+  explain: "从水下同一点反射出来的光，斜着进入空气时会偏离水面法线。眼睛沿出射光的方向反向延长，就像光从较浅的位置发出。接近竖直向下看平静的水面时，视深约等于实际深度除以水相对于空气的折射率，约为实际深度的四分之三。",
+  question: "从上方近乎竖直看，一枚硬币实际在水面下 40 厘米处，看起来大约多深？",
+  answer: "按水相对于空气的折射率约为 1.33 估算，40 ÷ 1.33 ≈ 30 厘米。斜看时，视深会随视角变化。"
+},
+{
+  id: "ice", form: "diagram", subject: "物理", accent: "#3a6ea5",
+  topic: "物质与密度", sources: [
+    ["《Biology 2e》2.2　水与冰的密度（图 2.14）", "https://openstax.org/books/biology-2e/pages/2-2-water"],
+    ["《University Physics》第 1 卷 14.4　阿基米德原理与浮力", "https://openstax.org/books/university-physics-volume-1/pages/14-4-archimedes-principle-and-buoyancy"]
+  ],
+  title: "冰为什么能浮在水面上？", keywords: "冰块 结冰 浮力 氢键",
+  related: ["clouds", "xylem"],
+  essence: "普通冰晶里的水分子排列较疏，密度比水小。",
+  svg: `<svg class="plate" viewBox="0 0 320 200">
+    <path fill="#c2dfe5" d="M7 64H313V183H7Z"/>
+    <path d="M92 54H228V153H92Z" fill="#eef8f7" stroke="#386a81"/><path stroke="#386a81" d="M7 64H92M228 64H313"/>
+    <path d="M92 64H228" stroke="#386a81" stroke-dasharray="4 4"/>
+    <path stroke="#a43322" d="M160 104V166l-6-10m6 10 6-10"/><path stroke="#206855" d="M160 109V47l-6 10m6-10 6 10"/>
+    <text x="160" y="30">浮力</text><text x="192" y="105">冰</text><text x="57" y="53">水面</text><text x="195" y="171">重力</text>
+  </svg>`,
+  explain: "在常压下，水结成普通冰时，氢键让水分子形成有较多空隙的晶体结构。相同质量的水结冰后体积增加，密度比周围的液态水低。冰块只需一部分浸入水中，排开水的重量就能和整块冰的重量相等，因此有一部分露出水面。",
+  question: "把一块冰切成两半，分别放回同样的水里，小块会因为变小而沉底吗？",
+  answer: "不会。切开后，每一块的质量和体积同比例减小，密度没有变。"
+},
+{
+  id: "echo", form: "diagram", subject: "物理", accent: "#3a6ea5",
+  topic: "声波", sources: [
+    ["《College Physics 2e》17.2　声速、频率和波长", "https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength"]
+  ],
+  title: "怎样用回声估算距离？", keywords: "声音 声波 反射 测距",
+  related: ["pendulum", "refraction"],
+  essence: "听到回声时，声音已经走完一趟往返路程。",
+  svg: `<svg class="plate" viewBox="0 0 320 200">
+    <path fill="#b29976" d="M266 25h25v148h-25Z"/><path stroke="#4c4336" d="M266 25v148"/>
+    <circle cx="44" cy="86" r="9" fill="#346687"/><path stroke="#346687" d="M44 98v32m-14-18 14-8 15-13m-15 39-14 24m14-24 12 24M68 82L266 82l-9-6m9 6-9 6"/>
+    <path stroke="#a43322" d="M266 110H68l9-6m-9 6 9 6"/>
+    <text x="159" y="68">发出声波</text><text x="159" y="136">反射回来</text><text x="159" y="176">往返路程 = 距离 × 2</text>
+  </svg>`,
+  explain: "面对一面远墙拍手，声波传到墙面，反射后又回到耳边。把拍手处和耳朵当作同一点，正对墙面时，往返路程约为到墙距离的两倍。用声速乘以等待时间，再除以 2，就得到距离。空气中的声速随温度变化，这里取约 340 米每秒。",
+  question: "从拍手到听见回声相隔 0.6 秒，墙大约离你多远？",
+  answer: "往返路程约为 340 × 0.6 = 204 米。单程距离约为 204 ÷ 2 = 102 米。"
 }
 ];

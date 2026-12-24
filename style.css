@@ -25,7 +25,15 @@ h1{font:900 23px var(--serif);letter-spacing:3px}
 .site-head button{font:14px var(--sans);background:none;color:var(--muted);cursor:pointer;border:0;padding:8px 0}
 .site-head [aria-current]{font-weight:bold;color:var(--ink)}
 .site-head button:hover{color:var(--vermilion)}
-.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:24px 0 4px}
+.lookup{display:flex;gap:36px;align-items:center;margin:32px 0 22px}
+.lookup label{font:800 36px/1.4 var(--serif);letter-spacing:2px}
+.lookup span{color:var(--vermilion)}
+.search-box{flex:1;display:flex;gap:12px;align-items:center;border:1px solid #a69f90;background:var(--card);padding:0 16px;border-radius:4px}
+.search-box:focus-within{outline:2px solid var(--vermilion)}
+.search-box svg{width:21px;stroke:var(--muted);fill:none;stroke-width:1.7}
+#search{flex:1;min-width:0;font:16px var(--sans);padding:14px 0;border:0;outline:none;color:inherit;background:transparent}
+#search::placeholder{color:var(--muted)}
+.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .pills button{
   font:inherit;font-size:15px;cursor:pointer;padding:4px 9px;
@@ -34,12 +42,16 @@ h1{font:900 23px var(--serif);letter-spacing:3px}
 .pills button:hover,.pills button.on{color:var(--vermilion);border-color:currentColor}
 #status-filter button{font-size:14px;color:var(--muted);border:0;border-radius:3px}
 #status-filter button.on{background:var(--ink);color:var(--paper)}
-.stats{color:var(--muted);font-size:13px;margin:10px 0 16px;letter-spacing:1px}
+.results{display:flex;align-items:center;gap:14px;margin:12px 0 18px;color:var(--muted);font-size:14px}
+#topic{font:inherit;border:1px solid var(--line);padding:4px;color:var(--ink);background:transparent}
+.stats{letter-spacing:1px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
-.card{cursor:pointer;padding-bottom:16px}
+.card{color:inherit;text-decoration:none;padding-bottom:16px}
 .card .art,.detail .art{background:linear-gradient(105deg,color-mix(in srgb,var(--accent) 7%,var(--card)),#e8e6d640);border-block:1px solid var(--line)}
 .card .art{display:grid;align-content:center;aspect-ratio:8/5;padding:0 14px;margin-bottom:16px}
 .art svg,.art canvas{width:100%;height:auto;display:block;margin:auto}
+.plate{fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.plate text{fill:var(--ink);font:14px var(--sans);text-anchor:middle}
 .card:not([data-id="pendulum"]) .art span{display:none}
 .tag{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:3px;font-weight:600;color:color-mix(in srgb,var(--accent) 70%,var(--ink))}
 .tag::before{content:"";width:28px;height:2px;background:currentColor}
@@ -53,10 +65,11 @@ h1{font:900 23px var(--serif);letter-spacing:3px}
 .badge.due{color:#fff;background:var(--vermilion);border-color:var(--vermilion)}
 .badge.known{color:#396746;border-color:#4a7c59}
 .empty{color:var(--muted);text-align:center;padding:48px 0}
+.empty button{font:inherit;color:var(--vermilion);border:0;background:none;cursor:pointer;text-decoration:underline}
 
 /* detail */
 .lead{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:42px 0 30px}
-.detail h2{font:900 52px/1.5 var(--serif);letter-spacing:3px;margin:3px 0}
+.detail h2{font:900 clamp(30px,3.4vw,44px)/1.45 var(--serif);letter-spacing:1px;margin:6px 0;text-wrap:balance}
 .detail .essence{color:#504e45;font:500 18px/1.8 var(--serif)}
 .readout{display:flex;align-items:baseline;gap:7px;white-space:nowrap}
 .readout:empty{display:none}
@@ -69,7 +82,8 @@ h1{font:900 23px var(--serif);letter-spacing:3px}
 .compare>div+div{border-left:1px solid var(--line);color:#235075}
 .compare b{font-weight:500}
 .pendulum canvas{max-width:210px}
-.detail .phyllotaxis canvas{max-width:300px}
+.detail :is(.phyllotaxis,.cell-size,.moon) canvas{max-width:300px}
+.readout .phase{font:800 28px var(--serif);color:var(--vermilion)}
 .detail .dispersion canvas{max-width:440px}
 .methane svg{max-width:280px}
 .methane canvas{max-width:448px}
@@ -97,6 +111,9 @@ h1{font:900 23px var(--serif);letter-spacing:3px}
 .block{max-width:760px;margin-top:30px;line-height:1.95}
 .block+.block{border-top:1px solid var(--line);padding-top:20px}
 .block h3{font:800 22px var(--serif);margin-bottom:10px}
+.related a{display:block;width:fit-content;padding:5px 0;color:var(--ink);text-decoration:none}
+.related a::before{content:"→";margin-right:10px;color:var(--vermilion)}
+.related a:hover{color:var(--vermilion)}
 .sources{margin-top:12px;font-size:15px;color:var(--muted)}
 .sources summary{cursor:pointer;width:fit-content}
 .sources a{display:block;width:fit-content;padding:4px 0;color:color-mix(in srgb,var(--accent) 65%,var(--ink));text-underline-offset:4px}
@@ -136,7 +153,7 @@ footer{
 }
 @media(max-width:800px){
   .earth figcaption span{order:1;flex-basis:100%}
-  .phyllotaxis figcaption input{flex-basis:100%;order:2}
+  :is(.phyllotaxis,.moon) figcaption input{flex-basis:100%;order:2}
   .phyllotaxis figcaption select{order:1}
   body{padding:0 5vw 50px}
   .site-head{padding:15px 0}
@@ -144,7 +161,11 @@ footer{
   .site-head button{font-size:13px}
   h1{font-size:18px}
   .lead{display:block;padding:22px 0 15px}
-  .detail h2{font-size:36px}
+  .lookup{display:grid;gap:12px;margin:20px 0 14px}
+  .lookup label{font-size:26px}
+  .search-box{padding:0 12px}
+  .results{gap:8px;font-size:13px}
+  .detail h2{font-size:29px}
   .detail .essence{font-size:16px}
   .readout{margin-top:12px}
   .readout strong{font-size:32px}
@@ -153,7 +174,6 @@ footer{
   .art button{width:34px;height:34px}
   .detail .compare>div{font-size:14px}
   .pills{gap:4px}
-  .toolbar{margin-top:14px}
   .pills button{padding:4px 8px}
   .stats{letter-spacing:0}
 }
@@ -163,6 +183,5 @@ footer{
   .detail .dispersion canvas{max-width:295px}
   .methane canvas{width:150%;max-width:none;margin:0 -25%}
   .methane>div{overflow:hidden}
-  .detail h2{letter-spacing:1px}
   .grid{grid-template-columns:1fr}
 }

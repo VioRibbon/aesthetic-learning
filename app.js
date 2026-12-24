@@ -8,7 +8,12 @@
   var subject = "全部", status = "all";
   const science = ["生物", "地理", "物理", "化学", "数学"];
   const topics = science.flatMap(name => CARDS.filter(card => card.subject === name));
-  const catalog = topics.concat(CARDS.filter(card => !science.includes(card.subject)));
+  const byId = new Map(CARDS.map(card => [card.id, card]));
+  const first = ["phyllotaxis", "earth", "dispersion"];
+  const catalog = first.map(id => byId.get(id)).concat(
+    topics.filter(card => !first.includes(card.id)), CARDS.filter(card => !science.includes(card.subject)));
+  const homeTitle = document.title;
+  let listY = 0;
   let closeModel;
 
   function load() {
@@ -37,6 +42,10 @@
     return "";
   }
 
+  function inSubject(card) {
+    return subject === "全部" || (subject === "科学" ? science.includes(card.subject) : card.subject === subject);
+  }
+
   function renderFilters() {
     var subjects = ["全部", "科学"];
     catalog.forEach(function (c) {
@@ -46,6 +55,11 @@
       return '<button data-subject="' + esc(s) + '"' +
         (s === subject ? ' class="on"' : "") + ">" + esc(s) + "</button>";
     }).join("");
+    const menu = $("#topic");
+    const names = new Set(catalog.filter(inSubject).map(c => c.topic));
+    menu.hidden = names.size < 2;
+    menu.replaceChildren(new Option("全部专题", ""));
+    for (const name of names) menu.add(new Option(name));
   }
 
   const forms = {
@@ -61,6 +75,8 @@
 
   const rad = Math.PI / 180, ink = "#2b2620", red = "#b03a2e", blue = "#3a6ea5";
   const experiments = {
+    moon: { label: "从新月起转过", unit: "°", min: 0, max: 360, step: 15, value: 60, draw: moon },
+    "cell-size": { label: "棱长", unit: "", min: 1, max: 4, step: 1, value: 2, reference: 1, draw: cellSize },
     pendulum: { label: "摆长", unit: " 米", min: .25, max: 1.25, step: .05, value: 1, reference: .25, draw: pendulum },
     dispersion: { label: "入射角", unit: "°", min: 49, max: 72, step: 1, value: 65, reference: 52, draw: dispersion },
     phyllotaxis: { label: "发散角", unit: "°", min: 90, max: 180, step: .5, value: 137.5, reference: 120, draw: phyllotaxis }
@@ -92,6 +108,7 @@
   }
 
   function drawExperiment(art, card, detail) {
+    if (!detail && card.svg) return forms.diagram(art, card);
     const {label, unit, min, max, step, value, reference, draw} = experiments[card.id];
     const pair = detail || draw === pendulum;
     art.classList.add(card.id);
@@ -102,7 +119,7 @@
       cell.innerHTML = '<span></span><canvas height="600"></canvas>';
       art.append(cell);
       const canvas = cell.querySelector("canvas");
-      const width = draw === pendulum ? 160 : draw === phyllotaxis && detail ? 208 : 320;
+      const width = draw === pendulum ? 160 : draw === dispersion || !detail ? 320 : 208;
       canvas.width = width * 3;
       const ctx = canvas.getContext("2d");
       ctx.scale(3, 3);
@@ -110,7 +127,8 @@
       ctx.lineCap = "round";
       if (draw === pendulum) cell.insertAdjacentHTML("beforeend", "<b></b>");
       function set(n) {
-        cell.firstChild.textContent = (fixed ? "固定 " : "") + n + unit;
+        cell.firstChild.textContent = draw === moon ? (fixed ? "俯看月球轨道" : "从地球看月相") :
+          (fixed ? "固定 " : "") + (draw === cellSize ? "棱长 " : "") + n + unit;
         if (draw === pendulum) cell.lastChild.textContent = "周期 " + period(n).toFixed(3) + " 秒";
       }
       set(initial);
@@ -124,7 +142,7 @@
     const right = sample(value, false);
     let current = value;
     function paint(progress = 1) {
-      if (left) left.paint(reference, progress);
+      if (left) left.paint(reference ?? current, progress);
       right.paint(current, progress);
     }
     if (!detail) return paint();
@@ -153,6 +171,12 @@
       right.set(current);
       art.querySelector("output").textContent = current + unit;
       input.style.setProperty("--progress", (current - min) / (max - min) * 100 + "%");
+      if (draw === cellSize) readout.innerHTML = `<i>表面积 ÷ 体积</i><strong>${6 / current}</strong>`;
+      if (draw === moon) {
+        const names = ["新月", "蛾眉月", "上弦月", "盈凸月", "满月", "亏凸月", "下弦月", "残月"];
+        const phase = 2 * Math.floor(current / 90) + (current % 90 ? 1 : 0);
+        readout.innerHTML = '<span class="phase">' + names[phase % 8] + '</span>';
+      }
       if (draw === pendulum) readout.innerHTML = `<i>T = 2π√(L/g)</i><strong>${period(current).toFixed(3)}</strong> 秒`;
       if (draw === phyllotaxis) {
         // 以半度为单位，计算最少转几步才能转过整数圈。
@@ -197,6 +221,62 @@
   }
 
   const period = length => 2 * Math.PI * Math.sqrt(length / 9.81);
+
+  function cellSize(ctx, n, {progress}) {
+    ctx.save();
+    ctx.translate(104, 86);
+    const size = 23 * n * progress;
+    ctx.scale(size, size);
+    for (const [color, points] of [
+      ["#a0bf89", [-.8,-.45, .2,-.15, .2,.85, -.8,.55]],
+      ["#568362", [.2,-.15, .8,-.55, .8,.45, .2,.85]],
+      ["#e3e9bd", [-.8,-.45, -.2,-.85, .8,-.55, .2,-.15]]
+    ]) {
+      line(ctx, "#345f48", .04 / n, ...points, ...points.slice(0, 2));
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+    for (let i = 1; i < n; i++) {
+      const t = i / n, x = -.8 + t, y = -.45 + .3 * t;
+      line(ctx, "#325d46", .03 / n, x,y+1, x,y, x+.6,y-.4);
+      line(ctx, "#325d46", .03 / n, -.8,-.45+t, .2,-.15+t, .8,-.55+t);
+      const u = .6*t, v = -.4*t;
+      line(ctx, "#325d46", .03 / n, -.8+u,-.45+v, .2+u,-.15+v, .2+u,.85+v);
+    }
+    ctx.restore();
+    ctx.textAlign = "center";
+    ctx.font = "16px sans-serif";
+    ctx.fillText(`表面积 ${6*n*n} · 体积 ${n**3}`, 104, 194);
+  }
+
+  function moon(ctx, angle, {fixed, progress}) {
+    const a = angle * rad * progress, light = "#edc76d", dark = "#294551";
+    ctx.save();
+    ctx.translate(104, 100);
+    if (fixed) {
+      ctx.beginPath();
+      ctx.arc(0, 0, 67, 0, 2 * Math.PI);
+      ctx.strokeStyle = "#928977";
+      ctx.stroke();
+      dot(ctx, 0, 0, 20, "#38776d");
+      ctx.fillStyle = "#fff";
+      ctx.fillText("地球", -14, 5);
+      ctx.fillStyle = ink;
+      ctx.fillText("阳光", 72, -47);
+      for (const y of [-28, 0, 28]) line(ctx, "#995d2f", 1.6, 97,y, 83,y, 89,y-4, 83,y, 89,y+4);
+      ctx.translate(67 * Math.cos(a), -67 * Math.sin(a));
+    } else if (a > Math.PI) ctx.scale(-1, 1);
+    // 亮面边界的投影是半个椭圆。俯视图中朝向太阳的一半始终被照亮。
+    const r = fixed ? 12 : 71;
+    const k = fixed ? 0 : Math.cos(a);
+    dot(ctx, 0, 0, r, dark);
+    ctx.beginPath();
+    ctx.arc(0, 0, r, -Math.PI/2, Math.PI/2);
+    ctx.ellipse(0, 0, r * Math.abs(k), r, 0, Math.PI/2, -Math.PI/2, k >= 0);
+    ctx.fillStyle = light;
+    ctx.fill();
+    ctx.restore();
+  }
 
   function pendulum(ctx, length, {time, fixed}) {
     const angle = 10 * rad * Math.cos(2 * Math.PI * time / period(length)), r = length * 130;
@@ -520,17 +600,21 @@
   }
 
   function renderGrid() {
-    var list = catalog.filter(function (c) {
-      return (subject === "全部" || (subject === "科学" ? science.includes(c.subject) : c.subject === subject)) &&
-        (status === "all" || statusOf(c) === status);
+    const topic = $("#topic").value;
+    const normalize = text => text.toLowerCase().replace(/为什么|怎么|如何|[，。、？?]/g, "");
+    const terms = normalize($("#search").value).trim().split(/\s+/);
+    const list = catalog.filter(c => {
+      if (!inSubject(c) || (topic && topic !== c.topic) || (status !== "all" && statusOf(c) !== status)) return false;
+      const text = normalize([c.subject, c.topic, c.title, c.keywords, c.essence, c.explain, c.flowerExplain].join(" "));
+      return terms.every(word => text.includes(word));
     });
     $("#grid").innerHTML = list.map(function (c) {
-      return '<article class="card" data-id="' + c.id + '" style="--accent:' + c.accent + '">' +
+      return '<a class="card" href="#' + c.id + '" data-id="' + c.id + '" style="--accent:' + c.accent + '">' +
         '<div class="art"></div>' +
         badge(c) +
         category(c) +
         "<h2>" + esc(c.title) + "</h2>" +
-        '<p class="essence">' + esc(c.essence) + "</p></article>";
+        '<p class="essence">' + esc(c.essence) + "</p></a>";
     }).join("");
     document.querySelectorAll("#grid .art").forEach((art, i) => forms[list[i].form](art, list[i]));
     $("#empty").hidden = list.length > 0;
@@ -539,7 +623,7 @@
     $(".back").ariaCurrent = status === "due" ? null : "page";
     $(".review").ariaCurrent = status === "due" ? "page" : null;
     $("#stats").textContent = (list.length === CARDS.length ? "共 " : "显示 " + list.length + " / ") + CARDS.length +
-      " 张卡 · 待复习 " + due + " · 已掌握 " + known + " · 进度保存在本机";
+      " 问 · 待复习 " + due + " · 已掌握 " + known;
   }
 
   function clearDetail() {
@@ -553,6 +637,8 @@
     var r = state[card.id];
     var step = r ? Math.min(r.step || 0, INTERVALS.length - 1) : 0;
     $("#list-view").hidden = true;
+    document.title = card.title + " · 知美学习";
+    $(".back").textContent = "返回目录";
     var view = $("#detail-view");
     view.hidden = false;
     view.innerHTML =
@@ -565,10 +651,12 @@
       '<details class="sources"><summary>查阅出处</summary>' +
       card.sources.map(([name, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>`).join("") +
       '</details></section>' +
-      '<section class="block"><h3>提取练习</h3><p>' + esc(card.question) + "</p>" +
+      '<section class="block related"><h3>接着问</h3>' +
+      card.related.map(id => `<a href="#${id}">${esc(byId.get(id).title)}</a>`).join("") + "</section>" +
+      '<section class="block"><h3>想一想</h3><p>' + esc(card.question) + "</p>" +
       '<button class="reveal">先想一想，再看答案</button>' +
       '<p class="answer" hidden>' + esc(card.answer) + "</p></section>" +
-      '<section class="block"><h3>顺带看美</h3><p>' + esc(card.aesthetic) + "</p></section>" +
+      (card.aesthetic ? '<section class="block"><h3>读图提示</h3><p>' + esc(card.aesthetic) + "</p></section>" : "") +
       '<section class="block"><h3>间隔复习</h3>' +
       "<p>连续标记「已掌握」，复习间隔逐步延长，最长 30 天。标记「还需复习」，卡片立即进入待复习列表，建议明天再看。</p>" +
       '<div class="timeline">' + INTERVALS.map(function (d) {
@@ -601,17 +689,39 @@
     };
   }
 
-  function showList(filter) {
-    clearDetail();
-    $("#detail-view").hidden = true;
-    $("#list-view").hidden = false;
+  function navigate() {
+    const card = byId.get(location.hash.slice(1));
+    if (card) {
+      if (!$("#list-view").hidden) listY = scrollY;
+      renderDetail(card);
+    } else {
+      clearDetail();
+      document.title = homeTitle;
+      $(".back").textContent = "问题目录";
+      $("#detail-view").hidden = true;
+      $("#list-view").hidden = false;
+      renderGrid();
+      window.scrollTo(0, listY);
+    }
+  }
+
+  function resetList(filter) {
     subject = "全部";
+    $("#search").value = "";
+    listY = 0;
     renderFilters();
     $('[data-status="' + filter + '"]').click();
-    window.scrollTo(0, 0);
+    if (location.hash) location.hash = "";
+    else window.scrollTo(0, 0);
   }
-  $(".back").onclick = () => showList("all");
-  $(".review").onclick = () => showList("due");
+  $(".back").onclick = () => {
+    if (location.hash) location.hash = "";
+    else resetList("all");
+  };
+  $(".review").onclick = () => resetList("due");
+  $("#empty button").onclick = () => resetList("all");
+  $("#topic").onchange = renderGrid;
+  $("#search").oninput = renderGrid;
 
   $("#subject-filter").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
@@ -625,12 +735,8 @@
     });
     renderGrid();
   });
-  $("#grid").addEventListener("click", function (e) {
-    var el = e.target.closest(".card"); if (!el) return;
-    var card = CARDS.filter(function (c) { return c.id === el.dataset.id; })[0];
-    if (card) renderDetail(card);
-  });
-
+  history.scrollRestoration = "manual";
+  window.addEventListener("hashchange", navigate);
   renderFilters();
-  renderGrid();
+  navigate();
 })();

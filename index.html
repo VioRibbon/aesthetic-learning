@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>知美学习 · Aesthetic Learning</title>
-<meta name="description" content="从叶片的排列、昼夜的变化和光的折射开始，用对照实验和三维模型学懂生物、地理、物理等学科的基础知识。">
+<title>知美学习 · 问答百科</title>
+<meta name="description" content="叶子为什么是绿色的？月亮为什么有圆缺？从生活里的问题出发，用图解、对照实验和三维模型学科学，逐条查阅教材和原文。">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,13 +12,20 @@
   <div class="seal" aria-hidden="true">知美</div>
   <h1>知美学习</h1>
   <nav aria-label="学习">
-    <button class="back">知识卡片</button>
+    <button class="back">问题目录</button>
     <button class="review">我的复习</button>
   </nav>
 </header>
 
 <main id="app">
   <section id="list-view">
+    <div class="lookup" role="search">
+      <label for="search">你想知道什么<span>？</span></label>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+        <input type="search" id="search" placeholder="搜问题或关键词，如「光合作用」">
+      </div>
+    </div>
     <div class="toolbar">
       <nav id="subject-filter" class="pills" aria-label="按学科筛选"></nav>
       <nav id="status-filter" class="pills" aria-label="按复习状态筛选">
@@ -28,16 +35,19 @@
         <button data-status="new">未学</button>
       </nav>
     </div>
-    <p id="stats" class="stats"></p>
+    <div class="results">
+      <select id="topic" aria-label="按专题筛选"></select>
+      <p id="stats" class="stats" role="status"></p>
+    </div>
     <div id="grid" class="grid"></div>
-    <p id="empty" class="empty" hidden>这个筛选下没有卡。换个学科，或去学一张新的。</p>
+    <p id="empty" class="empty" hidden>没有符合条件的问题。<button>查看全部问题</button></p>
   </section>
 
   <section id="detail-view" hidden></section>
 </main>
 
 <footer>
-  <p>知美学习 · 开源知识卡　代码 MIT，内容 CC BY 4.0</p>
+  <p>知美学习 · 问答百科　进度保存在本机　代码 MIT，内容 CC BY 4.0</p>
 </footer>
 
 <script type="importmap">
