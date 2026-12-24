@@ -7,22 +7,24 @@
 <meta name="description" content="叶子为什么是绿色的？月亮为什么有圆缺？从生活里的问题出发，用图解、对照实验和三维模型学科学，逐条查阅教材和原文。">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="dual">
 <header class="site-head">
   <div class="seal" aria-hidden="true">知美</div>
-  <h1>知美学习</h1><span class="edition">问答百科</span>
+  <h1>知美学习</h1><span class="edition">双语手帐</span>
   <div class="lookup" role="search">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
     <input type="search" id="search" aria-label="搜索问题或关键词" placeholder="搜索问题或关键词">
   </div>
   <nav aria-label="学习">
-    <button class="back">问题目录</button>
+    <button id="language" title="显示或隐藏英文笔记">中英对照</button>
+    <button class="back">书架</button>
     <button class="review">我的复习<span id="due"></span></button>
   </nav>
 </header>
 
 <main id="app">
   <section id="list-view">
+    <section class="desk" aria-label="学科书架"><div id="books" class="books"></div></section>
     <div class="toolbar">
       <nav id="subject-filter" class="pills" aria-label="按学科筛选"></nav>
       <div class="filters">
@@ -51,6 +53,7 @@
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}
 </script>
 <script src="data.js"></script>
+<script src="en.js"></script>
 <script src="garden.js"></script>
 <script src="app.js"></script>
 </body>

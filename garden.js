@@ -1,37 +1,20 @@
 function showGarden(stage, reducedMotion) {
   const $ = id => stage.querySelector("#" + id);
+  const seq = (n,fn) => Array.from({length:n},(_,i)=>fn(i)).join("");
+  const svg = (view, body) => '<svg viewBox="'+view+'" aria-hidden="true">'+body+'</svg>';
   stage.innerHTML = `
-    <div class="copy">
-      <div class="kicker">生物 · 植物和水</div>
-      <h2><a class="card" data-id="wilt" href="#wilt">叶子怎么蔫了？</a></h2>
-      <p class="intro">早上，窗台上的向日葵还挺着。放学回来，叶子全耷拉下来了。摸摸盆里的土，干干的。浇点水，叶子还能挺起来吗？</p>
-      <button class="primary" id="water"><svg aria-hidden="true" viewBox="0 0 24 24" fill="#a0e4ff"><path d="M12 1C10 7 4 10 4 15a8 8 0 0 0 16 0C20 10 14 7 12 1"/><path d="M8 14q-1 5 4 5" stroke="#fff" fill="none" stroke-width="2" stroke-linecap="round"/></svg>给它浇点水</button>
-    </div>
-    <div class="picture"><div class="scene" id="garden"></div><div class="plant" id="storyPlant"></div></div>`;
-
-  const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join("");
-  const svg=(view,body)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+view+'" aria-hidden="true">'+body+'</svg>';
-
-  $("garden").innerHTML=svg("0 0 620 510",`
-  <defs>
-  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8cd9d5"/><stop offset=".68" stop-color="#ffffc6"/></linearGradient>
-  <linearGradient id="fur" x2=".25" y2="1"><stop stop-color="#ffb347"/><stop offset="1" stop-color="#de6025"/></linearGradient>
-  <linearGradient id="wood" x2=".2" y2="1"><stop stop-color="#ffe3a1"/><stop offset="1" stop-color="#edb972"/></linearGradient>
-  <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".79" numOctaves="3" stitchTiles="stitch"/></filter>
-  </defs>
-  <rect width="620" height="510" fill="url(#sky)"/>
-  <circle cx="530" cy="86" r="87" fill="#fff5a7" opacity=".4"/><circle cx="530" cy="86" r="63" fill="#fff4ad"/>
-  <path fill="#fffde4" d="M0 143h244q-5-22-43-22c-13-41-63-39-79-15C100 63 39 63 32 116Q11 113 0 123ZM426 154h232v-44q-25-7-48 9c-29-31-69-20-78 9Q493 106 479 138Q443 134 426 154"/>
-  <path fill="#9cc6ac" d="M0 274Q155 89 302 256Q480 184 620 212V401H0"/>
-  <path fill="#699f7b" d="M0 285Q84 221 182 248T406 285T620 223V410H0"/>
-  ${seq(10,i=>`<g transform="translate(${25+i*68} ${295+29*Math.sin(i)})"><path fill="#fff0c7" d="M0 0h44v54H0Z"/><path fill="#c86743" d="M-6 0l28-24L51 0Z"/><path fill="#56817a" d="M12 13h7v13h-7zm14 0h7v13h-7z"/></g>`)}
-  <path fill="#477f5c" d="M0 341Q37 267 82 301T171 325Q259 228 354 328T506 324Q525 258 596 296Q610 268 625 272V430H0"/>
-  ${seq(27,i=>`<ellipse cx="${i*25}" cy="${372+18*Math.sin(i*3)}" rx="34" ry="${49+10*Math.sin(i)}" fill="${['#98b956','#83ab57','#b7c966'][i%3]}"/>`)}
-  <path fill="#446f42" d="M620 162Q554 259 556 419h70"/>
-  <rect y="410" width="620" height="100" fill="url(#wood)"/>
-  <path d="M0 423H620M0 456H620M0 484H620" stroke="#b9793f" stroke-width="2" opacity=".45"/>
-  <path d="M304 425l-23 29M559 456l15 29" stroke="#b9793f" stroke-width="2"/>
-  <g transform="translate(121 350) rotate(-8)">
+    <h2>叶子怎么蔫了？<span class="en" lang="en">Why are the leaves drooping?</span></h2>
+    <p>放学回家，两盆向日葵都蔫了。摸摸土，干干的。只给右盆浇水，猜猜叶尖会怎样？
+      <span class="en" lang="en">After school, both sunflowers are drooping. The soil feels dry. What if we water only the one on the right?</span></p>
+    <div class="theatre" aria-label="立体纸景，左盆不浇水，右盆浇水">
+      <div class="paperbook">
+        <div class="sheet"></div><div class="sheet"></div><div class="turning"></div>
+        <div class="cut peaks"></div><div class="cut village"></div><div class="cut woods"></div>
+        <div id="control" class="cut flower"></div>
+        <div id="test" class="cut flower"></div>
+        <div class="cut kitten">${svg("20 263 225 185",`<defs><linearGradient id="fur" x2=".25" y2="1"><stop stop-color="#ffb347"/><stop offset="1" stop-color="#de6025"/></linearGradient>
+  <linearGradient id="wood" x2=".2" y2="1"><stop stop-color="#ffe3a1"/><stop offset="1" stop-color="#edb972"/></linearGradient></defs>
+          <g transform="translate(121 350) rotate(-8)">
   <path d="M-66 50Q-89 34-74-1L-64-67Q-61-80-48-67L-21-39Q6-47 30-35L63-60Q73-66 74-53L72-6Q88 34 61 63L65 75L-68 56Z" fill="url(#fur)"/>
   <path d="M-62-27l5-30 23 22ZM45-30l22-19-2 34" fill="#c15b42"/>
   <path d="M-11-41l9 24 6-25M13-41l7 19 6-15M-77 12l23 10-23 3M-74 33l28 4-24 8M75 21l-13 4 11 4" fill="#b45224"/>
@@ -41,10 +24,14 @@ function showGarden(stage, reducedMotion) {
   </g>
   <path d="M40 410H238V445H35Z" fill="url(#wood)"/>
   <g fill="#fff1cf" stroke="#d0833c" stroke-width="2"><path d="M57 424Q50 382 93 398Q110 425 88 427H65Z"/><path d="M158 423Q150 383 193 398Q208 426 186 428H166Z"/></g>
-  <path d="M70 427v-8m12 8v-8m90 8v-8m13 8v-8" stroke="#c88a5e" stroke-width="2"/>
-  <rect filter="url(#paper)" width="620" height="510" opacity=".10" style="mix-blend-mode:multiply"/>
-  `);
-  $("garden").firstChild.setAttribute("preserveAspectRatio","xMinYMax slice");
+  <path d="M70 427v-8m12 8v-8m90 8v-8m13 8v-8" stroke="#c88a5e" stroke-width="2"/>`)}</div>
+      </div>
+    </div>
+    <div class="actions"><button class="primary" id="water">给右盆浇水<span class="en" lang="en">Water the right plant</span></button>
+      <a class="primary" id="zoom" href="#wilt" hidden>放大叶子<span class="en" lang="en">Look inside</span> →</a>
+      <button id="again" hidden>再试一次<span class="en" lang="en">Replay</span></button>
+    </div>
+    <p id="result" role="status"></p>`;
 
   function makePlant(id) {
    const paint = n=>"url(#"+id+n+")";
@@ -107,39 +94,29 @@ function showGarden(stage, reducedMotion) {
    };
   }
 
-  makePlant("storyPlant")(0);
-  $("water").onclick = () => {
-    stage.classList.add("lab");
-    stage.innerHTML = `
-      <h2><a class="card" data-id="wilt" href="#wilt">水能把叶子撑起来吗？</a></h2>
-      <p class="intro">这两盆花都缺水了。只给右盆浇水，看哪边的叶尖先抬起来。</p>
-      <div class="trial">
-        <div class="sample"><h3>左盆 · 不浇水</h3><div class="drawing" id="control"></div></div>
-        <div class="sample"><h3>右盆 · 浇水</h3><div class="drawing" id="test"></div></div>
-      </div>
-      <p id="result" role="status"></p>
-      <div class="actions"><a class="primary" href="#wilt">放大叶子找答案 →</a>
-        <button id="again">再看一次</button></div>`;
-    makePlant("control")(0);
-    const water = makePlant("test");
-    let frame;
-    function play() {
-      cancelAnimationFrame(frame);
-      stage.scrollIntoView({block:"nearest"});
-      $("result").textContent = "动画加快了吸水的过程，真实的花需要更多时间。";
-      const start = performance.now();
-      function tick(now) {
-        if (!stage.isConnected) return;
-        const s = reducedMotion.matches ? 4 : (now - start) / 1000;
-        const t = Math.min(1, Math.max(0, (s - .8) / 2.3));
-        water(t * t * (3 - 2*t), s);
-        if (t < 1) frame = requestAnimationFrame(tick);
-        else $("result").textContent = "右边的叶子挺起来了！水从根进去，怎么撑起了叶子？";
-      }
-      tick(start);
+  makePlant("control")(0);
+  const water = makePlant("test");
+  water(0);
+  $("result").innerHTML = '左盆保持原样，右盆等你浇水。<span class="en" lang="en">Leave the left pot dry. Water the right one.</span>';
+  $("water").onclick = $("again").onclick = () => {
+    stage.classList.remove("recorded");
+    $("zoom").hidden = $("again").hidden = true;
+    $("water").hidden = false;
+    $("water").disabled = true;
+    $("water").innerHTML = '正在吸水<span class="en" lang="en">Taking up water</span>';
+    $("result").innerHTML = '动画加快了吸水的过程。<span class="en" lang="en">Real plants need more time.</span>';
+    const start = performance.now();
+    function tick(now) {
+      if (!stage.isConnected) return;
+      const s = reducedMotion.matches ? 4 : (now - start) / 1000;
+      const t = Math.min(1, Math.max(0, (s - .8) / 2.3));
+      water(t * t * (3 - 2*t), s);
+      if (t < 1) return requestAnimationFrame(tick);
+      stage.classList.add("recorded");
+      $("result").innerHTML = '只有右边的叶子挺起来了！<span class="en" lang="en">Only the watered plant perked up!</span>';
+      $("water").hidden = true;
+      $("zoom").hidden = $("again").hidden = false;
     }
-    $("again").onclick = play;
-    stage.querySelector(".primary").focus({preventScroll:true});
-    play();
+    tick(start);
   };
 }

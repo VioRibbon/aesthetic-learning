@@ -12,6 +12,42 @@
   const first = ["wilt", "phyllotaxis", "earth", "dispersion", "moon"];
   const catalog = first.map(id => byId.get(id)).concat(
     topics.filter(card => !first.includes(card.id)), CARDS.filter(card => !science.includes(card.subject)));
+  const volumes = [
+    ["生物","Biology","#195942"],
+    ["地理","Geography","#175b70"],
+    ["物理","Physics","#183869"],
+    ["化学","Chemistry","#63345e"],
+    ["数学","Mathematics","#833c20"],
+    ["文学","Literature","#424473"],
+    ["历史","History","#8e3122"],
+    ["艺术","Art","#9e4337"],
+    ["计算机","Computing","#15545d"],
+    ["心理学","Psychology","#62375a"]
+  ];
+  const chapters = new Map(volumes.map(([name]) => {
+    const cards = catalog.filter(c => c.subject === name);
+    const topics = new Set(cards.map(c => c.topic));
+    return [name, [...topics].flatMap(topic => cards.filter(c => c.topic === topic))];
+  }));
+  const bookLink = card => card.id === "wilt" ? "garden" : card.id;
+  function translation(text) {
+    return '<span class="en" lang="en">' + esc(text) + '</span>';
+  }
+  $("#books").innerHTML = volumes.map(([name, english, color], i) =>
+    `<a class="volume" href="#${bookLink(chapters.get(name)[0])}" style="--cloth:${color};--x:${i % 5 * 25}%;--y:${Math.floor(i / 5) * 100}%">
+      <span class="jacket"><small>知美 · ${String(i+1).padStart(2,"0")}</small>
+        <b>${name}</b><em lang="en">${english}</em></span></a>`).join("");
+  const language = $("#language");
+  function setLanguage(dual) {
+    document.body.classList.toggle("dual", dual);
+    language.ariaPressed = dual;
+    language.textContent = dual ? "中英对照" : "中文";
+  }
+  language.onclick = () => {
+    setLanguage(!document.body.classList.contains("dual"));
+    localStorage.setItem("zhimei-bilingual", language.ariaPressed);
+  };
+  setLanguage(localStorage.getItem("zhimei-bilingual") !== "false");
   const homeTitle = document.title;
   let listY = 0;
   let closeModel;
@@ -158,10 +194,11 @@
         '<select aria-label="观察对象"><option>叶片</option><option>向日葵花盘</option></select>');
       art.querySelector("select").onchange = function () {
         flowers = this.selectedIndex === 1;
-        $(".lead .essence").textContent = flowers ? card.flowerPrompt : card.prompt;
-        $(".block h3").textContent = flowers ? card.flowerHeading : card.heading;
-        $(".block p").textContent = flowers ? card.flowerEssence : card.essence;
-        $(".deeper p").textContent = flowers ? card.flowerExplain : card.explain;
+        const note = field => esc(card[field]) + translation(EN[card.id][field]);
+        $(".lead .essence").innerHTML = note(flowers ? "flowerPrompt" : "prompt");
+        $(".block h3").innerHTML = note(flowers ? "flowerHeading" : "heading");
+        $(".block p").innerHTML = note(flowers ? "flowerEssence" : "essence");
+        $(".deeper p").innerHTML = note(flowers ? "flowerExplain" : "explain");
         input.oninput();
         if (!reducedMotion.matches) trace();
       };
@@ -194,12 +231,12 @@
     };
     input.oninput();
     if (draw === pendulum) animate(art, dt => { time += dt; paint(); });
-    else if (!reducedMotion.matches) trace();
-    function trace() {
-      const start = performance.now();
+    else if (!reducedMotion.matches) trace(800);
+    function trace(delay = 0) {
+      const start = performance.now() + delay;
       function stepFrame(now) {
         if (!art.isConnected) return;
-        const progress = Math.min(1, (now - start) / 1200);
+        const progress = Math.max(0, Math.min(1, (now - start) / 1200));
         paint(progress);
         if (progress < 1) frame = requestAnimationFrame(stepFrame);
       }
@@ -636,24 +673,26 @@
     const terms = normalize($("#search").value).trim().split(/\s+/);
     const list = catalog.filter(c => {
       if (!inSubject(c) || (topic && topic !== c.topic) || (status !== "all" && statusOf(c) !== status)) return false;
-      const text = normalize([c.subject, c.topic, c.title, c.keywords, c.preview, c.prompt, c.essence, c.explain, c.flowerExplain].join(" "));
+      const en = EN[c.id];
+      const text = normalize([c.subject, c.topic, c.title, c.keywords, c.preview, c.prompt, c.essence, c.explain,
+        c.flowerExplain, volumes.find(([name]) => name === c.subject)[1], en.title, en.prompt, en.essence,
+        en.explain, en.flowerExplain].join(" "));
       return terms.every(word => text.includes(word));
     });
     const featured = !topic && !$("#search").value && status === "all" && subject === "全部";
     $("#grid").innerHTML = list.map(function (c) {
-      if (featured && c.id === "wilt") return '<section class="stage"></section>';
       return '<a class="card" href="#' + c.id + '" data-id="' + c.id + '" style="--accent:' + c.accent + '">' +
         '<div class="art"></div>' +
         badge(c) +
         category(c) +
-        "<h2>" + esc(c.title) + "</h2>" +
+        "<h2>" + esc(c.title) + translation(EN[c.id].title) + "</h2>" +
         '<p class="essence">' + esc(c.preview || c.prompt) + "</p></a>";
     }).join("");
     document.querySelectorAll("#grid > .card").forEach(link => {
       const card = byId.get(link.dataset.id);
       forms[card.form](link.querySelector(".art"), card);
     });
-    if (featured) showGarden($(".stage"), reducedMotion);
+    $(".desk").hidden = !featured;
     $("#empty").hidden = list.length > 0;
     const due = CARDS.filter(c => statusOf(c) === "due").length;
     const known = CARDS.filter(c => statusOf(c) === "known").length;
@@ -671,39 +710,71 @@
     $("#detail-view").replaceChildren();
   }
 
-  function renderDetail(card) {
+  function reader(card, story) {
+    const [name, english, color] = volumes.find(([s]) => s === card.subject);
+    const pages = chapters.get(name).map(c => [c.id, c.title, EN[c.id].title]);
+    if (name === "生物") pages.unshift(["garden", "浇水实验", "Water the sunflower"]);
+    const i = pages.findIndex(([id]) => id === (story ? "garden" : card.id));
+    const turn = (offset, label) => pages[i + offset]
+      ? `<a href="#${pages[i + offset][0]}">${label}</a>` : '<span></span>';
+    return `<nav class="turn" style="--cloth:${color}" aria-label="翻书">
+      <b>${name}${translation(english)}</b>
+      ${turn(-1, "← 上一页")}
+      <label class="chapters">目录　${i + 1} / ${pages.length}　▾<select id="contents" aria-label="本册目录">${pages.map(([id, title, en], n) =>
+        `<option value="${id}" ${n === i ? "selected" : ""}>${n + 1} / ${pages.length}　${esc(title)} · ${esc(en)}</option>`).join("")}</select></label>
+      ${turn(1, "下一页 →")}
+    </nav>`;
+  }
+
+  function renderDetail(card, story) {
+    const previous = $("#contents option[selected]")?.index;
     clearDetail();
     $("#list-view").hidden = true;
     $(".lookup").hidden = true;
     document.title = card.title + " · 知美学习";
-    $(".back").textContent = "返回目录";
+    $(".back").textContent = $(".desk").hidden ? "返回目录" : "返回书架";
     var view = $("#detail-view");
     view.hidden = false;
-    view.innerHTML =
+    view.innerHTML = reader(card, story);
+    const contents = $("#contents");
+    view.dataset.turn = previous == null ? "open" : previous > contents.selectedIndex ? "back" : "forward";
+    contents.onchange = () => location.hash = contents.value;
+    window.scrollTo(0, 0);
+    if (story) {
+      document.title = "浇水实验 · 知美学习";
+      view.insertAdjacentHTML("beforeend", '<article class="garden"></article>');
+      return showGarden($(".garden"), reducedMotion);
+    }
+    const en = EN[card.id];
+    const line = field => esc(card[field]) + translation(en[field]);
+    view.insertAdjacentHTML("beforeend",
       '<article class="detail" style="--accent:' + card.accent + '">' +
       '<div class="lead"><div>' + category(card) +
-      "<h2>" + esc(card.title) + "</h2>" +
-      '<p class="essence">' + esc(card.prompt) + '</p></div><div class="readout"></div></div>' +
-      '<figure class="art"></figure>' +
-      '<div class="reading"><section class="block"><h3>' + esc(card.heading || "原来是这样") + '</h3><p>' + esc(card.essence) + "</p>" +
-      '<details class="deeper"><summary>再往深处看</summary><p>' + esc(card.explain) + "</p></details>" +
-      '<details class="sources"><summary>查阅出处</summary>' +
+      "<h2>" + line("title") + "</h2>" +
+      '<p class="essence">' + line("prompt") + '</p></div><div class="readout"></div></div>' +
+      '<div class="exhibit"><div class="paperbook" aria-hidden="true"><div class="sheet"></div><div class="sheet"></div><div class="turning"></div></div><figure class="art"></figure></div>' +
+      '<div class="reading"><section class="block"><h3>' + (card.heading ? line("heading") : "原来是这样" + translation("How it works")) + '</h3><p>' + line("essence") + "</p>" +
+      '<details class="deeper"><summary>再往深处看<span class="en" lang="en">Dig deeper</span></summary><p>' + line("explain") + "</p></details>" +
+      '<details class="sources"><summary>查阅出处<span class="en" lang="en">Sources</span></summary>' +
       card.sources.map(([name, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>`).join("") +
       '</details></section>' +
-      '<section class="block"><h3>想一想</h3><p>' + esc(card.question) + "</p>" +
-      (card.choices || ["查看答案"]).map(label => '<button class="reveal">' + esc(label) + '</button>').join("") +
-      '<p class="answer" role="status" hidden>' + esc(card.answer) + "</p></section>" +
-      '<section class="block related"><h3>接着问</h3>' +
-      card.related.map(id => `<a href="#${id}">${esc(byId.get(id).title)}</a>`).join("") + "</section>" +
-      (card.aesthetic ? '<section class="block"><h3>读图提示</h3><p>' + esc(card.aesthetic) + "</p></section>" : "") +
-      '<section class="block practice"><h3>下次再练</h3>' +
+      '<section class="block"><h3>想一想<span class="en" lang="en">Your turn</span></h3><p>' + line("question") + "</p>" +
+      (card.choices || ["查看答案"]).map((label, i) => '<button class="reveal">' + esc(label) + translation(en.choices ? en.choices[i] : "Show answer") + '</button>').join("") +
+      '<p class="answer" role="status" hidden>' + line("answer") + "</p></section>" +
+      '<section class="block related"><h3>接着问<span class="en" lang="en">Explore more</span></h3>' +
+      card.related.map(id => `<a href="#${id}"><span>${esc(byId.get(id).title)}${translation(EN[id].title)}</span></a>`).join("") + "</section>" +
+      (card.aesthetic ? '<section class="block"><h3>读图提示<span class="en" lang="en">Look closely</span></h3><p>' + line("aesthetic") + "</p></section>" : "") +
+      '<section class="block practice"><h3>下次再练<span class="en" lang="en">Review</span></h3>' +
       "<p>连续标记已掌握，依次在 " + INTERVALS.join("、") + " 天后复习。还需复习的问题会立即加入复习列表。</p>" +
+      translation("If you keep marking a question as learned, review it after 1, 3, 7 and 30 days. Choose Practice again to put it back on your list now.") +
       '<div class="mark">' +
-      '<button class="known-btn">已掌握</button><button class="review-btn">还需复习</button>' +
-      '</div><p class="mark-note" role="status"></p></section></div></article>';
+      '<button class="known-btn">已掌握<span class="en" lang="en">Learned</span></button><button class="review-btn">还需复习<span class="en" lang="en">Practice again</span></button>' +
+      '</div><p class="mark-note" role="status"></p></section></div></article>');
     forms[card.form](view.querySelector(".art"), card, true);
-    window.scrollTo(0, 0);
 
+    const next = contents.options[contents.selectedIndex + 1];
+    if (next) $(".practice").insertAdjacentHTML("beforeend",
+      `<a class="continue" href="#${next.value}">下一页　${esc(byId.get(next.value).title)} →${translation(EN[next.value].title)}</a>`);
     const options = view.querySelectorAll(".reveal");
     const answer = view.querySelector(".answer");
     options.forEach((button, i) => button.onclick = () => {
@@ -711,7 +782,7 @@
         const correct = i === card.correct;
         options.forEach(other => other.ariaPressed = other === button);
         answer.classList.toggle("correct", correct);
-        answer.textContent = correct ? "猜对了！" + card.answer : "再想想。" + card.hint;
+        answer.innerHTML = correct ? "猜对了！" + line("answer") : "再想想。" + line("hint");
       } else button.hidden = true;
       answer.hidden = false;
     });
@@ -725,8 +796,9 @@
     }
     updateMark();
     view.querySelector(".mark").onclick = e => {
-      if (!e.target.matches("button")) return;
-      const mark = e.target.matches(".known-btn") ? "known" : "review";
+      const button = e.target.closest("button");
+      if (!button) return;
+      const mark = button.matches(".known-btn") ? "known" : "review";
       const previous = state[card.id];
       const step = mark === "known" && previous?.mark === "known"
         ? Math.min(previous.step + 1, INTERVALS.length - 1) : 0;
@@ -737,14 +809,15 @@
   }
 
   function navigate() {
-    const card = byId.get(location.hash.slice(1));
+    const story = location.hash === "#garden";
+    const card = byId.get(story ? "wilt" : location.hash.slice(1));
     if (card) {
       if (!$("#list-view").hidden) listY = scrollY;
-      renderDetail(card);
+      renderDetail(card, story);
     } else {
       clearDetail();
       document.title = homeTitle;
-      $(".back").textContent = "问题目录";
+      $(".back").textContent = "书架";
       $("#detail-view").hidden = true;
       $("#list-view").hidden = false;
       $(".lookup").hidden = false;

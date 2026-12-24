@@ -384,8 +384,8 @@ window.CARDS = [
   essence: "叶子里有许多小小的细胞。根吸到的水沿着茎来到叶子里，进入细胞。图中蓝色的部分叫液泡，吸水后会变大。一个个细胞从里面把外壁撑紧，叶子就挺起来了。",
   svg: `<svg class="plate" viewBox="0 0 320 200">
     <g fill="#dce5c3" stroke="#4d784d" stroke-width="4"><rect x="29" y="35" width="106" height="113" rx="18"/><rect x="185" y="35" width="106" height="113" rx="18"/></g>
-    <g fill="#9acbd3" stroke="#367082"><rect x="194" y="44" width="88" height="95" rx="24"/><ellipse cx="82" cy="91" rx="30" ry="33"/></g>
-    <path transform="translate(156)" stroke="#275675" d="M82 64V39m-5 7 5-7 5 7M82 118v26l-5-7m5 7 5-7M108 91h23l-7 5m7-5-7-5M56 91H33l7 5m-7-5 7-5"/>
+    <g fill="#9acbd3" stroke="#367082"><rect class="vacuole" x="194" y="44" width="88" height="95" rx="24"/><ellipse cx="82" cy="91" rx="30" ry="33"/></g>
+    <path class="pressure" transform="translate(156)" stroke="#275675" d="M82 64V39m-5 7 5-7 5 7M82 118v26l-5-7m5 7 5-7M108 91h23l-7 5m7-5-7-5M56 91H33l7 5m-7-5 7-5"/>
     <text x="82" y="96">液泡</text><text x="238" y="96">液泡</text><text x="82" y="176">缺水 · 叶子软</text><text x="238" y="176">吸水 · 叶子挺</text>
   </svg>`,
   explain: "叶片蒸腾失水比根吸水快时，叶肉细胞会逐渐失水。充水时，细胞里的大液泡把细胞内容物向外撑，细胞壁限制它继续膨胀。这种向外的压力叫膨压。水分减少，液泡缩小，膨压降低，叶片就可能软下来。图中演示的是轻度缺水。如果根或叶片已经严重受损，浇水也未必能让花恢复。",
