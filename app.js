@@ -58,15 +58,15 @@
 
   const rad = Math.PI / 180, ink = "#2b2620", red = "#b03a2e", blue = "#3a6ea5";
   const experiments = {
-    pendulum: { label: "摆长", unit: " 米", min: .25, max: 1.25, step: .05, value: 1, draw: pendulum },
-    dispersion: { label: "入射角", unit: "°", min: 49, max: 72, step: 1, value: 52, draw: dispersion },
-    phyllotaxis: { label: "发散角", unit: "°", min: 90, max: 180, step: .5, value: 137.5, draw: phyllotaxis }
+    pendulum: { label: "摆长", unit: " 米", min: .25, max: 1.25, step: .05, value: 1, reference: .25, draw: pendulum },
+    dispersion: { label: "入射角", unit: "°", min: 49, max: 72, step: 1, value: 65, reference: 52, draw: dispersion },
+    phyllotaxis: { label: "发散角", unit: "°", min: 90, max: 180, step: .5, value: 137.5, reference: 120, draw: phyllotaxis }
   };
 
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   function animate(art, update) {
     const button = document.createElement("button");
-    art.querySelector("figcaption").append(button);
+    art.querySelector("figcaption").prepend(button);
     let playing = !reducedMotion.matches;
     let frame, last;
     function tick(now) {
@@ -77,7 +77,8 @@
     }
     function play(active) {
       playing = active;
-      button.textContent = playing ? "暂停" : "播放";
+      button.textContent = playing ? "Ⅱ" : "▶";
+      button.ariaLabel = playing ? "暂停" : "播放";
       last = performance.now();
       if (playing) frame = requestAnimationFrame(tick);
       else cancelAnimationFrame(frame);
@@ -88,17 +89,40 @@
   }
 
   function drawExperiment(art, card, detail) {
-    const {label, unit, min, max, step, value, draw} = experiments[card.id];
-    art.innerHTML = '<canvas width="960" height="600"></canvas>';
-    const ctx = art.firstChild.getContext("2d");
-    ctx.scale(3, 3);
-    ctx.font = '14px "Microsoft YaHei", sans-serif';
-    ctx.lineCap = "round";
-    let current = value, time = 0, frame;
-    function paint() {
-      ctx.clearRect(0, 0, 320, 200);
-      ctx.fillStyle = ink;
-      draw(ctx, current, time);
+    const {label, unit, min, max, step, value, reference, draw} = experiments[card.id];
+    const pair = detail || draw === pendulum;
+    art.classList.add(card.id);
+    if (pair) art.classList.add("compare");
+    let time = 0;
+    function sample(initial, fixed) {
+      const cell = document.createElement("div");
+      cell.innerHTML = '<span></span><canvas height="600"></canvas>';
+      art.append(cell);
+      const canvas = cell.querySelector("canvas");
+      const width = draw === pendulum ? 160 : draw === phyllotaxis && detail ? 208 : 320;
+      canvas.width = width * 3;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(3, 3);
+      ctx.font = '14px "Microsoft YaHei", sans-serif';
+      ctx.lineCap = "round";
+      if (draw === pendulum) cell.insertAdjacentHTML("beforeend", "<b></b>");
+      function set(n) {
+        cell.firstChild.textContent = (fixed ? "固定 " : "") + n + unit;
+        if (draw === pendulum) cell.lastChild.textContent = "周期 " + period(n).toFixed(3) + " 秒";
+      }
+      set(initial);
+      return {set, paint(n, progress) {
+        ctx.clearRect(0, 0, width, 200);
+        ctx.fillStyle = ink;
+        draw(ctx, n, {time, fixed, width, progress});
+      }};
+    }
+    const left = pair && sample(reference, true);
+    const right = sample(value, false);
+    let current = value;
+    function paint(progress = 1) {
+      if (left) left.paint(reference, progress);
+      right.paint(current, progress);
     }
     if (!detail) return paint();
     art.insertAdjacentHTML("beforeend", `<figcaption>
@@ -106,27 +130,30 @@
       <input id="parameter" type="range" min="${min}" max="${max}" step="${step}" value="${value}">
     </figcaption>`);
     const input = art.querySelector("input");
+    const readout = $(".readout");
+    let frame;
     input.oninput = () => {
-      const target = input.valueAsNumber;
-      art.querySelector("output").textContent = target + unit;
-      time = 0;
       cancelAnimationFrame(frame);
-      const start = current, then = performance.now();
-      function move(now) {
-        const t = Math.min(1, (now - then) / 200);
-        current = target + (start - target) * (1 - t) ** 3;
-        paint();
-        if (t < 1 && art.isConnected) frame = requestAnimationFrame(move);
-      }
-      if (draw === phyllotaxis && start !== target && !reducedMotion.matches) {
-        frame = requestAnimationFrame(move);
-      } else {
-        current = target;
-        paint();
-      }
+      current = input.valueAsNumber;
+      right.set(current);
+      art.querySelector("output").textContent = current + unit;
+      input.style.setProperty("--progress", (current - min) / (max - min) * 100 + "%");
+      if (draw === pendulum) readout.innerHTML = `<i>T = 2π√(L/g)</i><strong>${period(current).toFixed(3)}</strong> 秒`;
+      time = 0;
+      paint();
     };
     input.oninput();
     if (draw === pendulum) animate(art, dt => { time += dt; paint(); });
+    else if (!reducedMotion.matches) {
+      const start = performance.now();
+      function trace(now) {
+        if (!art.isConnected) return;
+        const progress = Math.min(1, (now - start) / 1200);
+        paint(progress);
+        if (progress < 1) frame = requestAnimationFrame(trace);
+      }
+      trace(start);
+    }
   }
 
   function dot(ctx, x, y, r, color) {
@@ -143,41 +170,31 @@
     ctx.stroke();
   }
 
-  function pendulum(ctx, length, time) {
-    const period = 2 * Math.PI * Math.sqrt(length / 9.81);
-    const wave = t => Math.cos(2 * Math.PI * t / period);
-    const angle = 10 * rad * wave(time), r = length * 110;
-    const x = 50 + r * Math.sin(angle), y = 22 + r * Math.cos(angle);
-    ctx.fillText("摆角", 83, 99);
-    ctx.fillText("0", 116, 154);
-    ctx.fillText("3 秒", 277, 154);
-    ctx.fillText(`T = 2π√(L/g) ≈ ${period.toFixed(2)} 秒`, 117, 186);
-    for (let i = 17; i < 87; i += 8) line(ctx, "#837664", 1, i, 22, i + 5, 15);
-    line(ctx, ink, 2, 13, 22, 87, 22);
+  const period = length => 2 * Math.PI * Math.sqrt(length / 9.81);
+
+  function pendulum(ctx, length, {time, fixed}) {
+    const angle = 10 * rad * Math.cos(2 * Math.PI * time / period(length)), r = length * 130;
+    const x = 80 + r * Math.sin(angle), y = 18 + r * Math.cos(angle);
+    const color = fixed ? "#357769" : "#235075";
+    for (let i = 47; i < 117; i += 8) line(ctx, "#837664", 1, i, 18, i + 5, 11);
+    line(ctx, ink, 2, 43, 18, 117, 18);
     ctx.setLineDash([3, 4]);
-    line(ctx, "#837664", 1, 50, 22, 50, 174);
+    line(ctx, "#a59e90", 1, 80, 18, 80, 191);
+    ctx.beginPath();
+    ctx.arc(80, 18, r, 80 * rad, 100 * rad);
+    ctx.strokeStyle = color;
+    ctx.stroke();
     ctx.setLineDash([]);
-    line(ctx, ink, 1.6, 50, 22, x, y);
-    dot(ctx, 50, 22, 3, ink);
-    const shade = ctx.createRadialGradient(x - 4, y - 4, 1, x, y, 11);
-    shade.addColorStop(0, "#c6dce3");
-    shade.addColorStop(.55, blue);
-    shade.addColorStop(1, "#143852");
-    dot(ctx, x, y, 10, shade);
-    line(ctx, "#837664", 1, 120, 49, 120, 137, 120, 94, 300, 94);
-    const end = 120 + period * 60;
-    line(ctx, red, 1.2, 120, 43, 120, 37, end, 37, end, 43);
-    ctx.fillStyle = red;
-    ctx.fillText("一个周期", 120 + period * 30 - 28, 27);
-    const curve = [];
-    for (let i = 0; i <= 180; i++) curve.push(120 + i, 94 - 38 * wave(i / 60));
-    line(ctx, "#8b9ca1", 1.4, ...curve);
-    const t = time % period;
-    line(ctx, blue, 2.1, ...curve.slice(0, 2 * (1 + Math.floor(t * 60))));
-    dot(ctx, 120 + t * 60, 94 - 38 * wave(t), 4.5, blue);
+    line(ctx, ink, 1.4, 80, 18, x, y);
+    dot(ctx, 80, 18, 3, ink);
+    const shade = ctx.createRadialGradient(x - 4, y - 4, 1, x, y, 12);
+    shade.addColorStop(0, "#e5f1ed");
+    shade.addColorStop(.58, color);
+    shade.addColorStop(1, "#142f36");
+    dot(ctx, x, y, 11, shade);
   }
 
-  function dispersion(ctx, angle) {
+  function dispersion(ctx, angle, {width, progress}) {
     const normal = 30 * rad, slope = Math.sqrt(3);
     const top = 78 - 37 * slope;
     ctx.fillStyle = "#3a6ea51a";
@@ -189,6 +206,10 @@
     ctx.setLineDash([4, 4]);
     line(ctx, "#746553", 1, 22, 78 - 78 / slope, 136, 78 + 36 / slope);
     ctx.setLineDash([]);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, width * progress, 200);
+    ctx.clip();
     const start = 78 + 86 * Math.tan(angle * rad - normal);
     line(ctx, ink, 4, 14, start, 100, 78);
     line(ctx, "white", 2, 14, start, 100, 78);
@@ -210,17 +231,19 @@
       if (i === 0) ctx.fillText("红", 294, end - 9);
       if (i === 5) ctx.fillText("紫", 294, end + 19);
     });
+    ctx.restore();
   }
 
-  function phyllotaxis(ctx, angle) {
-    for (let i = 179; i >= 0; i--) {
+  function phyllotaxis(ctx, angle, {width, progress}) {
+    for (let i = Math.floor(180 * progress) - 1; i >= 0; i--) {
       const a = i * angle * rad, r = 6.8 * Math.sqrt(i + 1);
-      dot(ctx, 160 + r * Math.sin(a), 100 - r * Math.cos(a), 4.6,
+      dot(ctx, width / 2 + r * Math.sin(a), 100 - r * Math.cos(a), 4.6,
         i < 2 ? red : `hsl(139 30% ${29 + i * .13}%)`);
     }
   }
 
   function showModel(T, art, card) {
+    const readout = $(".readout");
     const renderer = new T.WebGLRenderer({ alpha: true, antialias: true });
     const width = Math.min(art.clientWidth - 28, 560) * devicePixelRatio;
     renderer.setSize(width, width * 5 / 8, false);
@@ -262,7 +285,22 @@
     closeModel = () => { dispose(scene); renderer.dispose(); };
 
     function methane() {
-      caption.innerHTML = "拖动旋转 · 墨色为碳，赭色为氢 <output>H–C–H ≈ 109.5°</output>";
+      readout.innerHTML = "<i>H–C–H</i><strong>≈ 109.5°</strong>";
+      art.classList.add("compare", "methane");
+      canvas.insertAdjacentHTML("beforebegin", `<div>结构式
+        <svg viewBox="0 0 200 200" aria-label="碳与四个氢分别成键">
+          <path stroke="#67554b" stroke-width="3" d="M100 46V80M100 120V154M46 100H80M120 100H154"/>
+          <g font-family="Georgia,serif" font-size="30" text-anchor="middle" fill="#97532f">
+            <text x="100" y="38">H</text><text x="100" y="184">H</text>
+            <text x="26" y="110">H</text><text x="174" y="110">H</text>
+            <text x="100" y="110" fill="#2b2620">C</text>
+          </g>
+        </svg></div>`);
+      const spatial = document.createElement("div");
+      spatial.textContent = "空间模型";
+      caption.before(spatial);
+      spatial.append(canvas);
+      caption.textContent = "拖动右图比较键的方向。墨色为碳，赭色为氢。";
       const s = Math.SQRT2;
       const atoms = [vec(-s, 1), vec(s, 1), vec(0, -1, s), vec(0, -1, -s)];
       ball(vec(0, 0), .26, 0x39302a);
@@ -283,6 +321,7 @@
     }
 
     function solids() {
+      readout.innerHTML = "<i>V − E + F</i><strong>2</strong>";
       const shapes = [
         ["正四面体", T.TetrahedronGeometry, 3], ["正方体", T.BoxGeometry, 4],
         ["正八面体", T.OctahedronGeometry, 3], ["正十二面体", T.DodecahedronGeometry, 5],
@@ -315,7 +354,8 @@
     }
 
     function earth() {
-      caption.innerHTML = "<span>向右拖动自转 · 地轴倾角约 23.5°</span><output></output>";
+      readout.innerHTML = "<i>地轴倾角</i><strong>≈ 23.5°</strong>";
+      caption.innerHTML = "<span>向右拖动自转</span><output></output>";
       const status = caption.querySelector("output");
       // 物体坐标中的经纬线随球转，世界坐标中的晨昏线固定。
       model.add(new T.Mesh(new T.SphereGeometry(1.13, 96, 64), new T.ShaderMaterial({
@@ -405,6 +445,8 @@
     $("#empty").hidden = list.length > 0;
     var due = CARDS.filter(function (c) { return statusOf(c) === "due"; }).length;
     var known = CARDS.filter(function (c) { return statusOf(c) === "known"; }).length;
+    $(".back").ariaCurrent = status === "due" ? null : "page";
+    $(".review").ariaCurrent = status === "due" ? "page" : null;
     $("#stats").textContent = "共 " + CARDS.length + " 张卡 · 待复习 " + due +
       " · 已掌握 " + known + " · 进度保存在本机浏览器";
   }
@@ -423,13 +465,12 @@
     var view = $("#detail-view");
     view.hidden = false;
     view.innerHTML =
-      '<button class="back">← 返回全部卡片</button>' +
       '<article class="detail" style="--accent:' + card.accent + '">' +
-      '<p class="tag">' + esc(card.subject) + "</p>" +
+      '<div class="lead"><div><p class="tag">' + esc(card.subject) + "</p>" +
       "<h2>" + esc(card.title) + "</h2>" +
-      '<p class="essence">' + esc(card.essence) + "</p>" +
+      '<p class="essence">' + esc(card.prompt || card.essence) + '</p></div><div class="readout"></div></div>' +
       '<figure class="art"></figure>' +
-      '<section class="block"><h3>讲解</h3><p>' + esc(card.explain) + "</p></section>" +
+      '<section class="block"><h3>' + (card.id === "pendulum" ? "怎样才算一个周期？" : "讲解") + '</h3><p>' + esc(card.explain) + "</p></section>" +
       '<section class="block"><h3>提取练习</h3><p>' + esc(card.question) + "</p>" +
       '<button class="reveal">先想一想，再看答案</button>' +
       '<p class="answer" hidden>' + esc(card.answer) + "</p></section>" +
@@ -451,12 +492,6 @@
     forms[card.form](view.querySelector(".art"), card, true);
     window.scrollTo(0, 0);
 
-    view.querySelector(".back").onclick = function () {
-      clearDetail();
-      view.hidden = true;
-      $("#list-view").hidden = false;
-      renderGrid();
-    };
     view.querySelector(".reveal").onclick = function () {
       view.querySelector(".answer").hidden = false;
       this.hidden = true;
@@ -471,6 +506,18 @@
       save(); renderDetail(card);
     };
   }
+
+  function showList(filter) {
+    clearDetail();
+    $("#detail-view").hidden = true;
+    $("#list-view").hidden = false;
+    subject = "全部";
+    renderFilters();
+    $('[data-status="' + filter + '"]').click();
+    window.scrollTo(0, 0);
+  }
+  $(".back").onclick = () => showList("all");
+  $(".review").onclick = () => showList("due");
 
   $("#subject-filter").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;

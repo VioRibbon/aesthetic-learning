@@ -13,7 +13,7 @@ window.CARDS = [
 },
 {
   id: "dispersion", form: "interactive-2d", subject: "物理", accent: "#3a6ea5",
-  title: "光的色散",
+  title: "光的色散", prompt: "换一个入射角，红光和紫光还会分开吗？",
   essence: "白光穿过三棱镜，紫光比红光偏折得更多。",
   explain: "入射角是光线与界面法线（虚线）的夹角。拖动滑杆，比较红光和紫光的去向。普通玻璃对紫光的折射率更大，经过两次折射，各色光就分开了。图中用六条光线代表连续光谱，折射率取示例值。",
   question: "如果三棱镜对所有颜色的折射率都相同，白光穿过后会怎样？",
@@ -22,16 +22,16 @@ window.CARDS = [
 },
 {
   id: "pendulum", form: "interactive-2d", subject: "物理", accent: "#3a6ea5",
-  title: "单摆的周期",
+  title: "单摆的周期", prompt: "摆长变成四倍，来回摆一次要多久？",
   essence: "在同一地点小幅摆动，摆长变成四倍，周期就变成两倍。",
-  explain: "从一侧出发，摆到另一侧再回到起点，才算一个周期。小角度下，理想单摆的周期近似为 T = 2π√(L/g)，L 是悬点到摆球质心的距离，图中取 g = 9.81 m/s²。把摆长从 0.25 米调到 1 米，看看曲线上相邻波峰的间距。",
+  explain: "摆球从最右端出发，经过最低点，摆到最左端，再回到最右端，才算一个周期。左边的摆长固定在 0.25 米。把右边调到 1 米，长摆走一个来回，短摆正好走两个。小角度下，理想单摆的周期近似为 T = 2π√(L/g)。L 是悬点到摆球质心的距离，图中取 g = 9.81 m/s²。",
   question: "想让摆钟走慢一点，应该把摆长调长还是调短？换个更重的摆球呢？",
   answer: "调长。周期变大，摆钟就走得慢些。保持摆长和摆幅不变，理想单摆的周期与摆球质量无关。",
-  aesthetic: "摆球和曲线上的点用了同一种蓝色。看它们同时到达极端位置，就能把左右摆动和曲线的起伏对应起来。"
+  aesthetic: "两个悬点一样高，两根线从相同的角度放开。看两颗摆球什么时候一起回到右端，就能比较它们的节奏。"
 },
 {
   id: "phyllotaxis", form: "interactive-2d", subject: "生物", accent: "#4a7c59",
-  title: "叶序与黄金角",
+  title: "叶序与黄金角", prompt: "同样多的点，为什么有时排成直列，有时排成螺旋？",
   essence: "相邻两片叶子错开多少度，决定了从上方看见的排列。",
   explain: "从茎顶往下看，相邻两片叶子绕茎转过的角度叫发散角。图中从中心向外依次放点，每次转过相同的角度。试试 120°，再调回 137.5°。许多植物的螺旋叶序接近黄金角 360° × (1 − 1/φ)，约为 137.5°。",
   question: "发散角为 120° 时，为什么只能看到三列？换成 90° 呢？",
@@ -120,7 +120,7 @@ window.CARDS = [
 },
 {
   id: "methane", form: "scene-3d", subject: "化学", accent: "#97532f",
-  title: "分子的形状",
+  title: "分子的形状", prompt: "纸上画成十字的甲烷，四个氢原子在同一平面上吗？",
   essence: "甲烷的四个氢原子位于正四面体的四个顶点。",
   svg: `<svg viewBox="0 0 320 200"><path d="M71 53 238 36 185 168 129 117Z M71 53 185 168 M238 36 129 117" fill="none" stroke="#97532f" stroke-dasharray="4 4"/><path d="M71 53 156 94 238 36 M129 117 156 94 185 168" stroke="#544439" stroke-width="6" fill="none"/><path d="M127 80Q151 50 182 76" fill="none" stroke="#b03a2e" stroke-width="2"/><text x="130" y="32" fill="#b03a2e" font-size="15">109.5°</text><circle cx="156" cy="94" r="21" fill="#302923"/><g fill="#cb804b" stroke="#97532f"><circle cx="71" cy="53" r="15"/><circle cx="238" cy="36" r="14"/><circle cx="129" cy="117" r="11"/><circle cx="185" cy="168" r="17"/></g></svg>`,
   explain: "甲烷（CH₄）中，碳原子在正四面体的中心，四条碳氢键等长。转动模型，看看投影中的夹角怎样变化。实际的 H–C–H 键角都约为 109.5°，红弧标出了其中一个。",
@@ -130,7 +130,7 @@ window.CARDS = [
 },
 {
   id: "earth", form: "scene-3d", subject: "地理", accent: "#24665f",
-  title: "地球自转与昼夜",
+  title: "地球自转与昼夜", prompt: "跟着赤道上的红点转一圈，哪里日出，哪里日落？",
   essence: "地球自西向东转，赤道上的点轮流进入白昼和黑夜。",
   svg: `<svg viewBox="0 0 320 200"><g stroke="#97532f" fill="none" stroke-width="2"><path d="M15 70h57l-8 -5m8 5-8 5M15 100h57l-8 -5m8 5-8 5M15 130h57l-8 -5m8 5-8 5"/></g><circle cx="165" cy="100" r="74" fill="#203f43"/><path d="M165 26a74 74 0 0 0 0 148Z" fill="#b9d6c0"/><g transform="rotate(23.5 165 100)" fill="none"><path d="M165 0V200" stroke="#b03a2e" stroke-width="2"/><ellipse cx="165" cy="100" rx="39" ry="74" stroke="#709e91"/><path d="M91 100h148m-138 -37h128m-128 74h128" stroke="#709e91"/></g><g text-anchor="middle" font-size="15" stroke-width="5" paint-order="stroke"><text x="128" y="105" fill="#213f41" stroke="#b9d6c0">昼</text><text x="203" y="105" fill="#fffdf6" stroke="#203f43">夜</text></g><text x="218" y="30" fill="#97392c" font-size="14">23.5°</text></svg>`,
   explain: "太阳光从左侧照来，向阳的一半是白昼，背光的一半是黑夜，交界处叫晨昏线。沿自转方向观察赤道上的红点，从亮处进入暗处是日落，从暗处进入亮处是日出。地轴与公转轨道平面的垂线约成 23.5°，图中北半球偏离太阳。",
@@ -140,7 +140,7 @@ window.CARDS = [
 },
 {
   id: "platonic-solids", form: "scene-3d", subject: "数学", accent: "#b8860b",
-  title: "正多面体",
+  title: "正多面体", prompt: "换一种正多面体，顶点、棱和面之间的什么关系没变？",
   essence: "五种正多面体都满足 V − E + F = 2。",
   svg: `<svg viewBox="0 0 320 200"><g stroke="#5c421a" stroke-width="2" stroke-linejoin="round"><path d="M90 53 177 25 230 60 143 88Z" fill="#f5dfa4"/><path d="M90 53 143 88V175L90 140Z" fill="#b27722"/><path d="M143 88 230 60V147L143 175Z" fill="#e8b855"/><path d="M177 25V112L90 140M177 112 230 147" fill="none" stroke-dasharray="4 5"/></g></svg>`,
   explain: "正多面体的每个面都是全等的正多边形，每个顶点相接的面数也一样。转一转正方体，数出顶点 V、棱 E 和面 F，别漏掉背面。再换一种，看看哪一个结果始终不变。欧拉公式对所有凸多面体都成立。",
