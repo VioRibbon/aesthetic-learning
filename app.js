@@ -6,6 +6,9 @@
   var INTERVALS = [1, 3, 7, 30]; // 间隔重复:天
   var state = load();
   var subject = "全部", status = "all";
+  const science = ["生物", "地理", "物理", "化学", "数学"];
+  const topics = science.flatMap(name => CARDS.filter(card => card.subject === name));
+  const catalog = topics.concat(CARDS.filter(card => !science.includes(card.subject)));
   let closeModel;
 
   function load() {
@@ -35,8 +38,8 @@
   }
 
   function renderFilters() {
-    var subjects = ["全部"];
-    CARDS.forEach(function (c) {
+    var subjects = ["全部", "科学"];
+    catalog.forEach(function (c) {
       if (subjects.indexOf(c.subject) < 0) subjects.push(c.subject);
     });
     $("#subject-filter").innerHTML = subjects.map(function (s) {
@@ -93,7 +96,7 @@
     const pair = detail || draw === pendulum;
     art.classList.add(card.id);
     if (pair) art.classList.add("compare");
-    let time = 0;
+    let time = 0, flowers = false;
     function sample(initial, fixed) {
       const cell = document.createElement("div");
       cell.innerHTML = '<span></span><canvas height="600"></canvas>';
@@ -114,7 +117,7 @@
       return {set, paint(n, progress) {
         ctx.clearRect(0, 0, width, 200);
         ctx.fillStyle = ink;
-        draw(ctx, n, {time, fixed, width, progress});
+        draw(ctx, n, {time, fixed, width, progress, flowers, detail});
       }};
     }
     const left = pair && sample(reference, true);
@@ -132,6 +135,18 @@
     const input = art.querySelector("input");
     const readout = $(".readout");
     let frame;
+    if (draw === phyllotaxis) {
+      art.querySelector("figcaption").insertAdjacentHTML("afterbegin",
+        '<select aria-label="观察对象"><option>叶片</option><option>向日葵花盘</option></select>');
+      art.querySelector("select").onchange = function () {
+        flowers = this.selectedIndex === 1;
+        $(".lead .essence").textContent = flowers ? card.flowerPrompt : card.prompt;
+        $(".block h3").textContent = flowers ? card.flowerHeading : card.heading;
+        $(".block p").textContent = flowers ? card.flowerExplain : card.explain;
+        input.oninput();
+        if (!reducedMotion.matches) trace();
+      };
+    }
     input.oninput = () => {
       cancelAnimationFrame(frame);
       current = input.valueAsNumber;
@@ -139,20 +154,31 @@
       art.querySelector("output").textContent = current + unit;
       input.style.setProperty("--progress", (current - min) / (max - min) * 100 + "%");
       if (draw === pendulum) readout.innerHTML = `<i>T = 2π√(L/g)</i><strong>${period(current).toFixed(3)}</strong> 秒`;
+      if (draw === phyllotaxis) {
+        // 以半度为单位，计算最少转几步才能转过整数圈。
+        let a = 720, b = current * 2;
+        while (b) [a, b] = [b, a % b];
+        readout.innerHTML = `<i>回到原方向</i><strong>${720 / a}</strong> 步`;
+      }
+      if (draw === dispersion) {
+        const spread = (refract(current, 5).out - refract(current, 0).out) / rad;
+        readout.innerHTML = `<i>红紫光夹角</i><strong>${spread.toFixed(1)}°</strong>`;
+      }
       time = 0;
       paint();
     };
     input.oninput();
     if (draw === pendulum) animate(art, dt => { time += dt; paint(); });
-    else if (!reducedMotion.matches) {
+    else if (!reducedMotion.matches) trace();
+    function trace() {
       const start = performance.now();
-      function trace(now) {
+      function stepFrame(now) {
         if (!art.isConnected) return;
         const progress = Math.min(1, (now - start) / 1200);
         paint(progress);
-        if (progress < 1) frame = requestAnimationFrame(trace);
+        if (progress < 1) frame = requestAnimationFrame(stepFrame);
       }
-      trace(start);
+      stepFrame(start);
     }
   }
 
@@ -194,6 +220,13 @@
     dot(ctx, x, y, 11, shade);
   }
 
+  // 光线在镜内与两侧法线所成的锐角之和为 60°。
+  function refract(angle, index) {
+    const n = 1.62 + .01 * index;
+    const a = Math.asin(Math.sin(angle * rad) / n);
+    return {a, out: Math.asin(n * Math.sin(60 * rad - a)) - 30 * rad};
+  }
+
   function dispersion(ctx, angle, {width, progress}) {
     const normal = 30 * rad, slope = Math.sqrt(3);
     const top = 78 - 37 * slope;
@@ -219,11 +252,9 @@
     ctx.stroke();
     // 两次用斯涅尔定律。出射点是折射光线与右侧镜面的交点。
     ["#bc3428", "#dd7324", "#d6a019", "#31805c", blue, "#734593"].forEach((color, i) => {
-      const n = 1.62 + .01 * i;
-      const a = Math.asin(Math.sin(angle * rad) / n);
+      const {a, out} = refract(angle, i);
       const m = Math.tan(normal - a);
       const x = 100 + 74 / (1 - m / slope), y = 78 + (x - 100) * m;
-      const out = Math.asin(n * Math.sin(2 * normal - a)) - normal;
       const end = y + (300 - x) * Math.tan(out);
       line(ctx, color, 1, 100, 78, x, y);
       line(ctx, color, 2.8, x, y, 300, end);
@@ -234,11 +265,53 @@
     ctx.restore();
   }
 
-  function phyllotaxis(ctx, angle, {width, progress}) {
-    for (let i = Math.floor(180 * progress) - 1; i >= 0; i--) {
-      const a = i * angle * rad, r = 6.8 * Math.sqrt(i + 1);
-      dot(ctx, width / 2 + r * Math.sin(a), 100 - r * Math.cos(a), 4.6,
-        i < 2 ? red : `hsl(139 30% ${29 + i * .13}%)`);
+  function phyllotaxis(ctx, angle, {width, progress, flowers, detail}) {
+    const count = flowers ? 180 : 13;
+    ctx.save();
+    ctx.translate(width / 2, 100);
+    for (let i = 0; i < count * progress; i++) {
+      if (flowers) {
+        const r = 6.8 * Math.sqrt(count - i);
+        dot(ctx, 0, -r, 4.5, `hsl(${31 + i / 12} 65% ${32 + i / 6}%)`);
+        ctx.strokeStyle = "#72482099";
+        ctx.lineWidth = .6;
+        ctx.stroke();
+      } else {
+        ctx.save();
+        const scale = (1 - i * .064) * Math.min(1, count * progress - i);
+        ctx.scale(scale, scale);
+        const shade = ctx.createLinearGradient(-19, 0, 19, 0);
+        shade.addColorStop(0, `hsl(160 42% ${20 + i * 2}%)`);
+        shade.addColorStop(1, `hsl(95 36% ${42 + i * 2}%)`);
+        ctx.fillStyle = shade;
+        ctx.beginPath();
+        ctx.moveTo(0, -9);
+        ctx.bezierCurveTo(-32, -34, -10, -76, 0, -96);
+        ctx.bezierCurveTo(9, -77, 33, -39, 0, -9);
+        ctx.fill();
+        ctx.strokeStyle = "#f5efd3";
+        ctx.lineWidth = .85;
+        ctx.stroke();
+        line(ctx, "#e1e2b8", 1.3, 0, 0, 0, -88);
+        for (let j = 0; j < 4; j++) {
+          const y = -22 - j * 12, x = 13 - j;
+          line(ctx, "#f8f0bc88", .8, -x, y - 13, 0, y, x, y - 13);
+        }
+        ctx.restore();
+      }
+      ctx.rotate(angle * rad);
+    }
+    ctx.restore();
+    if (detail && !flowers) {
+      const sweep = angle * rad * Math.max(0, Math.min(1, count * progress - 1));
+      ctx.beginPath();
+      ctx.arc(width / 2, 100, 69, -Math.PI / 2, sweep - Math.PI / 2);
+      ctx.lineWidth = 3.5;
+      ctx.strokeStyle = "#fffcf0";
+      ctx.stroke();
+      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = red;
+      ctx.stroke();
     }
   }
 
@@ -354,8 +427,13 @@
     }
 
     function earth() {
-      readout.innerHTML = "<i>地轴倾角</i><strong>≈ 23.5°</strong>";
-      caption.innerHTML = "<span>向右拖动自转</span><output></output>";
+      art.classList.add("earth");
+      caption.innerHTML = `<select aria-label="观察纬度">
+        <option value="0">赤道</option>
+        <option value="45">北纬 45°</option><option value="-45">南纬 45°</option>
+        <option value="70">北纬 70°</option><option value="-70">南纬 70°</option>
+      </select><span>向右拖动自转 · 地轴倾角约 23.5°</span><output></output>`;
+      const latitude = caption.querySelector("select");
       const status = caption.querySelector("output");
       // 物体坐标中的经纬线随球转，世界坐标中的晨昏线固定。
       model.add(new T.Mesh(new T.SphereGeometry(1.13, 96, 64), new T.ShaderMaterial({
@@ -393,14 +471,23 @@
         scene.add(new T.ArrowHelper(vec(1, 0), vec(-2.22, y), .85, 0xa35920, .16, .1));
       }
       const point = ball(vec(0, 0, 1.14), .064, red);
-      model.rotation.y = -.7;
       function spin(delta) {
         model.rotation.y += delta;
         const pos = point.getWorldPosition(vec());
         status.textContent = (pos.x < 0 ? "红点在白昼" : "红点在黑夜") + (pos.z < 0 ? "（背面）" : "");
         render();
       }
-      spin(0);
+      latitude.onchange = () => {
+        const lat = latitude.value * rad;
+        model.rotation.y = -.7;
+        point.position.set(0, 1.14 * Math.sin(lat), 1.14 * Math.cos(lat));
+        // 北半球冬至，太阳赤纬为 -tilt。极昼和极夜对应整圈和零弧长。
+        const cosHour = Math.tan(lat) * Math.tan(tilt);
+        const hours = 24 * Math.acos(T.MathUtils.clamp(cosHour, -1, 1)) / Math.PI;
+        readout.innerHTML = `<i>北半球冬至当天</i><strong>${+hours.toFixed(1)}</strong> 小时白昼`;
+        spin(0);
+      };
+      latitude.onchange();
       const pause = animate(art, dt => spin(dt * .4));
       return delta => { pause(); spin(delta); };
     }
@@ -429,8 +516,8 @@
   }
 
   function renderGrid() {
-    var list = CARDS.filter(function (c) {
-      return (subject === "全部" || c.subject === subject) &&
+    var list = catalog.filter(function (c) {
+      return (subject === "全部" || (subject === "科学" ? science.includes(c.subject) : c.subject === subject)) &&
         (status === "all" || statusOf(c) === status);
     });
     $("#grid").innerHTML = list.map(function (c) {
@@ -447,8 +534,8 @@
     var known = CARDS.filter(function (c) { return statusOf(c) === "known"; }).length;
     $(".back").ariaCurrent = status === "due" ? null : "page";
     $(".review").ariaCurrent = status === "due" ? "page" : null;
-    $("#stats").textContent = "共 " + CARDS.length + " 张卡 · 待复习 " + due +
-      " · 已掌握 " + known + " · 进度保存在本机浏览器";
+    $("#stats").textContent = (list.length === CARDS.length ? "共 " : "显示 " + list.length + " / ") + CARDS.length +
+      " 张卡 · 待复习 " + due + " · 已掌握 " + known + " · 进度保存在本机";
   }
 
   function clearDetail() {
@@ -470,7 +557,7 @@
       "<h2>" + esc(card.title) + "</h2>" +
       '<p class="essence">' + esc(card.prompt || card.essence) + '</p></div><div class="readout"></div></div>' +
       '<figure class="art"></figure>' +
-      '<section class="block"><h3>' + (card.id === "pendulum" ? "怎样才算一个周期？" : "讲解") + '</h3><p>' + esc(card.explain) + "</p></section>" +
+      '<section class="block"><h3>' + esc(card.heading || "讲解") + '</h3><p>' + esc(card.explain) + "</p></section>" +
       '<section class="block"><h3>提取练习</h3><p>' + esc(card.question) + "</p>" +
       '<button class="reveal">先想一想，再看答案</button>' +
       '<p class="answer" hidden>' + esc(card.answer) + "</p></section>" +
