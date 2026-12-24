@@ -203,7 +203,24 @@ window.CARDS = [
   title: "为什么会出现极夜？", keywords: "地球自转与昼夜 极昼 太阳不落山", heading: "红点什么时候越过晨昏线？", prompt: "北半球冬至这天，为什么赤道上有日出日落，北纬 70° 却整天看不到太阳？",
   related: ["seasons", "moon"],
   essence: "地球自转带来昼夜交替，地轴倾斜影响昼夜长短。",
-  svg: `<svg viewBox="0 0 320 200"><g stroke="#97532f" fill="none" stroke-width="2"><path d="M15 70h57l-8 -5m8 5-8 5M15 100h57l-8 -5m8 5-8 5M15 130h57l-8 -5m8 5-8 5"/></g><circle cx="165" cy="100" r="74" fill="#203f43"/><path d="M165 26a74 74 0 0 0 0 148Z" fill="#b9d6c0"/><g transform="rotate(23.5 165 100)" fill="none"><path d="M165 0V200" stroke="#b03a2e" stroke-width="2"/><ellipse cx="165" cy="100" rx="39" ry="74" stroke="#709e91"/><path d="M91 100h148m-138 -37h128m-128 74h128" stroke="#709e91"/></g><g text-anchor="middle" font-size="15" stroke-width="5" paint-order="stroke"><text x="128" y="105" fill="#213f41" stroke="#b9d6c0">昼</text><text x="203" y="105" fill="#fffdf6" stroke="#203f43">夜</text></g><text x="218" y="30" fill="#97392c" font-size="14">23.5°</text></svg>`,
+  svg: `<svg viewBox="0 0 320 200">
+    <defs>
+      <radialGradient id="day" cx="18%" cy="37%" r="75%"><stop stop-color="#e8e9bf"/><stop offset="1" stop-color="#508777"/></radialGradient>
+      <radialGradient id="night" cx="36%" cy="40%" r="72%"><stop stop-color="#34605c"/><stop offset="1" stop-color="#102c35"/></radialGradient>
+    </defs>
+    <path stroke="#a3652b" stroke-width="1.6" fill="none" d="M16 72H77l-7-4m7 4-7 4M16 100H77l-7-4m7 4-7 4M16 128H77l-7-4m7 4-7 4"/>
+    <circle cx="166" cy="100" r="75" fill="url(#day)"/><path d="M166 25a75 75 0 0 1 0 150Z" fill="url(#night)"/>
+    <g transform="translate(166 100) rotate(23.5)" fill="none">
+      <g stroke="#528979" stroke-width=".8">
+        <ellipse rx="37.5" ry="75"/><ellipse rx="65" ry="75"/>
+        <path d="M-65-37.5H65M-65 37.5H65M-37.5-65H37.5M-37.5 65H37.5"/>
+      </g>
+      <path d="M-75 0H75" stroke="#e4e6ba" stroke-width="1.3"/>
+      <path stroke="#a43322" stroke-width="2" d="M0-104V-75M0 75V104"/><path stroke="#be5e3b" stroke-width="1.4" stroke-dasharray="3 3" d="M0-75V75"/>
+    </g>
+    <path d="M166 2V25" stroke="#665d51" stroke-dasharray="3 2"/><path d="M166 14a86 86 0 0 1 34.3 7.1" stroke="#a43322" fill="none"/>
+    <g font-size="15" text-anchor="middle"><text x="238" y="28" fill="#923125">23.5°</text><text x="130" y="106" stroke="#bfd2a7" stroke-width="5" paint-order="stroke" fill="#163e39">昼</text><text x="202" y="106" stroke="#24474b" stroke-width="5" paint-order="stroke" fill="#fffdf6">夜</text></g>
+  </svg>`,
   explain: "地球自西向东转。图中太阳光从左边照来，昼夜的分界叫晨昏线。看赤道上的红点，从亮处转入暗处是日落，反过来是日出。地轴与公转轨道平面的垂线约成 23.5°。北半球冬至时，北极背向太阳，北纬 70° 的红点整圈都在暗处，南纬 70° 则整圈都在亮处。图中以太阳中心越过地平线为准，忽略大气折射和地形遮挡。",
   question: "假如地轴垂直于公转轨道平面，赤道上还会有昼夜交替吗？",
   answer: "会。只要地球仍像现在这样自转，赤道上的点就会轮流朝向和背向太阳。地轴倾斜主要影响各地昼夜长短的季节变化。",
@@ -387,10 +404,14 @@ window.CARDS = [
   title: "月亮为什么有圆缺？", keywords: "月亮为什么有时圆有时弯 月相 月牙 阴晴圆缺",
   prompt: "阳光从右边照来。把月球从新月转到满月，哪一面始终亮着？",
   related: ["earth", "seasons"],
-  essence: "月球朝向太阳的一半被照亮，我们看到的亮面比例在变。",
+  essence: "月球绕地球运行，我们看到的亮面比例随之改变。",
   svg: `<svg class="plate" viewBox="0 0 320 200">
-    <g fill="#294551" stroke="#304a49"><circle cx="43" cy="91" r="31"/><circle cx="121" cy="91" r="31"/><circle cx="199" cy="91" r="31" fill="#f2d489"/><circle cx="277" cy="91" r="31"/></g>
-    <path fill="#f2d489" d="M121 61a30 30 0 0 1 0 60ZM277 61a30 30 0 0 0 0 60Z"/>
+    <defs>
+      <radialGradient id="shade" cx="38%" cy="34%" r="66%"><stop stop-color="#365961"/><stop offset="1" stop-color="#152e38"/></radialGradient>
+      <radialGradient id="lit" cx="47%" cy="43%" r="58%"><stop stop-color="#fff5c7"/><stop offset=".75" stop-color="#f4d48d"/><stop offset="1" stop-color="#ce9747"/></radialGradient>
+    </defs>
+    <g fill="url(#shade)" stroke="#304a49" stroke-width=".9"><circle cx="43" cy="91" r="31"/><circle cx="121" cy="91" r="31"/><circle cx="199" cy="91" r="31" fill="url(#lit)"/><circle cx="277" cy="91" r="31"/></g>
+    <path fill="url(#lit)" d="M121 61a30 30 0 0 1 0 60ZM277 61a30 30 0 0 0 0 60Z"/>
     <text x="43" y="150">新月</text><text x="121" y="150">上弦</text><text x="199" y="150">满月</text><text x="277" y="150">下弦</text><text x="160" y="31">从地球看月面（北向上）</text>
   </svg>`,
   explain: "左图从北侧俯看，右图把月面北方朝上。模型把轨道简化为圆，忽略月食，大小和距离不按比例。月球绕地球运行时，朝太阳的半球始终被照亮。新月时，月球在靠近太阳的方向，亮面大多背对我们。上弦和下弦时，从地球看，月球和太阳的方向约成直角，月面看起来亮了一半。满月时，亮面几乎正对我们。平常的月相变化和月球进入地球影子的月食有不同的成因。",

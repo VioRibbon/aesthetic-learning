@@ -10,35 +10,32 @@
 <body>
 <header class="site-head">
   <div class="seal" aria-hidden="true">知美</div>
-  <h1>知美学习</h1>
+  <h1>知美学习</h1><span class="edition">问答百科</span>
+  <div class="lookup" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+    <input type="search" id="search" aria-label="搜索问题或关键词" placeholder="搜索问题或关键词">
+  </div>
   <nav aria-label="学习">
     <button class="back">问题目录</button>
-    <button class="review">我的复习</button>
+    <button class="review">我的复习<span id="due"></span></button>
   </nav>
 </header>
 
 <main id="app">
   <section id="list-view">
-    <div class="lookup" role="search">
-      <label for="search">你想知道什么<span>？</span></label>
-      <div class="search-box">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
-        <input type="search" id="search" placeholder="搜问题或关键词，如「光合作用」">
-      </div>
-    </div>
     <div class="toolbar">
       <nav id="subject-filter" class="pills" aria-label="按学科筛选"></nav>
-      <nav id="status-filter" class="pills" aria-label="按复习状态筛选">
-        <button data-status="all" class="on">全部</button>
-        <button data-status="due">待复习</button>
-        <button data-status="known">已掌握</button>
-        <button data-status="new">未学</button>
-      </nav>
+      <div class="filters">
+        <select id="topic" aria-label="按专题筛选"></select>
+        <select id="status-filter" aria-label="按学习进度筛选">
+          <option value="all">全部进度</option>
+          <option value="due">待复习</option>
+          <option value="known">已掌握</option>
+          <option value="new">未学</option>
+        </select>
+      </div>
     </div>
-    <div class="results">
-      <select id="topic" aria-label="按专题筛选"></select>
-      <p id="stats" class="stats" role="status"></p>
-    </div>
+    <p id="stats" role="status"></p>
     <div id="grid" class="grid"></div>
     <p id="empty" class="empty" hidden>没有符合条件的问题。<button>查看全部问题</button></p>
   </section>

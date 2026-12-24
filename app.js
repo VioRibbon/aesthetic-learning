@@ -9,7 +9,7 @@
   const science = ["生物", "地理", "物理", "化学", "数学"];
   const topics = science.flatMap(name => CARDS.filter(card => card.subject === name));
   const byId = new Map(CARDS.map(card => [card.id, card]));
-  const first = ["phyllotaxis", "earth", "dispersion"];
+  const first = ["phyllotaxis", "earth", "dispersion", "moon"];
   const catalog = first.map(id => byId.get(id)).concat(
     topics.filter(card => !first.includes(card.id)), CARDS.filter(card => !science.includes(card.subject)));
   const homeTitle = document.title;
@@ -53,7 +53,7 @@
     });
     $("#subject-filter").innerHTML = subjects.map(function (s) {
       return '<button data-subject="' + esc(s) + '"' +
-        (s === subject ? ' class="on"' : "") + ">" + esc(s) + "</button>";
+        ` aria-pressed="${s === subject}"` + ">" + esc(s) + "</button>";
     }).join("");
     const menu = $("#topic");
     const names = new Set(catalog.filter(inSubject).map(c => c.topic));
@@ -82,6 +82,7 @@
     phyllotaxis: { label: "发散角", unit: "°", min: 90, max: 180, step: .5, value: 137.5, reference: 120, draw: phyllotaxis }
   };
 
+  let leafAngle = experiments.phyllotaxis.value, illustrated = false;
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   function animate(art, update) {
     const button = document.createElement("button");
@@ -110,6 +111,7 @@
   function drawExperiment(art, card, detail) {
     if (!detail && card.svg) return forms.diagram(art, card);
     const {label, unit, min, max, step, value, reference, draw} = experiments[card.id];
+    if (art.classList.contains("specimen")) return previewLeaves(art);
     const pair = detail || draw === pendulum;
     art.classList.add(card.id);
     if (pair) art.classList.add("compare");
@@ -151,6 +153,7 @@
       <input id="parameter" type="range" min="${min}" max="${max}" step="${step}" value="${value}">
     </figcaption>`);
     const input = art.querySelector("input");
+    if (draw === phyllotaxis) input.value = leafAngle;
     const readout = $(".readout");
     let frame;
     if (draw === phyllotaxis) {
@@ -179,6 +182,7 @@
       }
       if (draw === pendulum) readout.innerHTML = `<i>T = 2π√(L/g)</i><strong>${period(current).toFixed(3)}</strong> 秒`;
       if (draw === phyllotaxis) {
+        leafAngle = current;
         // 以半度为单位，计算最少转几步才能转过整数圈。
         let a = 720, b = current * 2;
         while (b) [a, b] = [b, a % b];
@@ -310,10 +314,16 @@
   function dispersion(ctx, angle, {width, progress}) {
     const normal = 30 * rad, slope = Math.sqrt(3);
     const top = 78 - 37 * slope;
-    ctx.fillStyle = "#3a6ea51a";
-    line(ctx, ink, 1.5, 137, top, 220, top + 83 * slope, 54, top + 83 * slope, 137, top);
+    const glass = ctx.createLinearGradient(82, 62, 188, 164);
+    glass.addColorStop(0, "#91bbc77a");
+    glass.addColorStop(.45, "#ffffffab");
+    glass.addColorStop(1, "#78a4ba88");
+    ctx.fillStyle = glass;
+    const base = top + 83 * slope;
+    line(ctx, "#305463", 1.3, 137, top, 220, base, 54, base, 137, top);
     ctx.fill();
     ctx.fillStyle = ink;
+    line(ctx, "#fffef8cc", 1.7, 137, top+5, 215, base-3, 59, base-3, 137, top+5);
     ctx.fillText("三棱镜", 116, 181);
     ctx.fillText("白光", 13, 88);
     ctx.setLineDash([4, 4]);
@@ -324,9 +334,10 @@
     ctx.rect(0, 0, width * progress, 200);
     ctx.clip();
     const start = 78 + 86 * Math.tan(angle * rad - normal);
-    line(ctx, ink, 4, 14, start, 100, 78);
-    line(ctx, "white", 2, 14, start, 100, 78);
+    line(ctx, "#566260", 5, 14, start, 100, 78);
+    line(ctx, "white", 3.4, 14, start, 100, 78);
     ctx.beginPath();
+    ctx.lineWidth = 1.8;
     ctx.arc(100, 78, 26, Math.PI + normal - angle * rad, Math.PI + normal);
     ctx.strokeStyle = red;
     ctx.stroke();
@@ -345,7 +356,44 @@
     ctx.restore();
   }
 
-  function phyllotaxis(ctx, angle, {width, progress, flowers, detail}) {
+  function leaf(ctx, i) {
+    const blade = new Path2D();
+    blade.moveTo(0, -8);
+    blade.bezierCurveTo(-30, -28, -18, -71, 0, -96);
+    blade.bezierCurveTo(8, -72, 38, -46, 0, -8);
+    const wash = ctx.createLinearGradient(0, -9, 2, -96);
+    wash.addColorStop(0, "hsl(166 42% 15%)");
+    wash.addColorStop(.55, `hsl(${154 - i*3} 35% ${28 + i*2}%)`);
+    wash.addColorStop(1, `hsl(${105 - i*2} 32% ${52 + i*2}%)`);
+    ctx.fillStyle = wash;
+    ctx.save();
+    ctx.shadowColor = "#17342245";
+    ctx.shadowBlur = 6;
+    ctx.shadowOffsetY = 3;
+    ctx.fill(blade);
+    ctx.restore();
+    ctx.strokeStyle = "#fbf5d9cc";
+    ctx.lineWidth = .65;
+    ctx.stroke(blade);
+    ctx.save();
+    ctx.clip(blade);
+    ctx.fillStyle = "#d4d99542";
+    ctx.fillRect(0, -96, 21, 88);
+    for (let j = 0; j < 23; j++) {
+      const y = -12 - 3.4*j;
+      ctx.beginPath();
+      ctx.moveTo(-22, y-23);
+      ctx.quadraticCurveTo(-14, y-9, 0, y);
+      ctx.quadraticCurveTo(15, y-11, 20, y-26);
+      ctx.strokeStyle = j%3 ? "#fffaca45" : "#fffaca99";
+      ctx.lineWidth = j%3 ? .22 : .48;
+      ctx.stroke();
+    }
+    ctx.restore();
+    line(ctx, "#ebe6ad", .8, 0, 0, 0, -90);
+  }
+
+  function phyllotaxis(ctx, angle, {width, progress, flowers, detail, scale}) {
     const count = flowers ? 180 : 13;
     ctx.save();
     ctx.translate(width / 2, 100);
@@ -358,34 +406,31 @@
         ctx.stroke();
       } else {
         ctx.save();
-        const scale = (1 - i * .064) * Math.min(1, count * progress - i);
-        ctx.scale(scale, scale);
-        const shade = ctx.createLinearGradient(-19, 0, 19, 0);
-        shade.addColorStop(0, `hsl(160 42% ${20 + i * 2}%)`);
-        shade.addColorStop(1, `hsl(95 36% ${42 + i * 2}%)`);
-        ctx.fillStyle = shade;
-        ctx.beginPath();
-        ctx.moveTo(0, -9);
-        ctx.bezierCurveTo(-32, -34, -10, -76, 0, -96);
-        ctx.bezierCurveTo(9, -77, 33, -39, 0, -9);
-        ctx.fill();
-        ctx.strokeStyle = "#f5efd3";
-        ctx.lineWidth = .85;
-        ctx.stroke();
-        line(ctx, "#e1e2b8", 1.3, 0, 0, 0, -88);
-        for (let j = 0; j < 4; j++) {
-          const y = -22 - j * 12, x = 13 - j;
-          line(ctx, "#f8f0bc88", .8, -x, y - 13, 0, y, x, y - 13);
-        }
+        const growth = Math.min(1, count * progress - i);
+        const size = (1 - i * .064) * (1 - (1 - growth) ** 2);
+        ctx.scale(size, size);
+        leaf(ctx, i);
         ctx.restore();
       }
       ctx.rotate(angle * rad);
     }
     ctx.restore();
+    if (!flowers) dot(ctx, width/2, 100, 2, "#8b8a39");
+    if (scale) {
+      ctx.save();
+      ctx.translate(width / 2, 100);
+      for (let i = 0; i <= 180; i += 2) {
+        line(ctx, i % 30 ? "#55665c80" : "#325b4e", .55, 0, -102, 0, i % 10 ? -104 : -108);
+        if (i < 180) ctx.rotate(2 * rad);
+      }
+      ctx.rotate((angle - 180) * rad);
+      dot(ctx, 0, -104, 2.4, red);
+      ctx.restore();
+    }
     if (detail && !flowers) {
       const sweep = angle * rad * Math.max(0, Math.min(1, count * progress - 1));
       ctx.beginPath();
-      ctx.arc(width / 2, 100, 69, -Math.PI / 2, sweep - Math.PI / 2);
+      ctx.arc(width / 2, 100, scale ? 99 : 69, -Math.PI / 2, sweep - Math.PI / 2);
       ctx.lineWidth = 3.5;
       ctx.strokeStyle = "#fffcf0";
       ctx.stroke();
@@ -599,6 +644,70 @@
     return '<p class="tag">' + esc(card.subject) + " · " + esc(card.topic) + "</p>";
   }
 
+  function feature(card) {
+    const {min, max, step} = experiments.phyllotaxis;
+    return `<section class="feature" style="--accent:${card.accent}">
+      <a class="card" data-id="${card.id}" href="#${card.id}">
+        ${badge(card)}${category(card)}
+        <h2>${esc(card.title)}</h2>
+        <p class="essence">相邻两片叶绕茎错开的角度叫发散角。<br>对比 120° 和 137.5°，叶片怎样错开？</p>
+        <span class="open">对照观察</span>
+      </a>
+      <div class="art specimen">
+        <canvas width="1200" height="900" aria-label="从茎顶俯看的叶片排列，红弧表示发散角"></canvas>
+        <div class="angle">
+          <label for="angle">发散角 <output></output></label>
+          <input id="angle" type="range" min="${min}" max="${max}" step="${step}" value="${leafAngle}">
+          <div>${[90,120,137.5,180].map(n => `<button value="${n}" style="left:${(n-min)/(max-min)*100}%">${n}°</button>`).join("")}</div>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  function previewLeaves(art) {
+    const ctx = art.querySelector("canvas").getContext("2d");
+    const input = art.querySelector("input");
+    ctx.scale(4, 4);
+    let frame;
+    function paint(angle, progress = 1) {
+      ctx.clearRect(0, 0, 300, 225);
+      ctx.save();
+      ctx.translate(0, 12);
+      phyllotaxis(ctx, angle, {width:300, progress, detail:true, scale:true});
+      ctx.restore();
+    }
+    function transition(draw, duration) {
+      const start = performance.now();
+      function tick(now) {
+        if (!art.isConnected) return;
+        const t = Math.min(1, (now - start) / duration);
+        draw(t);
+        if (t < 1) frame = requestAnimationFrame(tick);
+      }
+      frame = requestAnimationFrame(tick);
+    }
+    function update(animate) {
+      cancelAnimationFrame(frame);
+      const from = leafAngle;
+      leafAngle = input.valueAsNumber;
+      input.style.setProperty("--progress", (leafAngle - input.min) / (input.max - input.min) * 100 + "%");
+      art.querySelector("output").textContent = leafAngle + "°";
+      if (animate && !reducedMotion.matches) {
+        transition(t => paint(from + (leafAngle - from) * t*t*(3 - 2*t)), 380);
+      } else paint(leafAngle);
+    }
+    input.oninput = () => update(false);
+    for (const button of art.querySelectorAll("button")) {
+      button.onclick = () => {
+        input.value = button.value;
+        update(true);
+      };
+    }
+    update(false);
+    if (!illustrated && !reducedMotion.matches) transition(t => paint(leafAngle, .22 + .78*t), 1050);
+    illustrated = true;
+  }
+
   function renderGrid() {
     const topic = $("#topic").value;
     const normalize = text => text.toLowerCase().replace(/为什么|怎么|如何|[，。、？?]/g, "");
@@ -608,7 +717,9 @@
       const text = normalize([c.subject, c.topic, c.title, c.keywords, c.essence, c.explain, c.flowerExplain].join(" "));
       return terms.every(word => text.includes(word));
     });
+    const featured = !topic && !$("#search").value && status === "all" && subject === "全部";
     $("#grid").innerHTML = list.map(function (c) {
+      if (featured && c.id === "phyllotaxis") return feature(c);
       return '<a class="card" href="#' + c.id + '" data-id="' + c.id + '" style="--accent:' + c.accent + '">' +
         '<div class="art"></div>' +
         badge(c) +
@@ -618,12 +729,14 @@
     }).join("");
     document.querySelectorAll("#grid .art").forEach((art, i) => forms[list[i].form](art, list[i]));
     $("#empty").hidden = list.length > 0;
-    var due = CARDS.filter(function (c) { return statusOf(c) === "due"; }).length;
-    var known = CARDS.filter(function (c) { return statusOf(c) === "known"; }).length;
+    const due = CARDS.filter(c => statusOf(c) === "due").length;
+    const known = CARDS.filter(c => statusOf(c) === "known").length;
+    const counts = [CARDS.length, due, known, CARDS.length - due - known];
+    for (const option of $("#status-filter").options) option.label = option.text + " · " + counts[option.index];
+    $("#due").textContent = due ? " " + due : "";
     $(".back").ariaCurrent = status === "due" ? null : "page";
     $(".review").ariaCurrent = status === "due" ? "page" : null;
-    $("#stats").textContent = (list.length === CARDS.length ? "共 " : "显示 " + list.length + " / ") + CARDS.length +
-      " 问 · 待复习 " + due + " · 已掌握 " + known;
+    $("#stats").textContent = list.length === CARDS.length ? "" : `找到 ${list.length} 个问题`;
   }
 
   function clearDetail() {
@@ -634,9 +747,8 @@
 
   function renderDetail(card) {
     clearDetail();
-    var r = state[card.id];
-    var step = r ? Math.min(r.step || 0, INTERVALS.length - 1) : 0;
     $("#list-view").hidden = true;
+    $(".lookup").hidden = true;
     document.title = card.title + " · 知美学习";
     $(".back").textContent = "返回目录";
     var view = $("#detail-view");
@@ -647,30 +759,21 @@
       "<h2>" + esc(card.title) + "</h2>" +
       '<p class="essence">' + esc(card.prompt || card.essence) + '</p></div><div class="readout"></div></div>' +
       '<figure class="art"></figure>' +
-      '<section class="block"><h3>' + esc(card.heading || "讲解") + '</h3><p>' + esc(card.explain) + "</p>" +
+      '<div class="reading"><section class="block"><h3>' + esc(card.heading || "讲解") + '</h3><p>' + esc(card.explain) + "</p>" +
       '<details class="sources"><summary>查阅出处</summary>' +
       card.sources.map(([name, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>`).join("") +
       '</details></section>' +
       '<section class="block related"><h3>接着问</h3>' +
       card.related.map(id => `<a href="#${id}">${esc(byId.get(id).title)}</a>`).join("") + "</section>" +
       '<section class="block"><h3>想一想</h3><p>' + esc(card.question) + "</p>" +
-      '<button class="reveal">先想一想，再看答案</button>' +
+      '<button class="reveal">查看答案</button>' +
       '<p class="answer" hidden>' + esc(card.answer) + "</p></section>" +
       (card.aesthetic ? '<section class="block"><h3>读图提示</h3><p>' + esc(card.aesthetic) + "</p></section>" : "") +
-      '<section class="block"><h3>间隔复习</h3>' +
-      "<p>连续标记「已掌握」，复习间隔逐步延长，最长 30 天。标记「还需复习」，卡片立即进入待复习列表，建议明天再看。</p>" +
-      '<div class="timeline">' + INTERVALS.map(function (d) {
-        return "<span>" + d + " 天后</span>";
-      }).join("") + "</div></section>" +
+      '<section class="block practice"><h3>间隔复习</h3>' +
+      "<p>连续标记已掌握，依次在 " + INTERVALS.join("、") + " 天后复习。还需复习的问题会立即加入复习列表。</p>" +
       '<div class="mark">' +
-      '<button class="known-btn' + (r && r.mark === "known" ? " picked" : "") + '">已掌握</button>' +
-      '<button class="review-btn' + (r && r.mark === "review" ? " picked" : "") + '">还需复习</button>' +
-      "</div>" +
-      '<p class="mark-note">' + (r
-        ? "上次标记：" + (r.mark === "known" ? "已掌握" : "还需复习") +
-          " · 建议复习日期：" + new Date(r.due).toLocaleDateString("zh-CN")
-        : "尚未学习这张卡。读完、答完题，再标记。") + "</p>" +
-      "</article>";
+      '<button class="known-btn">已掌握</button><button class="review-btn">还需复习</button>' +
+      '</div><p class="mark-note" role="status"></p></section></div></article>';
     forms[card.form](view.querySelector(".art"), card, true);
     window.scrollTo(0, 0);
 
@@ -678,14 +781,24 @@
       view.querySelector(".answer").hidden = false;
       this.hidden = true;
     };
-    view.querySelector(".known-btn").onclick = function () {
-      var next = Math.min(step + (r && r.mark === "known" ? 1 : 0), INTERVALS.length - 1);
-      state[card.id] = { mark: "known", step: next, due: Date.now() + INTERVALS[next] * DAY };
-      save(); renderDetail(card);
-    };
-    view.querySelector(".review-btn").onclick = function () {
-      state[card.id] = { mark: "review", step: 0, due: Date.now() + DAY };
-      save(); renderDetail(card);
+    function updateMark() {
+      const record = state[card.id];
+      for (const button of view.querySelectorAll(".mark button")) {
+        button.ariaPressed = button.classList.contains(record?.mark + "-btn");
+      }
+      if (record) view.querySelector(".mark-note").textContent =
+        "建议复习日期　" + new Date(record.due).toLocaleDateString("zh-CN");
+    }
+    updateMark();
+    view.querySelector(".mark").onclick = e => {
+      if (!e.target.matches("button")) return;
+      const mark = e.target.matches(".known-btn") ? "known" : "review";
+      const previous = state[card.id];
+      const step = mark === "known" && previous?.mark === "known"
+        ? Math.min(previous.step + 1, INTERVALS.length - 1) : 0;
+      state[card.id] = {mark, step, due: Date.now() + INTERVALS[step] * DAY};
+      save();
+      updateMark();
     };
   }
 
@@ -700,6 +813,7 @@
       $(".back").textContent = "问题目录";
       $("#detail-view").hidden = true;
       $("#list-view").hidden = false;
+      $(".lookup").hidden = false;
       renderGrid();
       window.scrollTo(0, listY);
     }
@@ -710,9 +824,9 @@
     $("#search").value = "";
     listY = 0;
     renderFilters();
-    $('[data-status="' + filter + '"]').click();
+    $("#status-filter").value = status = filter;
     if (location.hash) location.hash = "";
-    else window.scrollTo(0, 0);
+    else { renderGrid(); window.scrollTo(0, 0); }
   }
   $(".back").onclick = () => {
     if (location.hash) location.hash = "";
@@ -727,14 +841,10 @@
     var b = e.target.closest("button"); if (!b) return;
     subject = b.dataset.subject; renderFilters(); renderGrid();
   });
-  $("#status-filter").addEventListener("click", function (e) {
-    var b = e.target.closest("button"); if (!b) return;
-    status = b.dataset.status;
-    this.querySelectorAll("button").forEach(function (x) {
-      x.classList.toggle("on", x === b);
-    });
+  $("#status-filter").onchange = function () {
+    status = this.value;
     renderGrid();
-  });
+  };
   history.scrollRestoration = "manual";
   window.addEventListener("hashchange", navigate);
   renderFilters();
