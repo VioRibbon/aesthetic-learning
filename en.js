@@ -1,7 +1,8 @@
 window.EN = {
   "wilt": {
+    "scene": "The soil has cracked, and the sunflower on the windowsill is drooping.",
     "title": "Why do thirsty plants wilt?",
-    "prompt": "Look at the blue part of each leaf cell. Which one is bigger?",
+    "prompt": "The sunflower’s leaves are drooping. After watering, will the blue part of each leaf cell grow or shrink?",
     "essence": "Water travels from the roots up the stem and into the leaf cells. The blue part is a water-filled space called a vacuole. As it fills up, the cell presses against its wall. Together, the firm cells help hold up the leaf.",
     "explain": "A leaf loses water by transpiration. If water leaves faster than the roots can replace it, the vacuoles shrink. The pressure against the cell walls, called turgor pressure, falls. The leaf goes limp. This plant is only mildly wilted. Watering may not help if its leaves or roots are badly damaged.",
     "question": "A lettuce leaf has just gone limp. What might happen if you soak it in ice water for about 15 minutes?",
@@ -15,6 +16,7 @@ window.EN = {
     "heading": "How does water hold up a leaf?"
   },
   "stomata": {
+    "scene": "Look closely at a leaf. Two bean-shaped cells surround a tiny slit.",
     "title": "Why do leaf pores open and close?",
     "prompt": "Follow the arrows on the left. What goes in through the tiny gap? What escapes?",
     "essence": "The gap is a pore called a stoma. When the two cells beside it fill with water, it usually opens. Carbon dioxide can get in, but water vapor can also escape.",
@@ -24,6 +26,7 @@ window.EN = {
     "heading": "What escapes through a pore?"
   },
   "xylem": {
+    "scene": "The roots are underground. How far must water travel to reach the treetop?",
     "title": "How does water reach the treetops?",
     "prompt": "Start at the roots and follow the blue line. Where does water enter, and where does it leave?",
     "essence": "As water evaporates from leaves, it pulls more water up tiny tubes in the trunk. The water forms long columns that carry the pull all the way down to the roots.",
@@ -32,6 +35,7 @@ window.EN = {
     "answer": "The pull usually weakens. The difference in water vapor levels gets smaller, so water escapes more slowly."
   },
   "leaf-green": {
+    "scene": "Hold a leaf up to a window. Light shines through and reveals its veins.",
     "title": "Why are leaves green?",
     "prompt": "Hold a leaf against a bright window, then against white paper. Did the green light follow the same path both times?",
     "essence": "Sunlight contains many colors. Chlorophyll in a leaf absorbs more red and blue light than green. Green stands out in the light that bounces back or passes through.",
@@ -45,6 +49,7 @@ window.EN = {
     "hint": "Where does the green arrow that goes through the leaf end?"
   },
   "carbon": {
+    "scene": "Look at the growth rings. Where did all that wood come from?",
     "title": "Where does the carbon in wood come from?",
     "prompt": "As a sapling grows tall, does most of the carbon in its wood come from the soil or the air?",
     "essence": "Leaves take in carbon dioxide from the air. Using sunlight, they make sugars from carbon dioxide and water. Trees use carbon from sugars to make cellulose, a key part of wood.",
@@ -53,8 +58,9 @@ window.EN = {
     "answer": "Water and minerals cannot supply the carbon needed for photosynthesis. For a while, a tree can live on food it has stored."
   },
   "cell-size": {
+    "scene": "Under a microscope, a tiny patch of onion skin reveals many cells.",
     "title": "Why are most cells so small?",
-    "prompt": "Set the right cube’s edge to 2. How many times larger are its surface area and volume than those of the left cube?",
+    "prompt": "Imagine a cell under the microscope as a tiny cube. What happens to its surface area and volume when you double its edge length?",
     "essence": "Double every edge and the surface area grows four times as large, but the volume grows eight times as large. A cell exchanges materials through its surface. A bigger cell of the same shape has less surface for each unit of volume.",
     "explain": "In this cube model, the area grows from 6 to 24 square units and the volume from 1 to 8 cubic units. The ratio of surface area to volume drops by half. This is one limit on cell size. Flattening or folding a surface can give a cell more room for exchange.",
     "question": "Cut a cube into eight smaller cubes and separate them. What happens to the total exposed area?",
@@ -67,6 +73,7 @@ window.EN = {
     "hint": "You can touch the new faces where you made the cuts. Count those too."
   },
   "energy": {
+    "scene": "A rabbit nibbles the grass. A fox has spotted it.",
     "title": "Why does less energy reach the top of a food chain?",
     "prompt": "A rabbit eats grass. A fox eats the rabbit. Can all the energy stored in the grass reach the fox?",
     "essence": "The rabbit leaves some grass behind. Some energy leaves in waste, and some powers movement and keeps the rabbit warm. Only energy still stored in its body can reach the fox.",
@@ -75,8 +82,9 @@ window.EN = {
     "answer": "When grass dies, decomposers can still use energy in its remains. That energy took a different path."
   },
   "phyllotaxis": {
+    "scene": "From above, the staggered leaves of a succulent look like a flower.",
     "title": "How do leaves spread around a stem?",
-    "prompt": "From above, each plant has 13 leaves. Why do you see only three rows on the left? Set the right side to 120° too.",
+    "prompt": "Each model has 13 leaves. Set the right one to 120°. Do its leaves line up in three rows too?",
     "essence": "Each new leaf grows at an angle to the last one. Three turns of 120° make a full circle, so leaf four lines up with leaf one. At 137.5°, all 13 leaves point in different directions.",
     "explain": "Leaf arrangement is called phyllotaxis. A node is where leaves grow. Two leaves facing each other at a node are opposite. Three or more form a whorl. Here each node has one leaf. The red arc marks the divergence angle. Many plants grow near the golden angle. Our rounded value of 137.5° repeats after exactly 144 steps, or 55 turns.",
     "question": "How many rows form if each turn is 90°?",
@@ -89,12 +97,14 @@ window.EN = {
     "hint": "How many 90° turns fit in a full circle of 360°?",
     "aesthetic": "Switch between leaves and a sunflower head. Follow a leaf vein or a row of florets toward the center.",
     "heading": "Where is the fourth leaf?",
+    "flowerTitle": "How do tiny flowers form spirals?",
     "flowerPrompt": "Change the turn from 120° to 137.5°. What happens to the tiny flowers?",
     "flowerHeading": "How do the spirals form?",
     "flowerEssence": "Each dot stands for a tiny flower. At 120° the dots crowd into three rows. At 137.5° they spread out. Look for spirals curving in both directions.",
     "flowerExplain": "A sunflower head is made of many small flowers called florets. Here each head has 180 dots. The left side repeats directions every three steps. The right side uses the angle you choose. Real flower heads vary in spacing and number of florets."
   },
   "earth": {
+    "scene": "Lights glow below the snowy mountains. Even at noon, the Sun stays below the horizon.",
     "title": "Where can a whole day pass without sunrise?",
     "prompt": "At the December solstice, watch the red dot on the equator. Then choose 70° N. Does the dot reach daylight in both places?",
     "essence": "Earth spins on a tilted axis. At the December solstice the North Pole tilts away from the Sun. At 70° N the dot stays in darkness for a full turn. When the Sun stays below the horizon all day, we call it polar night.",
@@ -111,6 +121,7 @@ window.EN = {
     "heading": "Why does the dot stay in the dark?"
   },
   "seasons": {
+    "scene": "It’s June. A child in Beijing wears short sleeves, while one in Sydney wears a jacket.",
     "title": "Why are the seasons opposite in the two hemispheres?",
     "prompt": "In June, children in Beijing wear short sleeves while children in Sydney put on coats. Which drawing shows the North Pole leaning toward the Sun?",
     "essence": "As Earth travels around the Sun in June, its northern half tilts toward the Sun. Days there are longer and sunlight hits more directly. The opposite happens in the south. Six months later the pattern reverses.",
@@ -119,6 +130,7 @@ window.EN = {
     "answer": "Both halves of Earth are almost the same distance from the Sun. The angle of sunlight and the length of the day make the difference."
   },
   "moon": {
+    "scene": "A crescent hangs above the rooftops. What will it look like in a few nights?",
     "title": "Why does the Moon change shape?",
     "prompt": "Drag the slider. When you see a crescent, does the lit half of the Moon in the orbit view shrink too?",
     "essence": "Except during a lunar eclipse, the Sun lights about half the Moon. As the Moon orbits Earth, we see more or less of that bright half. That gives us full moons and crescents.",
@@ -132,6 +144,7 @@ window.EN = {
     "hint": "Watch the little Moon on the left. The right view shows only the side we can see from Earth."
   },
   "clouds": {
+    "scene": "A white cloud towers over the sea. How did water get up there?",
     "title": "How does invisible water vapor turn into a cloud?",
     "prompt": "Follow the rising arrow. What happens to water as it moves up through the air?",
     "essence": "Rising moist air cools. When it cools enough, water vapor can form droplets on tiny particles. Many droplets or ice crystals together scatter enough light for us to see a cloud.",
@@ -140,6 +153,7 @@ window.EN = {
     "answer": "Clear air can contain invisible water vapor. It takes many droplets or ice crystals to make a visible cloud."
   },
   "rain-shadow": {
+    "scene": "Rain falls on one slope while the other basks in sunshine.",
     "title": "Why is one side of a mountain wetter?",
     "prompt": "Wind carries moist air over a mountain. On which side would you need an umbrella more often?",
     "essence": "Air cools as it rises up the slope facing the wind. Clouds and rain can form. On the far side, sinking air warms, making clouds less likely.",
@@ -148,6 +162,7 @@ window.EN = {
     "answer": "No. If moist air starts coming from the other side, the two slopes can swap roles."
   },
   "pendulum": {
+    "scene": "Two swings hang from the same beam. One has longer ropes.",
     "title": "Does a longer swing go faster?",
     "prompt": "Release two swings gently together. Which one comes back first? Follow the two balls below.",
     "essence": "Start on the right, swing left and return to the right. The time for this round trip is the period. For small swings, a longer string means a slower swing. Set the right one to 1 m. The short one makes two trips while the long one makes one.",
@@ -163,6 +178,7 @@ window.EN = {
     "heading": "What counts as a round trip?"
   },
   "dispersion": {
+    "scene": "A beam of white light enters a prism and comes out as a band of colors.",
     "title": "Why does white light split into colors?",
     "prompt": "Change the angle from 52° to 65°. Do the red and violet rays move closer together or farther apart?",
     "essence": "White light already contains different colors. Light bends as it crosses the glass at an angle. Violet bends more than red in this prism. The colors spread out. Here the gap between the rays gets smaller as the incoming angle goes from 52° to 65°.",
@@ -178,6 +194,7 @@ window.EN = {
     "heading": "Where do the colors come from?"
   },
   "sky": {
+    "scene": "Look up. Even far from the Sun, the sky glows blue.",
     "title": "Why is the sky blue?",
     "prompt": "Even far from the Sun, the sky is bright. How does sunlight get to your eyes from the side?",
     "essence": "Air molecules send some sunlight in new directions. Blue light scatters more easily than red, so blue stands out in the light reaching us from across the sky.",
@@ -186,6 +203,7 @@ window.EN = {
     "answer": "Light crosses more air at sunset. More of the blue scatters away, leaving a larger share of reds and oranges in the direct light."
   },
   "refraction": {
+    "scene": "A coin rests on the bottom of a bowl. Add water and it looks closer.",
     "title": "Why does a pool look shallower than it is?",
     "prompt": "Put a coin in a bowl. Add water and look from above at an angle. Which dot shows where the coin really is?",
     "essence": "Light from the coin bends as it leaves the water at an angle. Your eyes trace the light back in a straight line, making the coin appear closer to the surface.",
@@ -200,6 +218,7 @@ window.EN = {
     "hint": "The coin appears higher up. Choose a depth less than 40 cm."
   },
   "ice": {
+    "scene": "Only a small part of the floating ice sticks out of the water.",
     "title": "Why does ice float?",
     "prompt": "An ice cube gets smaller as it melts. Why does some of it still stick out of the water?",
     "essence": "When ordinary ice forms, water molecules leave more space between them. Ice weighs less than the same volume of water, so the water can support it even with part of the ice above the surface.",
@@ -213,8 +232,9 @@ window.EN = {
     "hint": "Does cutting the cube change the way its molecules are arranged?"
   },
   "echo": {
+    "scene": "Clap once in a valley. A moment later, a clap comes back from the cliff.",
     "title": "How far away is the wall?",
-    "prompt": "Clap once near a distant wall. You hear another clap. Which arrow shows the sound coming back?",
+    "prompt": "Clap once facing a rock wall across a valley. You hear another clap. Which arrow shows the sound coming back?",
     "essence": "Sound travels to the wall and back. Multiply the speed of sound by the time you waited, then divide by two. In air at room temperature sound travels about 340 meters each second.",
     "explain": "A sound wave reflects from a wall. Facing the wall, with your hands and ears almost at the same point, the round trip is roughly twice the distance to the wall. The speed of sound in air depends on temperature. Here we use 340 m/s.",
     "question": "The echo arrives a second after your clap. How far away is the wall?",
@@ -226,8 +246,9 @@ window.EN = {
     "hint": "One second covers both parts of the trip. How much time did it take just to reach the wall?"
   },
   "methane": {
+    "scene": "Blue flames ring the burner. What does a molecule of methane in natural gas look like?",
     "title": "How do the atoms in methane fit together?",
-    "prompt": "Methane looks like a cross on paper. Turn the model. Could all four orange balls rest on a flat table at once?",
+    "prompt": "Methane in natural gas looks like a cross on paper. Turn the model. Could all four orange balls touch a tabletop at once?",
     "essence": "The carbon atom in the middle bonds to four hydrogen atoms. Join the hydrogens with dotted lines. They form four equal triangular faces, making a regular tetrahedron.",
     "explain": "In methane (CH₄), carbon is at the center. All four carbon–hydrogen bonds have the same length. As you turn the model, the angles on the screen change, but every actual H–C–H angle is about 109.5°. The red arc marks one.",
     "question": "Suppose the hydrogens sat at the corners of a flat square with carbon in the middle. Would all the bond angles be equal?",
@@ -235,8 +256,9 @@ window.EN = {
     "aesthetic": "The four solid rods are bonds. The dashed lines show the shape. They are not bonds between hydrogen atoms."
   },
   "platonic-solids": {
+    "scene": "How many faces of the wooden cube are hidden from view?",
     "title": "Will the answer still be 2?",
-    "prompt": "Think of a die. Turn the cube and count corners, edges and faces. Switch shapes. Does the result change?",
+    "prompt": "How many corners of the wooden block are hidden? Turn the cube and count corners, edges and faces. Switch shapes. Does the result change?",
     "essence": "A cube has 8 vertices, 12 edges and 6 faces. That gives 8 − 12 + 6 = 2. For each of the other four regular solids, vertices minus edges plus faces also equals 2.",
     "explain": "Each Platonic solid has identical regular polygon faces and the same number of faces meeting at every vertex. Count the vertices V, edges E and faces F, including the ones hidden behind the model. Euler’s formula V − E + F = 2 holds for every convex polyhedron.",
     "question": "A tetrahedron has 4 vertices and 4 faces. How many edges does it have?",
@@ -250,8 +272,9 @@ window.EN = {
     "aesthetic": "Look at the change from light to shadow to find the edge where two faces meet."
   },
   "golden-ratio": {
+    "scene": "Imagine cutting a square from a sheet of rectangular paper. What would be left?",
     "title": "How do you find the golden ratio?",
-    "prompt": "Cover the large square on the left. Imagine turning the remaining rectangle sideways. How much does it look like the original?",
+    "prompt": "In the diagram below, cover the large square on the left. Imagine turning the remaining rectangle sideways. How much does it look like the original?",
     "essence": "One rectangle is smaller, but dividing the long side by the short side gives the same number in both. That number, about 1.618, is the golden ratio.",
     "explain": "Call the longer part a and the shorter part b. If (a + b)/a = a/b = φ, then φ = 1 + 1/φ. The positive solution of φ² − φ − 1 = 0 is (1 + √5)/2. In the drawing the squares have sides 1 and about 0.618. In the Fibonacci sequence 1, 1, 2, 3, 5, 8… each new term adds the two before it. Ratios of successive terms approach φ.",
     "question": "The short side of a golden rectangle is 10 cm. How long is the other side?",
@@ -264,6 +287,7 @@ window.EN = {
     "aesthetic": "Cover the big square. Can you spot the next square you could cut out?"
   },
   "duizhang": {
+    "scene": "Moonlight filters through the pines. Clear water runs over the rocks.",
     "title": "How can two lines of poetry match?",
     "prompt": "Read Wang Wei’s lines aloud. Which two characters in the second line match 明月, the bright moon, in the first?",
     "essence": "Moonlight shines among the pines. Clear water flows over stones. The two images, places and actions line up in the same order. This is parallelism.",
@@ -273,6 +297,7 @@ window.EN = {
     "aesthetic": "Read each line in groups of two, two and one. Listen to the pauses."
   },
   "yixiang": {
+    "scene": "A full moon rises over the sea. Can your friend far away see it too?",
     "title": "How can a moon express longing?",
     "prompt": "Imagine a friend who has moved far away. Tonight you both see the same moon. Who comes to mind when you read 共, meaning together?",
     "essence": "The word 天涯 puts two people far apart. The words 共此时 bring them together in the same moment. The moon gives the feeling of missing someone a shape we can see.",
@@ -282,17 +307,19 @@ window.EN = {
     "aesthetic": "There is one moon in the picture. Who else might be looking at it?"
   },
   "movable-type": {
+    "scene": "Lift one piece of type out of the tray. Where could you use it again?",
     "title": "How could a printer reuse a character?",
-    "prompt": "The next page needs the character 字 again. Must the printer carve a new one?",
+    "prompt": "After printing 山上 (on the mountain), you need 上山 (climb the mountain). Must you carve 山 again?",
     "essence": "Bi Sheng carved one character on each piece of clay, fired the pieces and arranged them to print a page. He could take the page apart and reuse each piece.",
     "explain": "Shen Kuo describes the process in Dream Pool Essays. During the Northern Song dynasty, Bi Sheng placed the type inside an iron frame. Heat softened a binding mixture. He leveled the surface, printed the page and heated it again to release the pieces.",
     "question": "If type is reusable, why make extra copies of common characters?",
     "answer": "A character can occur several times on a single page. Each position needs a piece. Shen Kuo gives 之 and 也 as examples.",
-    "aesthetic": "The letters face us for easy reading. Swap 字 and 活 in your mind. Which pieces can stay put?"
+    "aesthetic": "The letters face us for easy reading. Swap 山 and 上 in your mind. Which pieces can stay put?"
   },
   "complementary": {
+    "scene": "A red flower stands out among the green leaves.",
     "title": "Where is a color’s complement?",
-    "prompt": "Start at red. Go straight through the center of the circle. What color do you reach?",
+    "prompt": "Red flowers stand out against green leaves. Start at red on the wheel. Go straight through the center of the circle. What color do you reach?",
     "essence": "On this traditional painter’s color wheel, red is opposite green and blue is opposite orange. Opposite colors are called complementary colors.",
     "explain": "This wheel uses red, yellow and blue as its starting colors. Another opposite pair is yellow and violet. A different color model can give different pairs.",
     "question": "The wheel has twelve equal steps. From blue, how many steps lead to its complement?",
@@ -300,6 +327,7 @@ window.EN = {
     "aesthetic": "Compare the red and green patches with the same colors on the wheel. Where do their edges meet?"
   },
   "negative-space": {
+    "scene": "A red sun, distant hills. What do you see in the empty space between them?",
     "title": "What does empty space do in a picture?",
     "prompt": "Cover the sky between the red sun and the ridge. Does the view still feel as wide?",
     "essence": "The unpainted area gives the sky its shape. It also shows how far the sun appears to be above the mountain.",
@@ -309,8 +337,9 @@ window.EN = {
     "aesthetic": "Follow the space under the sun. Where is it narrowest?"
   },
   "binary": {
+    "scene": "One light is on and one is off. Can lights store a number?",
     "title": "How can 0 and 1 make a number?",
-    "prompt": "Six lamps can each be on or off. If on means 1 and off means 0, how can you show 45?",
+    "prompt": "The lamp on the left is on (1). The one on the right is off (0). How could six lamps show 45?",
     "essence": "From the right, the lamps stand for 1, 2, 4, 8, 16 and 32. Add only the values of the lamps that are on. We get 32 + 8 + 4 + 1 = 45. This is binary.",
     "explain": "A binary digit is either 0 or 1. Each position to the left is worth twice as much. Read 101101₂ by adding the place values under its ones.",
     "question": "Turn the second digit from the right from 0 to 1. What does 45 become?",
@@ -324,6 +353,7 @@ window.EN = {
     "aesthetic": "Try adding just the numbers below the green boxes."
   },
   "recursion": {
+    "scene": "With the leaves gone, you can see the branches split again and again.",
     "title": "How can a computer draw a tree?",
     "prompt": "Cover the trunk and one side. Does the other branch look like a smaller tree?",
     "essence": "Draw a branch. At its tip, draw two shorter branches. Repeat the same instructions on each new branch. When a procedure calls itself, that is recursion. It needs a stopping point.",
@@ -333,6 +363,7 @@ window.EN = {
     "aesthetic": "Treat one brown branch as a trunk. Find the same pattern above it."
   },
   "spacing": {
+    "scene": "When would you review these word cards? Circle the days on a calendar.",
     "title": "Why spread practice over several days?",
     "prompt": "You have 30 minutes to prepare for Friday’s spelling quiz. Use it all at once or practice a little on several days?",
     "essence": "With the same total time, shorter sessions spread out over time usually help you remember longer. Each red dot marks a review. Try recalling the words after a break.",

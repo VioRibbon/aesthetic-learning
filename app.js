@@ -101,9 +101,9 @@
   const forms = {
     diagram(art, card) { art.innerHTML = card.svg; },
     "interactive-2d": drawExperiment,
-    "scene-3d"(art, card, detail) {
+    "scene-3d"(art, card) {
       art.innerHTML = card.svg;
-      if (detail) import("three").then(THREE => {
+      import("three").then(THREE => {
         if (art.isConnected) showModel(THREE, art, card);
       });
     }
@@ -143,19 +143,16 @@
     return () => play(false);
   }
 
-  function drawExperiment(art, card, detail) {
-    if (!detail && card.svg) return forms.diagram(art, card);
+  function drawExperiment(art, card) {
     const {label, unit, min, max, step, value, reference, draw} = experiments[card.id];
-    const pair = detail || draw === pendulum;
-    art.classList.add(card.id);
-    if (pair) art.classList.add("compare");
+    art.classList.add(card.id, "compare");
     let time = 0, flowers = false;
     function sample(initial, fixed) {
       const cell = document.createElement("div");
       cell.innerHTML = '<span></span><canvas height="600"></canvas>';
       art.append(cell);
       const canvas = cell.querySelector("canvas");
-      const width = draw === pendulum ? 160 : draw === dispersion || !detail ? 320 : 208;
+      const width = draw === pendulum ? 160 : draw === dispersion ? 320 : 208;
       canvas.width = width * 3;
       const ctx = canvas.getContext("2d");
       ctx.scale(3, 3);
@@ -171,17 +168,16 @@
       return {set, paint(n, progress) {
         ctx.clearRect(0, 0, width, 200);
         ctx.fillStyle = ink;
-        draw(ctx, n, {time, fixed, width, progress, flowers, detail});
+        draw(ctx, n, {time, fixed, width, progress, flowers});
       }};
     }
-    const left = pair && sample(reference, true);
+    const left = sample(reference, true);
     const right = sample(value, false);
     let current = value;
     function paint(progress = 1) {
-      if (left) left.paint(reference ?? current, progress);
+      left.paint(reference ?? current, progress);
       right.paint(current, progress);
     }
-    if (!detail) return paint();
     art.insertAdjacentHTML("beforeend", `<figcaption>
       <label for="parameter">${label} <output></output></label>
       <input id="parameter" type="range" min="${min}" max="${max}" step="${step}" value="${value}">
@@ -195,6 +191,11 @@
       art.querySelector("select").onchange = function () {
         flowers = this.selectedIndex === 1;
         const note = field => esc(card[field]) + translation(EN[card.id][field]);
+        $(".lead .print").innerHTML = flowers
+          ? '<img src="art/sunflower.webp" alt="向日葵花盘上的小花排成相互交错的螺旋">'
+          : illustration(card);
+        $(".lead h2").innerHTML = note(flowers ? "flowerTitle" : "title");
+        document.title = (flowers ? card.flowerTitle : card.title) + " · 知美学习";
         $(".lead .essence").innerHTML = note(flowers ? "flowerPrompt" : "prompt");
         $(".block h3").innerHTML = note(flowers ? "flowerHeading" : "heading");
         $(".block p").innerHTML = note(flowers ? "flowerEssence" : "essence");
@@ -427,7 +428,7 @@
     line(ctx, "#ebe6ad", .8, 0, 0, 0, -90);
   }
 
-  function phyllotaxis(ctx, angle, {width, progress, flowers, detail}) {
+  function phyllotaxis(ctx, angle, {width, progress, flowers}) {
     const count = flowers ? 180 : 13;
     ctx.save();
     ctx.translate(width / 2, 100);
@@ -449,8 +450,8 @@
       ctx.rotate(angle * rad);
     }
     ctx.restore();
-    if (!flowers) dot(ctx, width/2, 100, 2, "#8b8a39");
-    if (detail && !flowers) {
+    if (!flowers) {
+      dot(ctx, width/2, 100, 2, "#8b8a39");
       const sweep = angle * rad * Math.max(0, Math.min(1, count * progress - 1));
       ctx.beginPath();
       ctx.arc(width / 2, 100, 69, -Math.PI / 2, sweep - Math.PI / 2);
@@ -667,6 +668,12 @@
     return '<p class="tag">' + esc(card.subject) + " · " + esc(card.topic) + "</p>";
   }
 
+  function illustration({scene: [sheet, tile, caption]}, decorative = false) {
+    const position = (tile % 3) * 50 + "% " + Math.floor(tile / 3) * 100 + "%";
+    const alt = decorative ? "" : `role="img" aria-label="${esc(caption)}"`;
+    return `<span class="scene" ${alt} style="--scene:url(art/${sheet}.webp) ${position}"></span>`;
+  }
+
   function renderGrid() {
     const topic = $("#topic").value;
     const normalize = text => text.toLowerCase().replace(/为什么|怎么|如何|[，。、？?]/g, "");
@@ -674,24 +681,20 @@
     const list = catalog.filter(c => {
       if (!inSubject(c) || (topic && topic !== c.topic) || (status !== "all" && statusOf(c) !== status)) return false;
       const en = EN[c.id];
-      const text = normalize([c.subject, c.topic, c.title, c.keywords, c.preview, c.prompt, c.essence, c.explain,
-        c.flowerExplain, volumes.find(([name]) => name === c.subject)[1], en.title, en.prompt, en.essence,
-        en.explain, en.flowerExplain].join(" "));
+      const text = normalize([c.subject, c.topic, c.title, c.keywords, c.scene[2], c.prompt, c.essence, c.explain,
+        c.flowerTitle, c.flowerExplain, volumes.find(([name]) => name === c.subject)[1], en.title, en.scene, en.prompt, en.essence,
+        en.explain, en.flowerTitle, en.flowerExplain].join(" "));
       return terms.every(word => text.includes(word));
     });
     const featured = !topic && !$("#search").value && status === "all" && subject === "全部";
     $("#grid").innerHTML = list.map(function (c) {
       return '<a class="card" href="#' + c.id + '" data-id="' + c.id + '" style="--accent:' + c.accent + '">' +
-        '<div class="art"></div>' +
+        illustration(c, true) +
         badge(c) +
         category(c) +
         "<h2>" + esc(c.title) + translation(EN[c.id].title) + "</h2>" +
-        '<p class="essence">' + esc(c.preview || c.prompt) + "</p></a>";
+        '<p class="essence">' + esc(c.scene[2]) + translation(EN[c.id].scene) + "</p></a>";
     }).join("");
-    document.querySelectorAll("#grid > .card").forEach(link => {
-      const card = byId.get(link.dataset.id);
-      forms[card.form](link.querySelector(".art"), card);
-    });
     $(".desk").hidden = !featured;
     $("#empty").hidden = list.length > 0;
     const due = CARDS.filter(c => statusOf(c) === "due").length;
@@ -749,9 +752,9 @@
     const line = field => esc(card[field]) + translation(en[field]);
     view.insertAdjacentHTML("beforeend",
       '<article class="detail" style="--accent:' + card.accent + '">' +
-      '<div class="lead"><div>' + category(card) +
-      "<h2>" + line("title") + "</h2>" +
-      '<p class="essence">' + line("prompt") + '</p></div><div class="readout"></div></div>' +
+      '<div class="lead"><div>' + category(card) + "<h2>" + line("title") + "</h2></div>" +
+      '<div class="print">' + illustration(card) + '</div>' +
+      '<div><p class="essence">' + line("prompt") + '</p><div class="readout"></div></div></div>' +
       '<div class="exhibit"><div class="paperbook" aria-hidden="true"><div class="sheet"></div><div class="sheet"></div><div class="turning"></div></div><figure class="art"></figure></div>' +
       '<div class="reading"><section class="block"><h3>' + (card.heading ? line("heading") : "原来是这样" + translation("How it works")) + '</h3><p>' + line("essence") + "</p>" +
       '<details class="deeper"><summary>再往深处看<span class="en" lang="en">Dig deeper</span></summary><p>' + line("explain") + "</p></details>" +
@@ -770,7 +773,7 @@
       '<div class="mark">' +
       '<button class="known-btn">已掌握<span class="en" lang="en">Learned</span></button><button class="review-btn">还需复习<span class="en" lang="en">Practice again</span></button>' +
       '</div><p class="mark-note" role="status"></p></section></div></article>');
-    forms[card.form](view.querySelector(".art"), card, true);
+    forms[card.form](view.querySelector(".art"), card);
 
     const next = contents.options[contents.selectedIndex + 1];
     if (next) $(".practice").insertAdjacentHTML("beforeend",

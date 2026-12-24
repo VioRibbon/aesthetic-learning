@@ -1,9 +1,24 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 
+const {existsSync} = require("node:fs");
+
 global.window = {};
 require("./data.js");
 require("./en.js");
+
+test("每个问题都有独立的情境插画", () => {
+  assert.ok(existsSync(`${__dirname}/art/sunflower.webp`), "请补齐叶序切换到向日葵时的花盘插图");
+  const used = new Set();
+  for (const {id, scene} of window.CARDS) {
+    const [sheet, tile, caption] = scene || [];
+    assert.ok(existsSync(`${__dirname}/art/${sheet}.webp`), `${id} 请补齐 scene 对应的插画文件`);
+    assert.ok(Number.isInteger(tile) && tile >= 0 && tile < 6 && caption?.trim(), `${id} 请指定 0 到 5 的图格和画面描述`);
+    const key = sheet + "/" + tile;
+    assert.ok(!used.has(key), `${id} 重复使用了 ${key}，请为这个问题单独配图`);
+    used.add(key);
+  }
+});
 
 test("先引导观察，再解释现象", () => {
   for (const card of window.CARDS) {
@@ -23,8 +38,8 @@ test("先引导观察，再解释现象", () => {
 test("中英对照的题目、提示和选项齐全", () => {
   for (const card of window.CARDS) {
     const en = window.EN[card.id];
-    for (const key of ["title", "prompt", "essence", "explain", "question", "answer", "hint", "heading", "aesthetic",
-      "flowerPrompt", "flowerHeading", "flowerEssence", "flowerExplain"]) {
+    for (const key of ["title", "scene", "prompt", "essence", "explain", "question", "answer", "hint", "heading", "aesthetic",
+      "flowerTitle", "flowerPrompt", "flowerHeading", "flowerEssence", "flowerExplain"]) {
       if (card[key]) assert.ok(en?.[key]?.trim(), `${card.id} 请在 en.js 补译 ${key}`);
     }
     if (card.choices) {

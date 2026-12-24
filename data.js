@@ -1,8 +1,9 @@
 // 知美学习 · 知识卡数据
-// form 决定图解形式。静态图与三维预览用 svg，二维预览与详情共用画布。
+// scene 指向目录和正文共用的插画，form 决定书页上的图解形式。
 window.CARDS = [
 {
   id: "golden-ratio", form: "diagram", subject: "数学", accent: "#b8860b",
+  scene: ["patterns", 3, "拿一张长方形的纸，想一想，剪去一个正方形会剩下什么？"],
   topic: "数列与比例", sources: [
     ["《Contemporary Mathematics》13.1　数学与艺术", "https://openstax.org/books/contemporary-mathematics/pages/13-1-math-and-art"],
     ["MathWorld · 黄金比例", "https://mathworld.wolfram.com/GoldenRatio.html"],
@@ -10,7 +11,7 @@ window.CARDS = [
   ],
   title: "黄金比例是怎么算出来的？", keywords: "黄金比例 φ ≈ 1.618",
   related: ["phyllotaxis", "platonic-solids"],
-  prompt: "遮住图里左边的大正方形，把剩下的长方形转个方向。它和原来的长方形有多像？",
+  prompt: "遮住下方图解里左边的大正方形，把剩下的长方形转个方向。它和原来的长方形有多像？",
   essence: "两个长方形一个大、一个小，长边除以短边却得到同一个数。这个数约等于 1.618，叫黄金比例。",
   svg: `<svg viewBox="0 0 320 200"><g stroke="#2b2620" stroke-width="1.5"><rect x="30" y="20" width="258.885" height="160" fill="none"/><rect x="30" y="20" width="160" height="160" fill="#b8860b" fill-opacity=".14"/><rect x="190" y="20" width="98.885" height="98.885" fill="#b8860b" fill-opacity=".28"/></g><g text-anchor="middle" font-size="16" fill="#2b2620"><text x="110" y="107">1</text><text x="239" y="76">≈ 0.618</text></g></svg>`,
   explain: "设长段为 a、短段为 b。若 (a + b)/a = a/b，这个比值就是黄金比例 φ。把 (a + b)/a 写成 1 + b/a，就得到 φ = 1 + 1/φ。解方程 φ² − φ − 1 = 0，取正根，得到 (1 + √5)/2 ≈ 1.618。图中大正方形的边长是 1，右侧小正方形的边长约为 0.618。切去大正方形，余下的矩形转过 90°，长宽比仍是 φ。斐波那契数列 1、1、2、3、5、8……中，从第三项起，每项是前两项之和，后一项与前一项的比值逐渐趋近 φ。",
@@ -22,13 +23,13 @@ window.CARDS = [
 },
 {
   id: "dispersion", form: "interactive-2d", subject: "物理", accent: "#3a6ea5",
+  scene: ["physics", 0, "一道白光照进三棱镜，出来时铺成了一条彩带。"],
   topic: "几何光学", sources: [
     ["《University Physics》第 3 卷 1.3　折射", "https://openstax.org/books/university-physics-volume-3/pages/1-3-refraction"],
     ["《University Physics》第 3 卷 1.5　色散", "https://openstax.org/books/university-physics-volume-3/pages/1-5-dispersion"]
   ],
   title: "白光为什么会分成彩色光？", keywords: "光的色散",
   related: ["sky", "refraction"],
-  preview: "改变白光照进三棱镜的角度，看看彩色光带怎么变。",
   prompt: "一道白光穿过三棱镜，出来时变成了好几种颜色。把角度从 52° 调到 65°，红光和紫光离得更远了，还是更近了？",
   heading: "颜色是从哪儿来的？",
   essence: "白光里本来就有不同颜色的光。光斜着进出玻璃时会转弯。在这块三棱镜里，紫光比红光偏得更多，各种颜色就分开了。对比图中的两束光，入射角从 52° 增大到 65° 时，红光和紫光的夹角反而变小了。",
@@ -41,12 +42,12 @@ window.CARDS = [
 },
 {
   id: "pendulum", form: "interactive-2d", subject: "物理", accent: "#3a6ea5",
+  scene: ["physics", 1, "操场上，两架秋千挂在同一根横梁上，一长一短。"],
   topic: "机械振动", sources: [
     ["《University Physics》第 1 卷 15.4　单摆", "https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums"]
   ],
   title: "秋千绳越长，荡得越快吗？", keywords: "单摆 摆长 周期",
   related: ["echo", "earth"],
-  preview: "一长一短两架秋千同时出发，谁先荡回来？",
   prompt: "两架秋千，一长一短。同时轻轻放开，哪架先荡回起点？看下面的小球试一试。",
   heading: "怎样才算一个来回？",
   essence: "从右边出发，摆到左边，再回到右边，才算一个来回。这个时间叫周期。轻轻摆动时，绳子越长，摆得越慢。把右边调到 1 米，它摆一个来回，左边正好摆两个。",
@@ -59,6 +60,7 @@ window.CARDS = [
 },
 {
   id: "phyllotaxis", form: "interactive-2d", subject: "生物", accent: "#4a7c59",
+  scene: ["patterns", 0, "从上往下看，多肉植物的叶片一圈圈错开，像一朵花。"],
   topic: "植物形态", sources: [
     ["《Biology 2e》30.4　叶的排列", "https://openstax.org/books/biology-2e/pages/30-4-leaves"],
     ["Okabe（2015）叶序与黄金角", "https://www.nature.com/articles/srep15358"],
@@ -66,12 +68,12 @@ window.CARDS = [
   ],
   title: "叶子怎样沿着茎错开长？", keywords: "叶序与黄金角",
   related: ["leaf-green", "stomata"],
+  flowerTitle: "向日葵的小花怎样排成螺旋？",
   flowerPrompt: "把右边的角度从 120° 调到 137.5°，小花的排列有什么变化？",
   flowerHeading: "花盘上的螺旋是怎样排出来的？",
   flowerEssence: "一个点代表一朵小花。每次转 120°，点就挤在三个方向上。调到 137.5°，点点错开，沿着它们看，能找到向两边旋转的螺旋。",
   flowerExplain: "向日葵的花盘由许多小花组成。图中两边各用 180 个点代表 180 朵小花。左边每次转 120°，每三步就回到同一方向，许多点挤在一起。右边调到 137.5°，相邻的点错开，能看见向两个方向延伸的螺旋。这里用固定角度模拟排列，真实花盘的小花数目和间距会有变化。",
-  preview: "把两株植物放在一起，转一转新叶长出的方向。",
-  prompt: "从上往下看，两边各有 13 片叶子。为什么左边只排成三列？把右边也调到 120° 试试。",
+  prompt: "两株模型各有 13 片叶子。把右边调到 120°，叶子也会排成三列吗？",
   heading: "第四片叶子藏在哪儿？",
   essence: "每长一片新叶，方向就转过一个角度。每次转 120°，三次正好转一圈，第四片就和第一片对齐了。试试 137.5°，这 13 片叶子就都错开了。",
   explain: "叶序是叶片在茎上的排列。先找到茎上长叶的地方，叫作节。每节两片叶相对叫对生，三片或更多围成一圈叫轮生。图里每节只有一片叶。相邻两片叶绕茎错开的角度叫发散角，用红弧标出。每次转 120°，三步就回到原方向。许多植物在茎尖形成新叶时，发散角接近黄金角。模型取 137.5°，恰好 144 步转完 55 圈。这是取近似值后的结果。",
@@ -83,6 +85,7 @@ window.CARDS = [
 },
 {
   id: "duizhang", form: "diagram", subject: "文学", accent: "#8e44ad",
+  scene: ["culture", 0, "月光从松枝间洒下来，清泉从石头上流过去。"],
   topic: "诗歌格律", sources: [
     ["王维《山居秋暝》", "https://zh.wikisource.org/zh/山居秋暝"],
     ["《重编国语辞典修订本》「对仗」", "https://dict.revised.moe.edu.tw/dictView.jsp?ID=48195"]
@@ -99,6 +102,7 @@ window.CARDS = [
 },
 {
   id: "yixiang", form: "diagram", subject: "文学", accent: "#8e44ad",
+  scene: ["culture", 1, "海上升起一轮明月。远方的朋友也在看吗？"],
   topic: "诗歌鉴赏", sources: [
     ["张九龄《望月怀远》", "https://zh.wikisource.org/wiki/望月懷遠"],
     ["《重编国语辞典修订本》「意象」", "https://dict.revised.moe.edu.tw/dictView.jsp?ID=151656&la=1&powerMode=0"]
@@ -115,27 +119,29 @@ window.CARDS = [
 },
 {
   id: "movable-type", form: "diagram", subject: "历史", accent: "#a0522d",
+  scene: ["culture", 2, "从排好的印版里取出一枚活字，它还能用在哪一页？"],
   topic: "科技史", sources: [
     ["沈括《梦溪笔谈》卷十八　毕昇制活版", "https://zh.wikisource.org/zh/夢溪筆談/卷18"]
   ],
   title: "活字印刷的字是怎么复用的？", keywords: "活字印刷术",
   related: ["duizhang", "binary"],
-  prompt: "一页书已经印好了。下一页还有一个「字」，需要重新刻一遍吗？",
+  prompt: "刚印完「山上」，下一页要印「上山」。手里的「山」还要重新刻吗？",
   essence: "毕昇把字一个个刻在胶泥上，烧硬后排成一版。印完可以拆开。下次要用哪个字，就把那枚活字找出来重新排。",
-  svg: `<svg viewBox="0 0 320 200">${["知","美","学","习","印","刷","活","字","毕","昇","宋","版"].map((c,i)=>{const x=45+(i%6)*40,y=35+Math.floor(i/6)*62;const hot=i===7;return `<g transform="rotate(${(i%3-1)*3} ${x+17} ${y+17})"><rect x="${x}" y="${y}" width="34" height="34" rx="3" fill="${hot?"#b03a2e":"#f3e9d2"}" stroke="#a0522d" stroke-width="1.5"/><text x="${x+17}" y="${y+24}" font-size="19" text-anchor="middle" fill="${hot?"#fff":"#2b2620"}" font-family="'Noto Serif SC','Songti SC',serif">${c}</text></g>`}).join("")}<text x="160" text-anchor="middle" y="185" font-size="13" fill="#2b2620">北宋庆历年间 · 毕昇的胶泥活字</text></svg>`,
+  svg: `<svg viewBox="0 0 320 200">${["松","林","泉","水","明","月","春","山","上","下","日","光"].map((c,i)=>{const x=45+(i%6)*40,y=35+Math.floor(i/6)*62;const hot=i===7;return `<g transform="rotate(${(i%3-1)*3} ${x+17} ${y+17})"><rect x="${x}" y="${y}" width="34" height="34" rx="3" fill="${hot?"#b03a2e":"#f3e9d2"}" stroke="#a0522d" stroke-width="1.5"/><text x="${x+17}" y="${y+24}" font-size="19" text-anchor="middle" fill="${hot?"#fff":"#2b2620"}" font-family="'Noto Serif SC','Songti SC',serif">${c}</text></g>`}).join("")}<text x="160" text-anchor="middle" y="185" font-size="13" fill="#2b2620">北宋庆历年间 · 毕昇的胶泥活字</text></svg>`,
   explain: "沈括在《梦溪笔谈》里记载，北宋庆历年间，毕昇用胶泥刻字，一字一枚，用火烧硬。排印时，先把字排进铁框，靠加热后变软的黏合材料固定，再把字面压平。印完重新加热，就能把字取下来。",
   question: "同一个字可以反复使用，为什么还要为常用字多做几枚？",
   answer: "同一版里可能有好几个相同的字，排版时每个位置都需要一枚。沈括举的例子有「之」和「也」。",
-  aesthetic: "图中为便于辨认，把字写成正向。找出红色的「字」，想想把它与「活」换位时，哪些字可以留在原处。"
+  aesthetic: "图中为便于辨认，把字写成正向。找出红色的「山」，想想把它与「上」换位时，哪些字可以留在原处。"
 },
 {
   id: "complementary", form: "diagram", subject: "艺术", accent: "#c0392b",
+  scene: ["culture", 3, "绿叶丛中，一朵红花格外显眼。"],
   topic: "色彩", sources: [
     ["新墨西哥州立大学《A Guide to Color》色相环与互补色", "https://pubs.nmsu.edu/_c/C316.pdf#page=6"]
   ],
   title: "怎样在色相环上找互补色？", keywords: "色相环上的互补色",
   related: ["leaf-green", "negative-space"],
-  prompt: "从圆环上的红色出发，穿过圆心一直走到对面，你碰到了什么颜色？",
+  prompt: "红花衬着绿叶，特别显眼。从色相环上的红色出发，穿过圆心一直走到对面，你碰到了什么颜色？",
   essence: "在这张绘画用的色相环上，红色正对绿色，蓝色正对橙色。这样隔着圆心相对的两种颜色，叫互补色。",
   svg: `<svg viewBox="0 0 320 200"><g>${["#d64541","#e05b31","#e88722","#eda935","#efce44","#97b543","#368154","#2a908d","#3a6ea5","#5b5ea6","#844d99","#b44278"].map((c,i)=>{const a1=(i*30-90)*Math.PI/180,a2=((i+1)*30-90)*Math.PI/180;return `<path d="M115 100 L${(115+72*Math.cos(a1)).toFixed(1)} ${(100+72*Math.sin(a1)).toFixed(1)} A72 72 0 0 1 ${(115+72*Math.cos(a2)).toFixed(1)} ${(100+72*Math.sin(a2)).toFixed(1)} Z" fill="${c}"/>`}).join("")}</g><line x1="134" y1="30" x2="96" y2="170" stroke="#2b2620" stroke-width="2" stroke-dasharray="5 4"/><circle cx="115" cy="100" r="30" fill="#faf5ea"/><rect x="218" y="48" width="72" height="44" fill="#d64541"/><rect x="218" y="92" width="72" height="44" fill="#368154"/><text x="230" y="162" font-size="13" fill="#2b2620">红 ↔ 绿</text><text x="115" text-anchor="middle" y="105" font-size="13" fill="#2b2620">色相环</text></svg>`,
   explain: "图中采用传统绘画的红、黄、蓝色相环。沿直径从红色穿过圆心，对面是绿色。同样的方法还能找到蓝与橙、黄与紫。换用其他色彩模型，互补关系也可能不同。",
@@ -145,6 +151,7 @@ window.CARDS = [
 },
 {
   id: "negative-space", form: "diagram", subject: "艺术", accent: "#c0392b",
+  scene: ["culture", 4, "一轮红日，几层远山。中间的大片空白让你看到了什么？"],
   topic: "构图", sources: [
     ["普林斯顿大学艺术博物馆 · 正空间与负空间（第 7 页）", "https://static.artmuseum.princeton.edu/asian-art/docs/chinese_landscape_resource.pdf#page=7"],
     ["王维《山居秋暝》", "https://zh.wikisource.org/zh/山居秋暝"]
@@ -161,14 +168,15 @@ window.CARDS = [
 },
 {
   id: "binary", form: "diagram", subject: "计算机", accent: "#2a7f7f",
+  scene: ["patterns", 4, "电路板上的小灯一亮一灭，能用来记数字吗？"],
   topic: "数据表示", sources: [
     ["《Introduction to Computer Science》5.3　二进制表示", "https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation"]
   ],
   title: "只用 0 和 1 怎么表示数字？", keywords: "二进制的位值",
   related: ["recursion", "golden-ratio"],
-  prompt: "六盏灯只能亮或灭。假如亮着的灯算 1，熄灭的算 0，怎么用它们表示 45？",
+  prompt: "左边的灯亮，记作 1，右边的灯灭，记作 0。现在给你六盏灯，怎么用它们表示 45？",
   essence: "从右往左，每个位置依次值 1、2、4、8、16、32。只把写着 1 的位置加起来，图里就是 32 + 8 + 4 + 1 = 45。这种写法叫二进制。",
-  svg: `<svg viewBox="0 0 320 200">${[1,0,1,1,0,1].map((b,i)=>{const x=38+i*42;return `<rect x="${x}" y="52" width="36" height="48" rx="4" fill="${b?"#2a7f7f":"#efe7d6"}" stroke="#2a7f7f" stroke-width="1.5"/><text x="${x+18}" y="84" font-size="24" text-anchor="middle" fill="${b?"#fff":"#2b2620"}" font-family="monospace">${b}</text><text x="${x+18}" y="122" font-size="13" text-anchor="middle" fill="#666">${2**(5-i)}</text>`}).join("")}<text x="160" text-anchor="middle" y="158" font-size="16" fill="#2b2620">101101₂ = 32+8+4+1 = 45</text><text x="160" text-anchor="middle" y="40" font-size="13" fill="#666">位值（2 的幂）</text></svg>`,
+  svg: `<svg viewBox="0 0 320 200">${[1,0,1,1,0,1].map((b,i)=>{const x=38+i*42;return `<rect x="${x}" y="52" width="36" height="48" rx="4" fill="${b?"#2a7f7f":"#efe7d6"}" stroke="#2a7f7f" stroke-width="1.5"/><text x="${x+18}" y="84" font-size="24" text-anchor="middle" fill="${b?"#fff":"#2b2620"}" font-family="monospace">${b}</text><text x="${x+18}" y="122" font-size="13" text-anchor="middle" fill="#666">${2**(5-i)}</text>`}).join("")}<text x="160" text-anchor="middle" y="175" font-size="16" fill="#2b2620">101101₂ = 32+8+4+1 = 45</text><text x="160" text-anchor="middle" y="40" font-size="13" fill="#666">位值（2 的幂）</text></svg>`,
   explain: "二进制每一位只能写 0 或 1。从个位向左，位值依次是 1、2、4、8、16、32……读 101101₂ 时，只把数字为 1 的各位对应的位值相加，得到 32 + 8 + 4 + 1 = 45。",
   question: "从右数第二格原来是 0。把它换成 1，原来的 45 会变成多少？",
   choices: ["46", "47", "55"], correct: 1,
@@ -178,6 +186,7 @@ window.CARDS = [
 },
 {
   id: "recursion", form: "diagram", subject: "计算机", accent: "#2a7f7f",
+  scene: ["patterns", 5, "树叶落光了，正好能看清树枝怎样一层层分叉。"],
   topic: "算法", sources: [
     ["Runestone · Visualizing Recursion　用递归画树", "https://author.runestone.academy/ns/books/published/httlacs/intro-recursion_visualizing-recursion.html"]
   ],
@@ -193,6 +202,7 @@ window.CARDS = [
 },
 {
   id: "spacing", form: "diagram", subject: "心理学", accent: "#b03a2e",
+  scene: ["culture", 5, "想记住一叠卡片上的生词，试着在日历上圈出复习的日子。"],
   topic: "学习与记忆", sources: [
     ["《Psychology 2e》8.3　遗忘", "https://openstax.org/books/psychology-2e/pages/8-3-problems-with-memory"],
     ["《Psychology 2e》8.4　记忆策略", "https://openstax.org/books/psychology-2e/pages/8-4-ways-to-enhance-memory"],
@@ -210,13 +220,13 @@ window.CARDS = [
 },
 {
   id: "methane", form: "scene-3d", subject: "化学", accent: "#97532f",
+  scene: ["physics", 5, "灶上燃起一圈蓝火。把天然气里的甲烷放大，会看到什么？"],
   topic: "分子结构", sources: [
     ["《Organic Chemistry》1.6　甲烷的结构（图 1.12）", "https://openstax.org/books/organic-chemistry/pages/1-6-sp3-hybrid-orbitals-and-the-structure-of-methane"]
   ],
   title: "甲烷分子里的氢原子怎样排列？", keywords: "分子的形状",
   related: ["platonic-solids", "ice"],
-  preview: "把纸上的十字和能转动的分子放在一起看看。",
-  prompt: "纸上画的甲烷像个十字。拖动右边的模型，四个橙色小球真的都能平放在桌面上吗？",
+  prompt: "天然气里的甲烷，画在纸上像个十字。转动右边的模型，四个橙色小球能同时碰到桌面吗？",
   essence: "中间的碳原子连着四个氢原子。把四个氢原子用虚线连起来，能围出四个三角形的面。这种立体形状叫正四面体。",
   svg: `<svg viewBox="0 0 320 200"><path d="M71 53 238 36 185 168 129 117Z M71 53 185 168 M238 36 129 117" fill="none" stroke="#97532f" stroke-dasharray="4 4"/><path d="M71 53 156 94 238 36 M129 117 156 94 185 168" stroke="#544439" stroke-width="6" fill="none"/><path d="M127 80Q151 50 182 76" fill="none" stroke="#b03a2e" stroke-width="2"/><text x="130" y="32" fill="#b03a2e" font-size="15">109.5°</text><circle cx="156" cy="94" r="21" fill="#302923"/><g fill="#cb804b" stroke="#97532f"><circle cx="71" cy="53" r="15"/><circle cx="238" cy="36" r="14"/><circle cx="129" cy="117" r="11"/><circle cx="185" cy="168" r="17"/></g></svg>`,
   explain: "甲烷（CH₄）中，碳原子在正四面体的中心，四条碳氢键等长。转动模型，看看投影中的夹角怎样变化。实际的 H–C–H 键角都约为 109.5°，红弧标出了其中一个。",
@@ -226,6 +236,7 @@ window.CARDS = [
 },
 {
   id: "earth", form: "scene-3d", subject: "地理", accent: "#24665f",
+  scene: ["earth", 0, "雪山下的小镇亮起了灯。到了中午，太阳也没升起来。"],
   topic: "地球运动", sources: [
     ["《Astronomy 2e》4.1　地球与天空", "https://openstax.org/books/astronomy-2e/pages/4-1-earth-and-sky"],
     ["《Astronomy 2e》4.2　四季与地轴倾斜", "https://openstax.org/books/astronomy-2e/pages/4-2-the-seasons"],
@@ -233,7 +244,6 @@ window.CARDS = [
   ],
   title: "哪里会一整天都不天亮？", keywords: "地球自转与昼夜 极夜 极昼 太阳不落山",
   related: ["seasons", "moon"],
-  preview: "跟着一个红点，从赤道去北极圈里过冬至。",
   prompt: "冬至这天，先看赤道上的红点，再选北纬 70°。地球转一圈，红点都能转到亮处吗？",
   heading: "红点为什么一直在暗处？",
   essence: "地球斜着自转。北半球冬至时，北极朝远离太阳的方向倾斜。北纬 70° 的红点转了一整圈也没到亮处。像这样太阳一整天都在地平线以下，就叫极夜。",
@@ -264,14 +274,14 @@ window.CARDS = [
 },
 {
   id: "platonic-solids", form: "scene-3d", subject: "数学", accent: "#b8860b",
+  scene: ["patterns", 2, "桌上的正方体木块，有几个看不见的面？"],
   topic: "立体几何", sources: [
     ["《Discrete Mathematics: An Open Introduction》4.3　平面图与欧拉公式", "https://discrete.openmathbooks.org/preview/sec_planar.html"],
     ["MathWorld · 五种正多面体的顶点、棱和面", "https://mathworld.wolfram.com/PlatonicSolid.html"]
   ],
   title: "换个立体形状，答案还是 2 吗？", keywords: "正多面体",
   related: ["methane", "cell-size"],
-  preview: "从一颗骰子开始，数一数它有多少个角、多少条棱。",
-  prompt: "想想一颗骰子。转动正方体，数一数它有几个角、几条棱、几个面。换一种形状，算式的结果变了吗？",
+  prompt: "木块背面还有几个角？转动正方体，数一数它有几个角、几条棱、几个面。换一种形状，算式的结果变了吗？",
   essence: "正方体有 8 个顶点、12 条棱和 6 个面。算一算，8 − 12 + 6 = 2。换成另外四种正多面体，顶点数减棱数再加面数，得到的也都是 2。",
   svg: `<svg viewBox="0 0 320 200"><g stroke="#5c421a" stroke-width="2" stroke-linejoin="round"><path d="M90 53 177 25 230 60 143 88Z" fill="#f5dfa4"/><path d="M90 53 143 88V175L90 140Z" fill="#b27722"/><path d="M143 88 230 60V147L143 175Z" fill="#e8b855"/><path d="M177 25V112L90 140M177 112 230 147" fill="none" stroke-dasharray="4 5"/></g></svg>`,
   explain: "这里讨论凸正多面体。它的每个面都是全等的正多边形，每个顶点相接的面数也一样。转一转正方体，数出顶点 V、棱 E 和面 F，别漏掉背面。再换一种，看看哪一个结果始终不变。欧拉公式对所有凸多面体都成立。",
@@ -283,6 +293,7 @@ window.CARDS = [
 },
 {
   id: "leaf-green", form: "diagram", subject: "生物", accent: "#4a7c59",
+  scene: ["plants", 3, "对着窗户举起一片绿叶，阳光透过叶片，照出了叶脉。"],
   topic: "光合作用", sources: [
     ["《Biology 2e》8.2　叶绿素的吸收光谱（图 8.14）", "https://openstax.org/books/biology-2e/pages/8-2-the-light-dependent-reactions-of-photosynthesis"]
   ],
@@ -305,6 +316,7 @@ window.CARDS = [
 },
 {
   id: "carbon", form: "diagram", subject: "生物", accent: "#4a7c59",
+  scene: ["plants", 4, "看树干里一圈圈的年轮，想想这些木头是从哪儿来的。"],
   topic: "光合作用", sources: [
     ["《Biology 2e》8.3　碳固定与糖的合成", "https://openstax.org/books/biology-2e/pages/8-3-using-light-energy-to-make-organic-molecules"],
     ["《Biology 2e》30.5　水分运输和气孔调节", "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"],
@@ -330,6 +342,7 @@ window.CARDS = [
 },
 {
   id: "stomata", form: "diagram", subject: "生物", accent: "#4a7c59",
+  scene: ["plants", 1, "把叶片放大，两颗豆子似的细胞中间藏着一道缝。"],
   topic: "植物水分", sources: [
     ["《Biology 2e》30.5　水分运输和气孔调节", "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"],
     ["《Biology 2e》8.1　光合作用概述", "https://openstax.org/books/biology-2e/pages/8-1-overview-of-photosynthesis"]
@@ -351,6 +364,7 @@ window.CARDS = [
 },
 {
   id: "xylem", form: "diagram", subject: "生物", accent: "#4a7c59",
+  scene: ["plants", 2, "树根埋在土里，树冠高高在上。水得走多远才能到树梢？"],
   topic: "植物水分", sources: [
     ["《Biology 2e》30.5　水分运输和气孔调节", "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"]
   ],
@@ -372,6 +386,7 @@ window.CARDS = [
 },
 {
   id: "wilt", form: "diagram", subject: "生物", accent: "#4a7c59",
+  scene: ["plants", 0, "窗台上，盆土干裂，向日葵的叶子垂了下来。"],
   topic: "植物水分", sources: [
     ["《Biology 2e》5.2　渗透与膨压（图 5.14）", "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"],
     ["《Biology 2e》30.5　水分运输和气孔调节", "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"],
@@ -379,7 +394,7 @@ window.CARDS = [
   ],
   title: "植物缺水为什么会打蔫？", keywords: "萎蔫 蔫了 枯萎",
   related: ["stomata", "cell-size"],
-  prompt: "放大两片叶子里的细胞，看看蓝色的部分。哪一边更大？",
+  prompt: "向日葵的叶尖垂下来了。给它浇水后，叶片细胞里蓝色的部分会变大还是变小？",
   heading: "水怎么撑起叶子？",
   essence: "叶子里有许多小小的细胞。根吸到的水沿着茎来到叶子里，进入细胞。图中蓝色的部分叫液泡，吸水后会变大。一个个细胞从里面把外壁撑紧，叶子就挺起来了。",
   svg: `<svg class="plate" viewBox="0 0 320 200">
@@ -396,21 +411,14 @@ window.CARDS = [
 },
 {
   id: "cell-size", form: "interactive-2d", subject: "生物", accent: "#4a7c59",
+  scene: ["patterns", 1, "一小片洋葱表皮放到显微镜下，能看到许多细胞。"],
   topic: "细胞结构", sources: [
     ["《Biology 2e》4.2　细胞大小与表面积", "https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells"]
   ],
   title: "为什么多数细胞都很小？", keywords: "表面积体积比 细胞大小",
   related: ["wilt", "platonic-solids"],
-  preview: "放大一个方块，看看外面的面积能不能跟上里面的体积。",
-  prompt: "把右边方块的边长调到 2。和左边比，外面的面积变成几倍？里面的体积呢？",
+  prompt: "把显微镜下的细胞想成小方块。把右边的棱长调到 2，表面积和体积各变成几倍？",
   essence: "边长变成两倍，外面的面积变成四倍，里面的体积却变成八倍。细胞靠表面的膜进出物质。形状不变时，细胞越大，每一份体积能分到的表面就越少。",
-  svg: `<svg class="plate" viewBox="0 0 320 200">
-    <g stroke="#3a674a"><path fill="#a0bf89" d="M46 84l36 10v36l-36-10ZM169 58l72 20v72l-72-20Z"/>
-    <path fill="#568362" d="M82 94l22-14v36l-22 14ZM241 78l44-28v72l-44 28Z"/>
-    <path fill="#e3e9bd" d="M46 84l22-14 36 10-22 14ZM169 58l44-28 72 20-44 28Z"/>
-    <path stroke-dasharray="3 3" stroke-width="1" d="M205 140V68l44-28M169 94l72 20 44-28M191 44l72 20v72"/></g>
-    <text x="76" y="56">棱长 1</text><text x="173" y="27">棱长 2</text><text x="76" y="178">面积 6 · 体积 1</text><text x="228" y="178">面积 24 · 体积 8</text>
-  </svg>`,
   explain: "细胞通过细胞膜和外界交换物质。把细胞简化成立方体，图中用同一长度单位比较。棱长从 1 增到 2，表面积从 6 增到 24，体积却从 1 增到 8。表面积与体积的比值减半，单位体积可用的交换面积减少。这是限制细胞大小的因素之一，有些细胞会用扁平的形状或表面突起来增大交换面积。",
   question: "把一个大方块切成八个小方块，再把它们分开。露在外面的总面积怎么变？",
   choices: ["变小", "不变", "变大"], correct: 2,
@@ -419,6 +427,7 @@ window.CARDS = [
 },
 {
   id: "energy", form: "diagram", subject: "生物", accent: "#4a7c59",
+  scene: ["plants", 5, "兔子正在吃草，一只狐狸悄悄盯上了它。"],
   topic: "生态系统", sources: [
     ["《Biology 2e》46.2　生态系统的能量流动", "https://openstax.org/books/biology-2e/pages/46-2-energy-flow-through-ecosystems"]
   ],
@@ -427,8 +436,8 @@ window.CARDS = [
   prompt: "兔子吃草，狐狸吃兔子。草里储存的能量，最后能全部传给狐狸吗？",
   essence: "兔子不会吃掉所有的草。吃进去的能量，有些随粪便排出，有些用来活动、维持体温。只有留在兔子身体里的那部分，才有机会传给狐狸。",
   svg: `<svg class="plate" viewBox="0 0 320 200">
-    <path d="M28 157L69 109H251L292 157Z" fill="#859f65"/><path d="M75 102L112 59H208L245 102Z" fill="#cda768"/><path d="M118 52L160 5L202 52Z" fill="#ad624a"/>
-    <text x="160" y="139">生产者</text><text x="160" y="86">草食动物</text><text x="241" y="34">捕食者</text><path d="M193 30h17" stroke="#843929"/><text x="160" y="183">各营养级的能量（示意）</text>
+    <path d="M28 157L69 109H251L292 157Z" fill="#a5bd83"/><path d="M75 102L112 59H208L245 102Z" fill="#cda768"/><path d="M118 52L160 5L202 52Z" fill="#ad624a"/>
+    <text x="160" y="139">草 · 生产者</text><text x="160" y="86">兔 · 草食动物</text><text x="258" y="34">狐 · 捕食者</text><path d="M193 30h17" stroke="#843929"/><text x="160" y="183">每一层能得到的能量（示意）</text>
   </svg>`,
   explain: "草把部分光能存进有机物。草食动物只吃掉其中的一部分，吃进去的也有一部分没被消化。吸收的能量中，又有一部分用于呼吸等生命活动，最终以热的形式散到环境里。留在新增生物量里的能量才可能继续传给捕食者。实际传递比例随生态系统和生物种类而变。",
   question: "没有被草食动物吃掉的草，其中的能量会凭空消失吗？",
@@ -436,6 +445,7 @@ window.CARDS = [
 },
 {
   id: "seasons", form: "diagram", subject: "地理", accent: "#24665f",
+  scene: ["earth", 1, "同样是六月，北京穿短袖，悉尼却要穿外套。"],
   topic: "地球运动", sources: [
     ["《Astronomy 2e》4.2　四季", "https://openstax.org/books/astronomy-2e/pages/4-2-the-seasons"]
   ],
@@ -455,23 +465,14 @@ window.CARDS = [
 },
 {
   id: "moon", form: "interactive-2d", subject: "地理", accent: "#24665f",
+  scene: ["earth", 2, "傍晚，屋顶上挂着一弯月牙。再过几晚，它会变成什么样？"],
   topic: "日月运动", sources: [
     ["《Astronomy 2e》4.5　月相与月球运动", "https://openstax.org/books/astronomy-2e/pages/4-5-phases-and-motions-of-the-moon"]
   ],
   title: "月亮为什么有圆缺？", keywords: "月亮为什么有时圆有时弯 月相 月牙 阴晴圆缺",
   related: ["earth", "seasons"],
-  preview: "月球绕地球转一圈，月牙什么时候变圆？",
   prompt: "有时月亮像一把弯弯的镰刀。拖动滑杆，左图里被太阳照亮的那一半也变小了吗？",
   essence: "太阳总是照亮月球的大约一半，月食时例外。月球绕着地球转，我们能看到的亮面有时多、有时少，于是看到了满月和月牙。",
-  svg: `<svg class="plate" viewBox="0 0 320 200">
-    <defs>
-      <radialGradient id="shade" cx="38%" cy="34%" r="66%"><stop stop-color="#365961"/><stop offset="1" stop-color="#152e38"/></radialGradient>
-      <radialGradient id="lit" cx="47%" cy="43%" r="58%"><stop stop-color="#fff5c7"/><stop offset=".75" stop-color="#f4d48d"/><stop offset="1" stop-color="#ce9747"/></radialGradient>
-    </defs>
-    <g fill="url(#shade)" stroke="#304a49" stroke-width=".9"><circle cx="43" cy="91" r="31"/><circle cx="121" cy="91" r="31"/><circle cx="199" cy="91" r="31" fill="url(#lit)"/><circle cx="277" cy="91" r="31"/></g>
-    <path fill="url(#lit)" d="M121 61a30 30 0 0 1 0 60ZM277 61a30 30 0 0 0 0 60Z"/>
-    <text x="43" y="150">新月</text><text x="121" y="150">上弦</text><text x="199" y="150">满月</text><text x="277" y="150">下弦</text><text x="160" y="31">从地球看月面（北向上）</text>
-  </svg>`,
   explain: "左图从北侧俯看，右图把月面北方朝上。模型把轨道简化为圆，忽略月食，大小和距离不按比例。月球绕地球运行时，朝太阳的半球始终被照亮。新月时，月球在靠近太阳的方向，亮面大多背对我们。上弦和下弦时，从地球看，月球和太阳的方向约成直角，月面看起来亮了一半。满月时，亮面几乎正对我们。平常的月相变化和月球进入地球影子的月食有不同的成因。",
   question: "我们看到半圆的月亮时，太阳照亮了整个月球表面的多少？",
   choices: ["约四分之一", "约一半"], correct: 1,
@@ -480,6 +481,7 @@ window.CARDS = [
 },
 {
   id: "clouds", form: "diagram", subject: "地理", accent: "#24665f",
+  scene: ["earth", 3, "海面上空，白云越长越高。水是怎么跑到天上去的？"],
   topic: "天气与水循环", sources: [
     ["NASA · 云是怎样形成的", "https://science.nasa.gov/kids/earth/how-do-clouds-form/"]
   ],
@@ -503,6 +505,7 @@ window.CARDS = [
 },
 {
   id: "rain-shadow", form: "diagram", subject: "地理", accent: "#24665f",
+  scene: ["earth", 4, "山这边下着雨，山那边的草坡却晒着太阳。"],
   topic: "天气与水循环", sources: [
     ["NASA 地球观测站 · 玻利维亚安第斯山脉的雨影", "https://science.nasa.gov/earth/earth-observatory/bolivian-andes-8830/"],
     ["NASA · 云是怎样形成的", "https://science.nasa.gov/kids/earth/how-do-clouds-form/"]
@@ -525,6 +528,7 @@ window.CARDS = [
 },
 {
   id: "sky", form: "diagram", subject: "物理", accent: "#3a6ea5",
+  scene: ["earth", 5, "抬头看，远离太阳的那片天空也亮得发蓝。"],
   topic: "光与颜色", sources: [
     ["NASA Space Place · 天空为什么是蓝色的", "https://spaceplace.nasa.gov/blue-sky/en/"]
   ],
@@ -548,6 +552,7 @@ window.CARDS = [
 },
 {
   id: "refraction", form: "diagram", subject: "物理", accent: "#3a6ea5",
+  scene: ["physics", 2, "一枚硬币躺在盆底。倒入清水，它看起来变近了。"],
   topic: "几何光学", sources: [
     ["《University Physics》第 3 卷 2.3　折射成像（图 2.14）", "https://openstax.org/books/university-physics-volume-3/pages/2-3-images-formed-by-refraction"]
   ],
@@ -571,6 +576,7 @@ window.CARDS = [
 },
 {
   id: "ice", form: "diagram", subject: "物理", accent: "#3a6ea5",
+  scene: ["physics", 3, "一块冰浮在水里，只有一小截露出水面。"],
   topic: "物质与密度", sources: [
     ["《Biology 2e》2.2　水与冰的密度（图 2.14）", "https://openstax.org/books/biology-2e/pages/2-2-water"],
     ["《University Physics》第 1 卷 14.4　阿基米德原理与浮力", "https://openstax.org/books/university-physics-volume-1/pages/14-4-archimedes-principle-and-buoyancy"]
@@ -594,12 +600,13 @@ window.CARDS = [
 },
 {
   id: "echo", form: "diagram", subject: "物理", accent: "#3a6ea5",
+  scene: ["physics", 4, "对着山谷拍一下手，过了一会儿，山崖那边也响了一声。"],
   topic: "声波", sources: [
     ["《College Physics 2e》17.2　声速、频率和波长", "https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength"]
   ],
   title: "怎样用回声估算距离？", keywords: "声音 声波 反射 测距",
   related: ["pendulum", "refraction"],
-  prompt: "在远处的墙前拍一下手，过一会儿又听到一声。图里的两支箭头，哪一支代表回来的声音？",
+  prompt: "朝山谷对面的岩壁拍一下手，过一会儿又听到一声。图里的两支箭头，哪一支代表回来的声音？",
   essence: "声音先跑到墙边，再反射回来。来回的路程是你到墙边距离的两倍，所以用声速乘以等到回声的时间，还要再除以二。常温下，声音在空气里每秒大约走 340 米。",
   svg: `<svg class="plate" viewBox="0 0 320 200">
     <path fill="#b29976" d="M266 25h25v148h-25Z"/><path stroke="#4c4336" d="M266 25v148"/>

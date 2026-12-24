@@ -109,7 +109,7 @@ button .en,.primary .en,summary .en,.turn .en,.block h3 .en{display:inline;font-
 .recorded #result{animation:ink .75s ease-out both}
 @keyframes ink{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @media(max-width:800px){
-  .turn{gap:5px;justify-content:space-between;flex-wrap:wrap}
+  .turn{padding:8px 0;gap:5px;justify-content:space-between;flex-wrap:wrap}
   .turn b{display:none}
   .garden{font-size:18px}
   .theatre{margin:0 auto}
@@ -125,16 +125,12 @@ button .en,.primary .en,summary .en,.turn .en,.block h3 .en{display:inline;font-
 .answer.correct{border-color:#185841;background:#e7efdf}
 .reveal+.reveal{margin-left:8px}
 
-.card .art,.detail .art{
-  background:radial-gradient(ellipse at top left,var(--card),transparent 85%),color-mix(in srgb,var(--accent) 10%,#f9f6ea);
-  border-block:1px solid color-mix(in srgb,var(--accent) 25%,#e8e2d4)
-}
-.card:hover .art{border-color:var(--tone)}
-.card .art{display:grid;align-content:center;aspect-ratio:8/5;padding:0 14px;margin-bottom:16px}
+.scene{display:block;position:relative;overflow:hidden;aspect-ratio:4/3}
+.scene::before{content:"";position:absolute;inset:-1%;background:var(--scene)/300% 200%}
+.card .scene{margin-bottom:14px;border-radius:4px}
 .art svg,.art canvas{width:100%;height:auto;display:block;margin:auto}
 .plate{fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .plate text{fill:var(--ink);font:14px var(--sans);text-anchor:middle}
-.card:not([data-id="pendulum"]) .art span{display:none}
 .tag{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:2px;font-weight:600;color:color-mix(in srgb,var(--accent) 60%,var(--ink))}
 .tag::before{content:"";width:28px;height:2px;background:currentColor}
 .grid>.card h2{font:800 23px/1.5 var(--serif);margin:6px 0;text-wrap:pretty}
@@ -151,14 +147,18 @@ button .en,.primary .en,summary .en,.turn .en,.block h3 .en{display:inline;font-
 .empty button{font:inherit;color:var(--vermilion);border:0;background:none;cursor:pointer;text-decoration:underline}
 
 /* detail */
-.lead{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0 22px}
+.lead{display:grid;grid-template-columns:1fr 32%;column-gap:5%;align-content:center;padding:26px 0 30px}
+.lead>div:first-child{align-self:end}
+.print{grid-area:1/2/3/3;align-self:center;padding:6px;background:#fffef8;box-shadow:0 1px 3px #51380835,1px 5px 12px #51380820;transform:rotate(1.4deg)}
+.print img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .detail h2{font:900 clamp(30px,3.4vw,44px)/1.45 var(--serif);letter-spacing:1px;margin:6px 0;text-wrap:balance}
+.lead .en{text-wrap:pretty}
 .detail .essence{color:#504e45;font:500 18px/1.8 var(--sans)}
 .readout{display:flex;align-items:baseline;gap:7px;white-space:nowrap}
 .readout:empty{display:none}
 .readout i{font:normal 22px Georgia,var(--serif);color:#235075;padding-right:24px;border-right:1px solid var(--line);margin-right:18px}
 .detail:has(.phyllotaxis) .readout strong{min-width:3ch;text-align:center}
-.readout strong{color:var(--vermilion);font:50px Georgia,serif;font-variant-numeric:tabular-nums}
+.readout strong{color:var(--vermilion);font:38px Georgia,serif;font-variant-numeric:tabular-nums}
 .detail .art>svg,.detail .art>canvas{max-width:560px;margin-bottom:18px}
 .compare{display:grid;grid-template-columns:1fr 1fr;text-align:center}
 .compare>div{min-width:0;color:#356858;font-variant-numeric:tabular-nums}
@@ -173,9 +173,6 @@ button .en,.primary .en,summary .en,.turn .en,.block h3 .en{display:inline;font-
 .methane>div{color:#814529}
 .art canvas[tabindex]{cursor:grab;touch-action:none}
 .art canvas[tabindex]:active{cursor:grabbing}
-.card .compare{font-size:13px}
-.card .pendulum canvas{width:60%}
-.card .compare span{font-size:12px}
 .art figcaption{
   grid-column:1/-1;margin-top:18px;border-top:1px solid var(--line);padding:16px 28px;
   display:flex;align-items:center;justify-content:space-between;gap:26px;
@@ -237,7 +234,10 @@ footer{
   .site-head nav{gap:10px}
   .site-head button{font-size:13px}
   h1{font-size:18px}
-  .lead{display:block;padding:22px 0 15px}
+  .lead{display:block;padding:12px 0 15px}
+  .lead h2 .en{font-size:18px}
+  .lead .essence .en{font-size:16px}
+  .print{max-width:clamp(260px,34vh,340px);margin:12px auto;transform:none}
   .site-head{flex-wrap:wrap}
   .edition{display:none}
   .lookup:not([hidden]){order:1;width:100%}
