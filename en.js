@@ -18,10 +18,12 @@ window.EN = {
   "stomata": {
     "scene": "Look closely at a leaf. Two bean-shaped cells surround a tiny slit.",
     "title": "Why do leaf pores open and close?",
-    "prompt": "Follow the arrows on the left. What goes in through the tiny gap? What escapes?",
+    "prompt": "Follow the arrows on the left to see which way carbon dioxide and water vapor move.",
     "essence": "When guard cells fill with water, the pore usually opens. Carbon dioxide enters and water vapor escapes.",
     "explain": "Two guard cells surround each stoma. When a leaf makes food in dry air, carbon dioxide usually diffuses in and water vapor diffuses out. Many plants narrow these pores when short of water.",
-    "question": "Closing the pores on a hot, dry day saves water. What does the plant give up?",
+    "question": "When pores narrow to save water, how much CO₂ gets in each second?",
+    "choices": ["Less", "More", "No change"],
+    "hint": "Follow the orange arrow. Can gas pass through a narrower opening as easily?",
     "answer": "Less carbon dioxide enters. That can slow photosynthesis.",
     "heading": "What escapes through a pore?"
   },
@@ -32,6 +34,8 @@ window.EN = {
     "essence": "Water evaporating from leaves pulls a column of water up through the stem from the roots.",
     "explain": "Water evaporates from moist cell walls in leaves and escapes as vapor through pores. As water surfaces curve in tiny gaps, they create tension. Water molecules attract one another, keeping a column together inside the xylem. Roots draw more water from the soil.",
     "question": "What happens to this pull when the air gets more humid, if temperature and pore size stay the same?",
+    "choices": ["Stronger", "No change", "Weaker"],
+    "hint": "Does laundry dry faster or slower in damp air?",
     "answer": "The pull usually weakens. The difference in water vapor levels gets smaller, so water escapes more slowly."
   },
   "leaf-green": {
@@ -54,7 +58,9 @@ window.EN = {
     "prompt": "As a sapling grows tall, does most of the carbon in its wood come from the soil or the air?",
     "essence": "Leaves use carbon dioxide from the air to make sugar. Trees build wood with the carbon in that sugar.",
     "explain": "Carbon dioxide enters through leaf pores. Chloroplasts use energy from light to build sugars containing this carbon. Sugars travel to growing parts of the tree, where some go into cellulose in cell walls. Water and minerals from the roots also help the tree grow.",
-    "question": "Can a tree make new sugars by photosynthesis with plenty of water and minerals but no carbon dioxide at all?",
+    "question": "Can a tree make sugar by photosynthesis with water and minerals but no carbon dioxide?",
+    "choices": ["Yes", "No"],
+    "hint": "Sugar contains carbon. Where does the carbon for photosynthesis come from?",
     "answer": "Water and minerals cannot supply the carbon needed for photosynthesis. For a while, a tree can live on food it has stored."
   },
   "cell-size": {
@@ -79,6 +85,8 @@ window.EN = {
     "essence": "The rabbit eats only some grass and uses energy to live. Only energy stored in its body can reach the fox.",
     "explain": "Plants store some light energy in organic matter. Herbivores eat and digest only part of it. Energy used by living things eventually escapes as heat. The share stored in new body tissue and available to predators varies between species and ecosystems.",
     "question": "Does the energy stored in uneaten grass disappear?",
+    "choices": ["Yes", "No"],
+    "hint": "What organisms can use the grass after it dies?",
     "answer": "When grass dies, decomposers can still use energy in its remains. That energy took a different path."
   },
   "phyllotaxis": {
@@ -127,6 +135,8 @@ window.EN = {
     "essence": "In June the north tilts toward the Sun, with longer days and more direct sunlight. Six months later it’s the south’s turn.",
     "explain": "Earth’s axis points in nearly the same direction throughout the year. Around the June solstice the midday Sun is higher at northern middle latitudes. The same beam covers less ground and delivers more energy per unit area. Southern middle latitudes get shorter days and less direct light.",
     "question": "Could distance from the Sun alone explain summer in one hemisphere and winter in the other at the same time?",
+    "choices": ["No", "Yes"],
+    "hint": "Are the two hemispheres very different distances from the Sun at the same moment?",
     "answer": "Both halves of Earth are almost the same distance from the Sun. The angle of sunlight and the length of the day make the difference."
   },
   "moon": {
@@ -150,6 +160,8 @@ window.EN = {
     "essence": "Moist air rises and cools. Vapor condenses into droplets. Droplets or ice crystals scatter sunlight, making clouds visible.",
     "explain": "As air rises, the pressure around it drops. The air expands and cools. Vapor can then condense on small particles. Very cold clouds can also contain ice crystals.",
     "question": "Does a clear sky mean there is no water in the air?",
+    "choices": ["Yes, there’s no water", "No, there may be water vapor"],
+    "hint": "Which is invisible, water vapor or tiny droplets?",
     "answer": "Clear air can contain invisible water vapor. It takes many droplets or ice crystals to make a visible cloud."
   },
   "rain-shadow": {
@@ -159,6 +171,8 @@ window.EN = {
     "essence": "Rising air cools and often brings rain. On the far side, sinking air warms, making clouds less likely.",
     "explain": "Air loses some moisture as rain or snow on the windward side. As it sinks down the leeward side, it is compressed and warms. Its relative humidity drops. The drier region behind the mountain is called a rain shadow.",
     "question": "If the wind reverses, will the drier slope always stay on the sheltered side?",
+    "choices": ["Not necessarily", "Always"],
+    "hint": "Which slope does the moist air hit first now?",
     "answer": "No. If moist air starts coming from the other side, the two slopes can swap roles."
   },
   "pendulum": {
@@ -199,7 +213,9 @@ window.EN = {
     "prompt": "Even far from the Sun, the sky is bright. How does sunlight get to your eyes from the side?",
     "essence": "Air molecules scatter blue light more than red, so blue light reaches you from all across the sky.",
     "explain": "Sunlight is a mix of colors. When it passes through the atmosphere, air molecules scatter shorter wavelengths of visible light more strongly. Blue has a shorter wavelength than red. This is why a clear sky away from the Sun looks blue.",
-    "question": "Why does the sky near the setting Sun often look red?",
+    "question": "Sunlight travels through more air at sunset. Which color scatters away more, leaving a red glow?",
+    "choices": ["Red scatters more", "Blue scatters more"],
+    "hint": "Trace the rays. Which color changes direction more easily?",
     "answer": "Light crosses more air at sunset. More of the blue scatters away, leaving a larger share of reds and oranges in the direct light."
   },
   "refraction": {
@@ -252,6 +268,8 @@ window.EN = {
     "essence": "Carbon sits at the center. The four hydrogens occupy the corners of a regular tetrahedron.",
     "explain": "In methane (CH₄), carbon is at the center. All four carbon–hydrogen bonds have the same length. As you turn the model, the angles on the screen change, but every actual H–C–H angle is about 109.5°. The red arc marks one.",
     "question": "Suppose the hydrogens sat at the corners of a flat square with carbon in the middle. Would all the bond angles be equal?",
+    "choices": ["Two different angles", "All angles equal"],
+    "hint": "Draw lines from the center to neighboring corners, then to opposite corners.",
     "answer": "No. Adjacent bonds would meet at 90° and opposite ones at 180°. In a tetrahedron all the angles at the center are the same.",
     "aesthetic": "The four solid rods are bonds. The dashed lines show the shape. They are not bonds between hydrogen atoms."
   },
@@ -293,6 +311,8 @@ window.EN = {
     "essence": "Moon matches spring, pines match rocks, and shining matches flowing. The two lines share a pattern.",
     "explain": "In Wang Wei’s Autumn Evening in the Mountains, 明月 and 清泉 name things we see. 松间 and 石上 tell us where. 照 and 流 are verbs. One line lets us see the light, the other almost lets us hear the water.",
     "question": "Move 流 before 石上 in the second line. Which pairs stop matching?",
+    "choices": ["Places and actions", "Things and places"],
+    "hint": "Line up the two lines. Do 明月 and 清泉 still match?",
     "answer": "The moon and spring still line up, but now the verbs and the two places no longer match positions.",
     "aesthetic": "Read each line in groups of two, two and one. Listen to the pauses."
   },
@@ -303,6 +323,8 @@ window.EN = {
     "essence": "天涯 puts them far apart. 共 brings them together under the same moon.",
     "explain": "In Zhang Jiuling’s Looking at the Moon and Thinking of Someone Far Away, a bright moon rises over the sea. The poet then imagines someone far away sharing that moment. The title and the later mention of longing help us interpret the image.",
     "question": "What makes this moon a sign of missing someone?",
+    "choices": ["A bright, round moon", "A shared moon far apart"],
+    "hint": "What do 天涯 and 共 tell you about the people in the poem?",
     "answer": "Distance, the shared moment and the later words about longing all matter. Moonlight alone would leave many possibilities.",
     "aesthetic": "There is one moon in the picture. Who else might be looking at it?"
   },
@@ -313,6 +335,8 @@ window.EN = {
     "essence": "Bi Sheng made each character a separate piece. Printers could rearrange and reuse the pieces.",
     "explain": "Shen Kuo describes the process in Dream Pool Essays. During the Northern Song dynasty, Bi Sheng placed the type inside an iron frame. Heat softened a binding mixture. He leveled the surface, printed the page and heated it again to release the pieces.",
     "question": "If type is reusable, why make extra copies of common characters?",
+    "choices": ["A page can repeat a word", "Each piece prints only once"],
+    "hint": "How many 山 pieces do you need at once for 山外有山?",
     "answer": "A character can occur several times on a single page. Each position needs a piece. Shen Kuo gives 之 and 也 as examples.",
     "aesthetic": "The letters face us for easy reading. Swap 山 and 上 in your mind. Which pieces can stay put?"
   },
@@ -323,6 +347,8 @@ window.EN = {
     "essence": "Colors directly opposite each other on this wheel, like red and green, are complementary.",
     "explain": "This wheel uses red, yellow and blue as its starting colors. Another opposite pair is yellow and violet. A different color model can give different pairs.",
     "question": "The wheel has twelve equal steps. From blue, how many steps lead to its complement?",
+    "choices": ["3 steps", "4 steps", "6 steps"],
+    "hint": "The opposite color is half a turn away.",
     "answer": "Six steps make half a turn, or 180°. On this wheel you reach orange.",
     "aesthetic": "Compare the red and green patches with the same colors on the wheel. Where do their edges meet?"
   },
@@ -333,6 +359,8 @@ window.EN = {
     "essence": "The painter left the sky blank. That gap makes the sky feel vast.",
     "explain": "The mountain, sun and birds fill parts of the picture. The area around them is called negative space. Trace the upper edge of the mountain. It is also the lower edge of the sky.",
     "question": "If you raise the whole ridge and leave the sun in place, what happens to the gap?",
+    "choices": ["Narrower", "Wider", "No change"],
+    "hint": "Picture the ridge getting closer to the Sun.",
     "answer": "While the ridge stays below the sun, the gap narrows. More mountain means less sky.",
     "aesthetic": "Follow the space under the sun. Where is it narrowest?"
   },
@@ -358,7 +386,9 @@ window.EN = {
     "prompt": "Cover the trunk and one side. Does the other branch look like a smaller tree?",
     "essence": "The same branching rule calls itself on smaller branches until they’re short enough to stop. That’s recursion.",
     "explain": "Here the program draws a smaller tree on the left and another on the right. Each branch is 72% as long as its parent. Every call reduces the number of levels left by one. At zero it stops.",
-    "question": "If the trunk is level one, how many branches are at level eight? What if the counter never decreases?",
+    "question": "The trunk is level one. Each branch splits in two. How many branches are at level eight?",
+    "choices": ["32 branches", "64 branches", "128 branches"],
+    "hint": "Start with one branch. How many times do you double it to reach level eight?",
     "answer": "The count doubles each time, so level eight has 2⁷ = 128 branches. Without a stopping point the calls eventually fill the program’s call stack.",
     "aesthetic": "Treat one brown branch as a trunk. Find the same pattern above it."
   },
@@ -369,6 +399,8 @@ window.EN = {
     "essence": "With the same study time, spaced practice and recalling from memory usually help you remember longer.",
     "explain": "Ebbinghaus studied how people relearned nonsense syllables. Forgetting was fast at first, then slowed. Research on practice schedules shows that spacing often helps later recall. A good gap depends on how long you want to remember. This graph is a sketch, not a test of your memory.",
     "question": "How could you spread 30 minutes of vocabulary practice over time?",
+    "choices": ["30 minutes today", "10 minutes on each of 3 days"],
+    "hint": "Which plan lets you try recalling the words another day?",
     "answer": "Try 10 minutes today, 10 tomorrow and 10 a few days later. Adjust the gaps as you learn which words are hard to remember.",
     "aesthetic": "The lines compare review with no review. They do not compare two review schedules."
   }

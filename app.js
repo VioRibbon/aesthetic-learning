@@ -52,6 +52,7 @@
   let listY = 0;
   let closeModel, entrance;
   function whenVisible(element, play) {
+    entrance?.disconnect();
     entrance = new IntersectionObserver(([entry], observer) => {
       if (entry.intersectionRatio < .5) return;
       observer.disconnect();
@@ -845,9 +846,10 @@
       '<details class="sources"><summary>出处<span class="en" lang="en">Sources</span></summary>' +
       card.sources.map(([name, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>`).join("") +
       '</details></section>' +
-      '<section class="block"><h3>想一想<span class="en" lang="en">Your turn</span></h3><p>' + line("question") + "</p>" +
-      (card.choices || ["查看答案"]).map((label, i) => '<button class="reveal">' + esc(label) + translation(en.choices ? en.choices[i] : "Show answer") + '</button>').join("") +
-      '<p class="answer" role="status" hidden>' + line("answer") + "</p></section>" +
+      '<section class="block quiz"><h3>选一选' + translation("Pick one") + '<small>可跳过' + translation("Optional") + '</small></h3>' +
+      '<p id="question">' + line("question") + '</p><div class="choices" role="group" aria-labelledby="question">' +
+      card.choices.map((label, i) => `<button class="reveal" aria-pressed="false"><b>${String.fromCharCode(65+i)}</b><span>${esc(label)}${translation(en.choices[i])}</span></button>`).join("") +
+      '</div><div class="answer" role="status"></div><button class="show-answer">直接看答案' + translation("Show answer") + '</button></section>' +
       '<div class="practice"><details class="related"><summary>接着问' + translation("Explore more") + '</summary>' +
       card.related.map(id => `<a href="#${id}"><span>${esc(byId.get(id).title)}${translation(EN[id].title)}</span></a>`).join("") + "</details>" +
       '<div class="mark">' +
@@ -860,15 +862,39 @@
       `<a class="continue" href="#${next.value}">下一页　${esc(byId.get(next.value).title)} →${translation(EN[next.value].title)}</a>`);
     const options = view.querySelectorAll(".reveal");
     const answer = view.querySelector(".answer");
-    options.forEach((button, i) => button.onclick = () => {
-      if (card.choices) {
-        const correct = i === card.correct;
-        options.forEach(other => other.ariaPressed = other === button);
-        answer.classList.toggle("correct", correct);
-        answer.innerHTML = correct ? "猜对了！" + line("answer") : "再想想。" + line("hint");
-      } else button.hidden = true;
-      answer.hidden = false;
-    });
+    const show = view.querySelector(".show-answer");
+    function respond(i) {
+      const reveal = i == null;
+      const correct = reveal || i === card.correct;
+      const selected = options[i ?? card.correct];
+      options.forEach(button => button.ariaPressed = button === selected);
+      answer.classList.toggle("correct", correct);
+      const field = correct ? "answer" : "hint";
+      const letter = selected.querySelector("b").textContent;
+      const [zh, english] = reveal ? ["答案 " + letter, "Answer " + letter + "."]
+        : correct ? ["答对了！", "Correct!"] : ["再选一次", "Try again."];
+      answer.innerHTML = '<strong>' + zh + '</strong> ' + esc(card[field]) + translation(english + " " + en[field]);
+      if (reveal) selected.focus({preventScroll:true});
+      show.hidden = correct;
+      const bottom = correct ? answer : show;
+      const scroll = Math.max(0, bottom.getBoundingClientRect().bottom - innerHeight);
+      const pore = view.querySelector(".art .narrow");
+      if (pore && pore.getBoundingClientRect().top < scroll + 16) {
+        answer.insertAdjacentHTML("afterbegin", `<svg class="plate" aria-hidden="true" viewBox="204 50 80 80">${pore.outerHTML}</svg>`);
+      }
+      if (!reducedMotion.matches) {
+        const svg = card.form === "diagram" && view.querySelector(".art:not(.waiting) svg");
+        if (svg) whenVisible(svg, () => {
+          svg.style.setProperty("--intro", "0s");
+          for (const motion of svg.getAnimations({subtree:true})) motion.currentTime = 0;
+        });
+        answer.animate([{opacity:0, transform:"translateY(-5px)"}, {opacity:1, transform:"none"}], 230);
+        selected.querySelector("b").animate({transform:["scale(.75)", "scale(1.15)", "scale(1)"]}, 260);
+      }
+      bottom.scrollIntoView({block:"nearest", behavior:reducedMotion.matches ? "instant" : "smooth"});
+    }
+    options.forEach((button, i) => button.onclick = () => respond(i));
+    show.onclick = () => respond();
     function updateMark() {
       const record = state[card.id];
       for (const button of view.querySelectorAll(".mark button")) {
