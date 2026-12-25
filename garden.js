@@ -17,14 +17,14 @@ function showGarden(stage, reducedMotion) {
                 <stop stop-color="#935323"/><stop offset=".35" stop-color="#ffd993"/><stop offset="1" stop-color="#914921"/>
               </linearGradient>
             </defs>
-            <path d="M310 310Q273 312 261 376" fill="none" stroke="#3d9dc9" stroke-width="7" stroke-linecap="round"/>
-            <path d="M310 309Q272 312 260 376" fill="none" stroke="#cef4ff" stroke-width="3"/>
-            <g fill="url(#brass)" stroke="#955938" stroke-width="2">
+            <path d="M339 366Q285 365 261 378" fill="none" stroke="#3d9dc9" stroke-width="7" stroke-linecap="round"/>
+            <path d="M339 365Q285 364 261 377" fill="none" stroke="#cef4ff" stroke-width="3"/>
+            <g transform="translate(91 118) scale(.8)" fill="url(#brass)" stroke="#955938" stroke-width="2">
               <path d="M310 303Q370 294 408 223L437 246Q388 302 312 317Z"/>
               <path d="M298 295L318 299L323 322L302 326Z"/>
             </g>
             <g fill="#459dcc"><ellipse cx="256" cy="378" rx="14" ry="3"/><circle cx="245" cy="369" r="3"/><circle cx="273" cy="373" r="3"/></g>
-            <g transform="translate(388 194) rotate(-33 42 47)">
+            <g transform="translate(91 118) scale(.8) translate(388 194) rotate(-33 42 47)">
               <path d="M84 12C145 -7 149 73 91 80M14 0Q43 -77 78 0" stroke="#155049" stroke-width="11" fill="none"/>
               <path d="M5 2H91L101 92Q54 107 -4 92Z" fill="#24746a" stroke="#184e48" stroke-width="3"/>
               <path d="M18 7H41L40 93H10Z" fill="#63aca2"/>

@@ -92,17 +92,18 @@ button .en,.primary .en,summary .en,.turn .en,.block h3 .en{display:inline;font-
 .sheet+.sheet{left:50%;right:0;transform-origin:left center;background:linear-gradient(90deg,#ceb898,#fffdf1 15%,#fff7da);border-radius:0 2cqw 1cqw 0;animation:open-book 1.15s cubic-bezier(.35,.04,.4,1) both}
 .sheet+.sheet:after{content:"";position:absolute;inset:0;background:#245543;transform:rotateY(180deg) translateZ(.2cqw);backface-visibility:hidden;border:1cqw double #d5b777}
 .cut{position:absolute;transform-origin:50% 100%;transform:rotateX(-77deg);animation:pop .95s var(--delay,.75s) cubic-bezier(.27,.07,.19,1.12) both}
-.peaks,.village,.woods{background:url(garden.webp) top/100% auto no-repeat;filter:drop-shadow(.35cqw .45cqw .25cqw #50350a45)}
-.peaks{bottom:94%;left:4%;width:92%;aspect-ratio:6.1}
-.village{bottom:66%;left:2%;width:96%;aspect-ratio:5.45;background-position:center 53.5%;--delay:.85s}
-.woods{bottom:43%;left:2%;width:96%;aspect-ratio:7.1;background-position:bottom;--delay:.97s}
-.flower{bottom:9%;width:41%;left:7%;--delay:1.04s}
+.peaks,.village,.woods{background:url(garden.webp) top/100% auto no-repeat}
+.peaks,.village{filter:contrast(.49) brightness(1.36) saturate(.75)}
+.peaks{bottom:94%;left:4%;width:92%;aspect-ratio:6.1;--delay:1.15s}
+.village{bottom:66%;left:2%;width:96%;aspect-ratio:5.45;background-position:center 53.5%;--delay:1.25s}
+.woods{bottom:43%;left:2%;width:96%;aspect-ratio:7.1;background-position:bottom;filter:contrast(.76) brightness(1.16);--delay:1.35s}
+.flower{bottom:9%;width:41%;left:7%;--delay:1.45s}
 #test{left:52%}
-.flower canvas{display:block;width:100%;filter:drop-shadow(.3cqw .4cqw .35cqw #3c310f35)}
+.flower canvas{display:block;width:100%;filter:drop-shadow(0 0 .32cqw #fffef1) drop-shadow(.3cqw .4cqw .35cqw #3c310f30)}
 .flower::before{content:"";position:absolute;bottom:1%;left:26%;width:52%;height:9%;background:radial-gradient(ellipse,#57381470,transparent 70%)}
 .pour{position:absolute;inset:0;overflow:visible;animation:pour .85s both}
 .pour>path[fill=none]{stroke-dasharray:100;animation:stream .85s both}
-@keyframes pour{0%,100%{opacity:0;transform:translate(0, -4%)}20%,80%{opacity:1;transform:none}}
+@keyframes pour{0%,100%{opacity:0;transform:translateX(4%)}20%,80%{opacity:1;transform:none}}
 @keyframes stream{0%,15%{stroke-dashoffset:100}42%,78%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
 @keyframes open-book{from{transform:rotateY(-179deg)}to{transform:rotateY(0)}}
 @keyframes pop{0%{transform:rotateX(-1deg);opacity:0}12%{opacity:1}80%{transform:rotateX(-84deg)}100%{transform:rotateX(-77deg)}}

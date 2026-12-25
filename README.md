@@ -102,7 +102,11 @@ python3 -m http.server 8000
 - [ ] 打印版式：A6 卡片 PDF，一页四卡
 - [ ] 社区投稿模板与 SVG 尺寸自动校验
 
-向日葵由 Blender 建模并逐帧渲染。左右两盆共用 `art/lift.webp` 的起始帧，右盆浇水后按顺序播放 8 × 8 格透明图集，时间经过压缩。地球的海岸线取自 [Natural Earth 1:110m 陆地数据](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/)，地表用色为示意。月面纹理根据 [NASA Goddard CGI Moon Kit](https://science.nasa.gov/svs/cgi-moon-kit/) 的 LROC 颜色图投影，署名 NASA/GSFC/Arizona State University，Ernie Wright。月相亮面由程序按轨道角度计算。
+向日葵由 Blender 建模并逐帧渲染。左右两盆共用 `art/lift.webp` 的起始帧，右盆浇水后按顺序播放 8 × 8 格透明图集，时间经过压缩。
+
+仅重制动画时，在空目录用 Blender 5.3 运行 `blender -b --factory-startup --python-exit-code 1 -P /path/to/tools/sunflower.py`，逐帧检查穿模和叶片亮度。通过后用 `ffmpeg -i sunny/f%04d.png -vf tile=8x8 -frames:v 1 -c:v libwebp -quality 94 -compression_level 6 lift.webp` 打包，替换 `art/lift.webp`。
+
+地球的海岸线取自 [Natural Earth 1:110m 陆地数据](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/)，地表用色为示意。月面纹理根据 [NASA Goddard CGI Moon Kit](https://science.nasa.gov/svs/cgi-moon-kit/) 的 LROC 颜色图投影，署名 NASA/GSFC/Arizona State University，Ernie Wright。月相亮面由程序按轨道角度计算。
 
 封面、情境插画和生物纸景背景由图像模型生成。情境插画用来引出问题，比例、角度和实验数值以书内图解及模型为准。选书和书内实验的交互参考了[活页课本](https://github.com/derekfuture/livebook)。
 
