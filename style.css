@@ -57,7 +57,8 @@ h1{font:900 23px var(--serif);letter-spacing:3px}
 button .en,.primary .en,summary .en,.turn .en,.block h3 .en{display:inline;font-size:16px;margin-left:8px;color:inherit}
 #language{padding:3px 12px;border:1px solid var(--line);border-radius:6px 14px 7px 13px;background:#fffdf6c9}
 #language[aria-pressed=true]{color:#175740;border-color:#17574059}
-.desk{margin-top:24px;margin-bottom:32px}
+.desk{margin:clamp(14px,2.5dvh,24px) auto clamp(16px,3.2dvh,32px)}
+@media(min-width:721px){.desk{max-width:min(100%,max(640px,calc(195dvh - 490px)))}}
 .desk{position:relative;border:10px solid transparent;border-radius:9px;isolation:isolate;
   background:var(--grain) center/100% 100% padding-box,linear-gradient(90deg,#62331045,transparent 4% 96%,#75391061) padding-box,linear-gradient(102deg,#c59159,#f5d7a7 38%,#e1ae79) padding-box,
     var(--grain) center/100% 100% border-box,linear-gradient(#e2b57d,#bd8350 45%,#a56a3b) border-box;
