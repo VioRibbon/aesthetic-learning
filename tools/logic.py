@@ -46,7 +46,6 @@ def number(parent, value, position, size):
 
 
 def cube_net():
-    camera(width=10.8, eye=(4, -12, 16))
     whole = group()
     side = 2
     def square(parent, x, y, color):
@@ -70,9 +69,12 @@ def cube_net():
 
     def update(t):
         a = step(t, .09, .62)
-        zoom = step(t, .59, .97)
-        s.camera.data.ortho_scale = 10.8 - 4.3*zoom
-        whole.location = (-1+a, .24*(1-zoom), -.75*a-.45*zoom)
+        # 盖子竖起时整体最高：镜头先上移跟住，等盖子翻过顶点再压低视角拉近，收在与书页相近的倾角
+        k, rise = step(t, .45, 1), step(t, .10, .75)
+        tilt = .902 - .378*k
+        target = V((-.162, .727, .139))*rise
+        camera(10.8 - 4.1*k, target + 20.4*V((.3162*cos(tilt), -.9487*cos(tilt), sin(tilt))), target)
+        whole.location = (-1+a, .24, -.75*a)
         whole.rotation_euler.z = -.32*step(t, .63, .98)
         left.rotation_euler.y = a*pi/2
         front.rotation_euler.x = -a*pi/2
