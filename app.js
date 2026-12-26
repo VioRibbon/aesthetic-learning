@@ -493,8 +493,9 @@
     ctx.fill();
     ctx.fillStyle = ink;
     line(ctx, "#fffef8cc", 1.7, 137, top+5, 215, base-3, 59, base-3, 137, top+5);
-    ctx.fillText("三棱镜", 116, 181);
-    ctx.fillText("白光", 12, 79);
+    ctx.font = "22px sans-serif";
+    ctx.fillText("三棱镜", 104, 187);
+    ctx.fillText("白光", 6, 77);
     ctx.setLineDash([4, 4]);
     line(ctx, "#746553", 1, 22, 78 - 78 / slope, 136, 78 + 36 / slope);
     ctx.setLineDash([]);
@@ -619,7 +620,7 @@
   function showModel(T, art, card) {
     const readout = $(".readout");
     const renderer = new T.WebGLRenderer({ alpha: true, antialias: true });
-    const width = Math.min(art.clientWidth - 28, 560) * devicePixelRatio;
+    const width = Math.min(art.clientWidth || 560, 560) * devicePixelRatio;
     renderer.setSize(width, width * 5 / 8, false);
     const canvas = renderer.domElement;
     canvas.tabIndex = 0;
@@ -874,6 +875,7 @@
   }
 
   function clearDetail() {
+    $(".flip, .opening")?.remove();
     entrance?.disconnect();
     closeModel?.();
     closeModel = null;
@@ -892,12 +894,15 @@
       ${turn(-1, "← 上一页")}
       <label class="chapters">目录　${i + 1} / ${pages.length}　▾<select id="contents" aria-label="本册目录">${pages.map(([id, title, en], n) =>
         `<option value="${id}" ${n === i ? "selected" : ""}>${n + 1} / ${pages.length}　${esc(title)} · ${esc(en)}</option>`).join("")}</select></label>
-      ${turn(1, "下一页 →")}
+      ${i + 1 < pages.length ? turn(1, "下一页 →") : `<a href="#">${$(".back").textContent} →</a>`}
     </nav>`;
   }
 
   function renderDetail(card, story) {
     const previous = $("#contents option[selected]")?.index;
+    const outgoing = $("#detail-view article");
+    const cover = document.activeElement.closest(".volume");
+    const rect = cover?.getBoundingClientRect();
     clearDetail();
     $("#list-view").hidden = true;
     $(".lookup").hidden = true;
@@ -909,41 +914,60 @@
     const contents = $("#contents");
     view.dataset.turn = previous == null ? "open" : previous > contents.selectedIndex ? "back" : "forward";
     contents.onchange = () => location.hash = contents.value;
+    const book = $(".turn");
+    view.style.setProperty("--cloth", book.style.getPropertyValue("--cloth"));
+    view.style.setProperty("--position", contents.selectedIndex / Math.max(1, contents.length - 1));
     window.scrollTo(0, 0);
     if (story) {
       document.title = "浇水实验 · 知美学习";
-      view.insertAdjacentHTML("beforeend", '<article class="garden"></article>');
-      return showGarden($(".garden"), reducedMotion);
+      view.insertAdjacentHTML("afterbegin", '<article class="garden"></article>');
+      showGarden($(".garden"), reducedMotion);
+      return animatePage();
     }
     const en = EN[card.id];
     const line = field => esc(card[field]) + translation(en[field]);
-    view.insertAdjacentHTML("beforeend",
+    view.insertAdjacentHTML("afterbegin",
       '<article class="detail" style="--accent:' + card.accent + '">' +
+      '<div class="steps" role="group" aria-label="阅读方式">' +
+      '<button aria-pressed="true">观察' + translation("Explore") + '</button>' +
+      '<button aria-pressed="false">讲解' + translation("Explain") + '</button>' +
+      '<button aria-pressed="false">选一选' + translation("Quiz") + '</button></div>' +
       '<div class="lead"><div>' + category(card) + "<h2>" + line("title") + "</h2></div>" +
       '<div class="print">' + illustration(card) + '</div>' +
-      '<div><p class="essence">' + line("prompt") + '</p><div class="readout"></div></div></div>' +
-      '<div class="exhibit"><div class="paperbook" aria-hidden="true"><div class="sheet"></div><div class="sheet"></div><div class="turning"></div></div><figure class="art"></figure></div>' +
-      '<div class="reading"><section class="block"><h3>' + (card.heading ? line("heading") : "原来是这样" + translation("How it works")) + '</h3><p>' + line("essence") + "</p>" +
+      '<div><p class="essence">' + line("prompt") + '</p></div></div>' +
+      '<div class="experiment"><div class="readout"></div><div class="exhibit"><figure class="art"></figure></div></div>' +
+      '<section class="block" hidden><h3>' + (card.heading ? line("heading") : "原来是这样" + translation("How it works")) + '</h3><p>' + line("essence") + "</p>" +
       '<details class="deeper"><summary>看原理' + translation("Dig deeper") + '</summary><p>' + line("explain") + '</p>' +
       (card.aesthetic ? '<p>' + line("aesthetic") + '</p>' : '') + '</details>' +
       '<details class="sources"><summary>出处<span class="en" lang="en">Sources</span></summary>' +
       card.sources.map(([name, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>`).join("") +
-      '</details></section>' +
-      '<section class="block quiz"><h3>选一选' + translation("Pick one") + '<small>可跳过' + translation("Optional") + '</small></h3>' +
+      '</details>' +
+      '<details class="related"><summary>接着问' + translation("Explore more") + '</summary>' +
+      card.related.map(id => `<a href="#${id}"><span>${esc(byId.get(id).title)}${translation(EN[id].title)}</span></a>`).join("") + "</details></section>" +
+      '<section class="block quiz" hidden><h3>选一选' + translation("Pick one") + '<small>可跳过' + translation("Optional") + '</small></h3>' +
       '<p id="question">' + line("question") + '</p><div class="choices" role="group" aria-labelledby="question">' +
       card.choices.map((label, i) => `<button class="reveal" aria-pressed="false"><b>${String.fromCharCode(65+i)}</b><span>${esc(label)}${translation(en.choices[i])}</span></button>`).join("") +
-      '</div><div class="answer" role="status"></div><button class="show-answer">直接看答案' + translation("Show answer") + '</button></section>' +
-      '<div class="practice"><details class="related"><summary>接着问' + translation("Explore more") + '</summary>' +
-      card.related.map(id => `<a href="#${id}"><span>${esc(byId.get(id).title)}${translation(EN[id].title)}</span></a>`).join("") + "</details>" +
-      '<div class="mark">' +
+      '</div><div class="answer" role="status"></div><button class="show-answer">直接看答案' + translation("Show answer") + '</button>' +
+      '<div class="practice"><div class="mark">' +
       '<button class="known-btn">已掌握<span class="en" lang="en">Learned</span></button><button class="review-btn">还需复习<span class="en" lang="en">Practice again</span></button>' +
-      '</div><p class="mark-note" role="status"></p></div></div></article>');
+      '</div><p class="mark-note" role="status"></p></div></section></article>');
     forms[card.form](view.querySelector(".art"), card);
+    function animatePage() {
+      if (reducedMotion.matches) return;
+      if (outgoing) turnPage(outgoing, view);
+      else if (cover) openBook(cover, rect, view);
+    }
+    animatePage();
 
-    const next = contents.options[contents.selectedIndex + 1];
-    $(".practice").insertAdjacentHTML("beforeend", next
-      ? `<a class="continue" href="#${next.value}">下一页　${esc(byId.get(next.value).title)} →${translation(EN[next.value].title)}</a>`
-      : `<a class="continue" href="#">← ${$(".back").textContent}${translation($(".desk").hidden ? "Back to results" : "Back to shelf")}</a>`);
+    const steps = view.querySelectorAll(".steps button");
+    const panels = view.querySelectorAll(".lead, .block");
+    steps.forEach((button, i) => button.onclick = () => {
+      steps.forEach((step, j) => {
+        step.ariaPressed = i === j;
+        panels[j].hidden = i !== j;
+      });
+      if (i === 1 && $(".experiment").offsetWidth) view.querySelector(".replay")?.click();
+    });
     const options = view.querySelectorAll(".reveal");
     const answer = view.querySelector(".answer");
     const show = view.querySelector(".show-answer");
@@ -960,10 +984,8 @@
       answer.innerHTML = '<strong>' + zh + '</strong> ' + esc(card[field]) + translation(english + " " + en[field]);
       if (reveal) selected.focus({preventScroll:true});
       show.hidden = correct;
-      const bottom = correct ? answer : show;
-      const scroll = Math.max(0, bottom.getBoundingClientRect().bottom - innerHeight);
       const pore = view.querySelector(".art .narrow");
-      if (pore && pore.getBoundingClientRect().top < scroll + 16) {
+      if (pore && !pore.getClientRects().length) {
         answer.insertAdjacentHTML("afterbegin", `<svg class="plate" aria-hidden="true" viewBox="204 50 80 80">${pore.outerHTML}</svg>`);
       }
       if (!reducedMotion.matches) {
@@ -972,7 +994,6 @@
         answer.animate([{opacity:0, transform:"translateY(-5px)"}, {opacity:1, transform:"none"}], 230);
         selected.querySelector("b").animate({transform:["scale(.75)", "scale(1.15)", "scale(1)"]}, 260);
       }
-      bottom.scrollIntoView({block:"nearest", behavior:reducedMotion.matches ? "instant" : "smooth"});
     }
     options.forEach((button, i) => button.onclick = () => respond(i));
     show.onclick = () => respond();
@@ -1042,6 +1063,27 @@
     status = this.value;
     renderGrid();
   };
+  const readerView = $("#detail-view");
+  function turnBy(step) {
+    const menu = $("#contents");
+    const target = menu.options[menu.selectedIndex + step];
+    if (target) location.hash = target.value;
+  }
+  document.addEventListener("keydown", e => {
+    if (readerView.hidden || e.altKey || e.ctrlKey || e.metaKey || e.target.matches("input,select,canvas")) return;
+    if (e.key === "ArrowRight") turnBy(1);
+    if (e.key === "ArrowLeft") turnBy(-1);
+  });
+  readerView.addEventListener("pointerdown", e => {
+    if (!e.isPrimary || e.button || e.target.closest("button,a,select,input,summary,canvas[tabindex]")) return;
+    readerView.setPointerCapture(e.pointerId);
+    readerView.onpointerup = end => {
+      const dx = end.clientX - e.clientX;
+      if (Math.abs(dx) > Math.max(48, 2 * Math.abs(end.clientY - e.clientY))) turnBy(dx < 0 ? 1 : -1);
+    };
+    readerView.onlostpointercapture = () => readerView.onpointerup = null;
+  });
+
   history.scrollRestoration = "manual";
   window.addEventListener("hashchange", navigate);
   renderFilters();

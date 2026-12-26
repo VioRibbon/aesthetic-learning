@@ -34,7 +34,7 @@ test("每个问题都有独立的情境插画", () => {
   }
 });
 
-test("书页下方只放简短解释", () => {
+test("讲解先给简短解释", () => {
   for (const card of window.CARDS) {
     const en = window.EN[card.id];
     for (const field of card.flowerTitle ? ["essence", "flowerEssence"] : ["essence"]) {

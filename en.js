@@ -92,7 +92,7 @@ window.EN = {
   "phyllotaxis": {
     "scene": "From above, the staggered leaves of a succulent look like a flower.",
     "title": "How do leaves spread around a stem?",
-    "prompt": "Each model has 13 leaves. Set the right one to 120°. Do its leaves line up in three rows too?",
+    "prompt": "Set the right plant to 120°. How many rows do you see?",
     "essence": "Three turns of 120° make a circle, so leaf four lines up with leaf one.",
     "explain": "Leaf arrangement is called phyllotaxis. A node is where leaves grow. Two leaves facing each other at a node are opposite. Three or more form a whorl. Here each node has one leaf. The red arc marks the divergence angle. Many plants grow near the golden angle. Our rounded value of 137.5° repeats after exactly 144 steps, or 55 turns.",
     "question": "How many rows form if each turn is 90°?",
@@ -114,7 +114,7 @@ window.EN = {
   "earth": {
     "scene": "Lights glow below the snowy mountains. Even at noon, the Sun stays below the horizon.",
     "title": "Where can a whole day pass without sunrise?",
-    "prompt": "At the December solstice, watch the red dot on the equator. Then choose 70° N. Does the dot reach daylight in both places?",
+    "prompt": "Move from the equator to 70° N. Is there daylight?",
     "essence": "At the December solstice, the North Pole tilts away from the Sun. At 70° N, the Sun never rises that day.",
     "explain": "Earth spins from west to east. Light comes from the left. The boundary between day and night is the terminator. Crossing into darkness means sunset. Earth’s axis tilts about 23.5° from a line perpendicular to its orbital plane. At the December solstice, 70° S stays in sunlight. This model uses the Sun’s center and ignores atmospheric refraction and terrain.",
     "question": "On the same day, what happens if you move the dot to 70° S?",
@@ -124,14 +124,14 @@ window.EN = {
       "Night all day",
       "Half and half"
     ],
-    "hint": "Choose 70° S. When the dot goes behind Earth, read the message under the globe.",
+    "hint": "Tap Explore and choose 70° S. When the dot goes behind Earth, read the message under the globe.",
     "aesthetic": "Watch the lines of longitude move past the boundary between light and dark.",
     "heading": "Why does the dot stay in the dark?"
   },
   "seasons": {
     "scene": "It’s June. A child in Beijing wears short sleeves, while one in Sydney wears a jacket.",
     "title": "Why are the seasons opposite in the two hemispheres?",
-    "prompt": "In June, children in Beijing wear short sleeves while children in Sydney put on coats. Which drawing shows the North Pole leaning toward the Sun?",
+    "prompt": "June means T-shirts in Beijing and coats in Sydney. Which way does the North Pole tilt in June?",
     "essence": "In June the north tilts toward the Sun, with longer days and more direct sunlight. Six months later it’s the south’s turn.",
     "explain": "Earth’s axis points in nearly the same direction throughout the year. Around the June solstice the midday Sun is higher at northern middle latitudes. The same beam covers less ground and delivers more energy per unit area. Southern middle latitudes get shorter days and less direct light.",
     "question": "Could distance from the Sun alone explain summer in one hemisphere and winter in the other at the same time?",
@@ -178,7 +178,7 @@ window.EN = {
   "pendulum": {
     "scene": "Two swings hang from the same beam. One has longer ropes.",
     "title": "Does a longer swing go faster?",
-    "prompt": "Release two swings gently together. Which one comes back first? Follow the two balls below.",
+    "prompt": "Release both swings together. Which returns first?",
     "essence": "One full swing ends back at the starting side. For small swings, longer strings mean longer trips.",
     "explain": "For a simple pendulum swinging through a small angle, T ≈ 2π√(L/g). L is the distance from the pivot to the center of mass of the bob. Here g = 9.81 m/s². The left pendulum is 0.25 m long. Making it four times as long doubles its period.",
     "question": "How would you slow down a pendulum clock?",
@@ -264,7 +264,7 @@ window.EN = {
   "methane": {
     "scene": "Blue flames ring the burner. What does a molecule of methane in natural gas look like?",
     "title": "How do the atoms in methane fit together?",
-    "prompt": "Methane in natural gas looks like a cross on paper. Turn the model. Could all four orange balls touch a tabletop at once?",
+    "prompt": "Rotate the methane model. Could all four orange balls touch a table at once?",
     "essence": "Carbon sits at the center. The four hydrogens occupy the corners of a regular tetrahedron.",
     "explain": "In methane (CH₄), carbon is at the center. All four carbon–hydrogen bonds have the same length. As you turn the model, the angles on the screen change, but every actual H–C–H angle is about 109.5°. The red arc marks one.",
     "question": "Suppose the hydrogens sat at the corners of a flat square with carbon in the middle. Would all the bond angles be equal?",
@@ -276,7 +276,7 @@ window.EN = {
   "platonic-solids": {
     "scene": "How many faces of the wooden cube are hidden from view?",
     "title": "Will the answer still be 2?",
-    "prompt": "How many corners of the wooden block are hidden? Turn the cube and count corners, edges and faces. Switch shapes. Does the result change?",
+    "prompt": "Count corners, edges and faces. Switch shapes. Does the result change?",
     "essence": "For all five regular solids, vertices minus edges plus faces equals two.",
     "explain": "Each Platonic solid has identical regular polygon faces and the same number of faces meeting at every vertex. Count the vertices V, edges E and faces F, including the ones hidden behind the model. Euler’s formula V − E + F = 2 holds for every convex polyhedron.",
     "question": "A tetrahedron has 4 vertices and 4 faces. How many edges does it have?",
@@ -292,7 +292,7 @@ window.EN = {
   "golden-ratio": {
     "scene": "Imagine cutting a square from a sheet of rectangular paper. What would be left?",
     "title": "How do you find the golden ratio?",
-    "prompt": "In the diagram below, cover the large square on the left. Imagine turning the remaining rectangle sideways. How much does it look like the original?",
+    "prompt": "In the diagram, cover the large square on the left. Imagine turning the remaining rectangle sideways. How much does it look like the original?",
     "essence": "Cut off the square. Both rectangles have the same long-to-short side ratio, about 1.618.",
     "explain": "Call the longer part a and the shorter part b. If (a + b)/a = a/b = φ, then φ = 1 + 1/φ. The positive solution of φ² − φ − 1 = 0 is (1 + √5)/2. In the drawing the squares have sides 1 and about 0.618. In the Fibonacci sequence 1, 1, 2, 3, 5, 8… each new term adds the two before it. Ratios of successive terms approach φ.",
     "question": "The short side of a golden rectangle is 10 cm. How long is the other side?",
@@ -319,7 +319,7 @@ window.EN = {
   "yixiang": {
     "scene": "A full moon rises over the sea. Can your friend far away see it too?",
     "title": "How can a moon express longing?",
-    "prompt": "Imagine a friend who has moved far away. Tonight you both see the same moon. Who comes to mind when you read 共, meaning together?",
+    "prompt": "A friend far away sees the same moon. Who comes to mind when you read 共, meaning together?",
     "essence": "天涯 puts them far apart. 共 brings them together under the same moon.",
     "explain": "In Zhang Jiuling’s Looking at the Moon and Thinking of Someone Far Away, a bright moon rises over the sea. The poet then imagines someone far away sharing that moment. The title and the later mention of longing help us interpret the image.",
     "question": "What makes this moon a sign of missing someone?",
@@ -343,7 +343,7 @@ window.EN = {
   "complementary": {
     "scene": "A red flower stands out among the green leaves.",
     "title": "Where is a color’s complement?",
-    "prompt": "Red flowers stand out against green leaves. Start at red on the wheel. Go straight through the center of the circle. What color do you reach?",
+    "prompt": "Red flowers stand out against green leaves. What color is directly opposite red on the wheel?",
     "essence": "Colors directly opposite each other on this wheel, like red and green, are complementary.",
     "explain": "This wheel uses red, yellow and blue as its starting colors. Another opposite pair is yellow and violet. A different color model can give different pairs.",
     "question": "The wheel has twelve equal steps. From blue, how many steps lead to its complement?",

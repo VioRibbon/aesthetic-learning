@@ -6,7 +6,6 @@ function showGarden(stage, reducedMotion) {
       <span class="en" lang="en">Both sunflowers are drooping. Water just the one on the right and watch the leaf tips.</span></p>
     <div class="theatre" aria-label="立体纸景，左盆不浇水，右盆浇水">
       <div class="paperbook">
-        <div class="sheet"></div><div class="sheet"></div><div class="turning"></div>
         <div class="cut peaks"></div><div class="cut village"></div><div class="cut woods"></div>
         <div id="control" class="cut flower"><canvas width="448" height="512"></canvas></div>
         <div id="test" class="cut flower">
