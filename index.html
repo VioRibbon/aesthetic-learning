@@ -3,44 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>知美学习 · Aesthetic Learning</title>
-<meta name="description" content="开源知识卡：用学习心理学的方法学各学科基础知识，做得好看只是顺带。提取练习、间隔复习、双重编码。">
+<title>知美学习 · 问答百科</title>
+<meta name="description" content="叶子为什么是绿色的？月亮为什么有圆缺？从生活里的问题出发，用图解、对照实验和三维模型学科学，逐条查阅教材和原文。">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="dual">
 <header class="site-head">
   <div class="seal" aria-hidden="true">知美</div>
-  <div>
-    <h1>知美学习</h1>
-    <p class="subtitle">Aesthetic Learning — 把基础知识做得好看、学得牢</p>
+  <h1>知美学习</h1><span class="edition">双语手帐</span>
+  <div class="lookup" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+    <input type="search" id="search" aria-label="搜索问题或关键词" placeholder="搜索问题或关键词">
   </div>
+  <nav aria-label="学习">
+    <button id="language" title="显示或隐藏英文笔记">中英对照</button>
+    <button class="back">书架</button>
+    <button class="review">我的复习<span id="due"></span></button>
+  </nav>
 </header>
 
 <main id="app">
   <section id="list-view">
-    <p class="intro">AI 时代，基础知识是我们这个时代的下限——下限决定你用 AI 的上限。每张卡做三件事：用一幅图讲清一个概念，用一道题逼你提取记忆，顺带用一个观察提示看懂这张卡为什么好看。标记「还需复习」的卡会按 1 天 → 3 天 → 7 天 → 30 天的间隔回到队列。</p>
+    <section class="desk" aria-label="学科书架"><div id="books" class="books"></div></section>
     <div class="toolbar">
       <nav id="subject-filter" class="pills" aria-label="按学科筛选"></nav>
-      <nav id="status-filter" class="pills" aria-label="按复习状态筛选">
-        <button data-status="all" class="on">全部</button>
-        <button data-status="due">待复习</button>
-        <button data-status="known">已掌握</button>
-        <button data-status="new">未学</button>
-      </nav>
+      <div class="filters">
+        <select id="topic" aria-label="按专题筛选"></select>
+        <select id="status-filter" aria-label="按学习进度筛选">
+          <option value="all">全部进度</option>
+          <option value="due">待复习</option>
+          <option value="known">已掌握</option>
+          <option value="new">未学</option>
+        </select>
+      </div>
     </div>
-    <p id="stats" class="stats"></p>
+    <p id="stats" role="status"></p>
     <div id="grid" class="grid"></div>
-    <p id="empty" class="empty" hidden>这个筛选下没有卡。换个学科，或去学一张新的。</p>
+    <p id="empty" class="empty" hidden>没有符合条件的问题。<button>查看全部问题</button></p>
   </section>
 
   <section id="detail-view" hidden></section>
 </main>
 
 <footer>
-  <p>知美学习 · 开源知识卡 — 代码 MIT，内容 CC BY 4.0。依据：提取练习（Roediger &amp; Karpicke, 2006）、间隔重复（Cepeda et al., 2006）、双重编码（Paivio, 1971）。</p>
+  <p>知美学习 · 问答百科　进度保存在本机　代码 MIT，内容 CC BY 4.0</p>
 </footer>
 
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}
+</script>
 <script src="data.js"></script>
+<script src="en.js"></script>
+<script src="garden.js"></script>
+<script src="art/land.js"></script>
+<script src="book.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
