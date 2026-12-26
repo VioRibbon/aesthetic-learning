@@ -74,7 +74,7 @@ python3 -m http.server 8000
     ["《University Physics》第 3 卷 1.5　色散", "https://openstax.org/books/university-physics-volume-3/pages/1-5-dispersion"]
   ],
   accent: "#3a6ea5",            // 学科色，同学科保持一致
-  title: "白光为什么会分成彩色光？",
+  title: "白光\u200b为什么会\u200b分成\u200b彩色光？", // 标题只在 \u200b、空格和标点处换行
   keywords: "光的色散",         // 常用说法或学科术语
   related: ["sky", "refraction"], // 接着问，填写已有问题的 id
   scene: ["physics", 0, "一道白光照进三棱镜，出来时铺成了一条彩带。"], // 图集名、图格、画面描述

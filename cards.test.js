@@ -40,6 +40,14 @@ test("每个问题都有独立的情境插画", () => {
   }
 });
 
+test("标题按词组换行", () => {
+  for (const {id, title, flowerTitle = ""} of window.CARDS) {
+    for (const part of `${title} ${flowerTitle}`.split(/[\u200b ]/)) {
+      assert.ok(part.length <= 8, `${id} 标题里的「${part}」过长，请在词组之间写 \\u200b`);
+    }
+  }
+});
+
 test("讲解先给简短解释", () => {
   for (const card of window.CARDS) {
     const en = window.EN[card.id];

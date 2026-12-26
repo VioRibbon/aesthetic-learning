@@ -139,38 +139,91 @@ def germination():
 
 
 def eclipse():
-    camera(11, (0,-20,4))
+    from base64 import b64decode
+    art = source.parents[1] / "art"
+    camera(9.9, (0,-20,0))
+    fill_light()
+
+    def ramp(tree, value, stops):
+        node = tree.nodes.new("ShaderNodeValToRGB")
+        colors = node.color_ramp.elements
+        colors.remove(colors[1])
+        for i, (position, rgb) in enumerate(stops):
+            stop = colors.new(position) if i else colors[0]
+            stop.position, stop.color = position, (*rgb,1)
+        tree.links.new(value, node.inputs[0])
+        return node.outputs[0]
+
     sun = mat("#ffb127")
-    shader = sun.node_tree.nodes.get("Principled BSDF")
-    shader.inputs["Emission Color"].default_value=(1,.32,.01,1)
-    shader.inputs["Emission Strength"].default_value=.8
-    ball((-3.5,0,0),1.35,sun)
-    ball((0,0,0),.88,"#227eb7")
-    for i in range(3):
-        for j in range(5):
-            a,beta = i*2.15+j*.22, .92-i*.59-j*.21
-            p = V((cos(a)*cos(beta),sin(a)*cos(beta),sin(beta)))
-            hill = ball(p*.851, .21, "#8fbc53")
-            hill.rotation_euler=p.to_track_quat("Z","Y").to_euler()
-            hill.scale=(1,1.24,.29)
-    shade=mat("#614264")
-    shade.node_tree.nodes.get("Principled BSDF").inputs["Roughness"].default_value=1
-    nodes=shade.node_tree
-    mix=nodes.nodes.new("ShaderNodeMixShader")
-    clear=nodes.nodes.new("ShaderNodeBsdfTransparent")
-    mix.inputs[0].default_value=.26
-    nodes.links.new(clear.outputs[0],mix.inputs[1])
-    nodes.links.new(nodes.nodes.get("Principled BSDF").outputs[0],mix.inputs[2])
-    nodes.links.new(mix.outputs[0],nodes.nodes.get("Material Output").inputs[0])
-    b.ops.mesh.primitive_cone_add(vertices=64, radius1=.86, radius2=.49, depth=4.6)
-    finish((2.3,0,0),shade,None).rotation_euler.y=pi/2
-    moon=ball((3,0,0), .38, "#fce9c1")
-    color=moon.active_material.node_tree.nodes.get("Principled BSDF").inputs["Base Color"]
+    ball((-3.2,0,0),1.4,sun)
+    tree = sun.node_tree
+    glow = tree.nodes.new("ShaderNodeEmission")
+    facing = tree.nodes.new("ShaderNodeLayerWeight").outputs["Facing"]
+    tree.links.new(ramp(tree, facing, [(0,(1.7,.85,.11)), (.7,(1.2,.31,.02)), (1,(1,.12,.01))]), glow.inputs[0])
+    tree.links.new(glow.outputs[0], tree.nodes["Material Output"].inputs[0])
+
+    earth = ball((0,0,0),1.05,"#227eb7")
+    earth.rotation_euler.z = -1.4
+    tree = earth.active_material.node_tree
+    land = b64decode((art/"land.js").read_text(encoding="utf8").split("base64,")[1])
+    atlas = b.data.images.new("land.png", width=1, height=1)
+    atlas.pack(data=land, data_len=len(land))
+    atlas.source = "FILE"
+    coast = tree.nodes.new("ShaderNodeTexImage")
+    coast.image = atlas
+    terrain = ramp(tree, coast.outputs[0], [(0,(.025,.24,.49)), (1,(.36,.63,.16))])
+    tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = .58
+    tree.links.new(terrain, tree.nodes["Principled BSDF"].inputs["Base Color"])
+
+    # 太阳和地球的外公切线同时决定影锥轮廓和月面变色的边界。
+    k = (1.4-1.05)/3.2
+    scale = sqrt(1-k*k)
+    shade = mat("#614264")
+    tree = shade.node_tree
+    axis = tree.nodes.new("ShaderNodeSeparateXYZ")
+    tree.links.new(tree.nodes.new("ShaderNodeTexCoord").outputs["Generated"], axis.inputs[0])
+    fade = ramp(tree, axis.outputs["Z"], [(0,(.46,)*3), (.68,(.33,)*3), (1,(0,)*3)])
+    # 只画背面，避免紫色蒙在月面上。轮廓随观察方向渐隐。
+    opacity = tree.nodes.new("ShaderNodeMath")
+    opacity.operation = "MULTIPLY"
+    tree.links.new(fade, opacity.inputs[0])
+    tree.links.new(ramp(tree, axis.outputs["Y"], [(.5,(0,)*3), (.64,(1,)*3)]), opacity.inputs[1])
+    mix = tree.nodes.new("ShaderNodeMixShader")
+    ink = tree.nodes.new("ShaderNodeEmission")
+    ink.inputs[0].default_value = (.13,.07,.29,1)
+    tree.links.new(opacity.outputs[0], mix.inputs[0])
+    tree.links.new(tree.nodes.new("ShaderNodeBsdfTransparent").outputs[0], mix.inputs[1])
+    tree.links.new(ink.outputs[0], mix.inputs[2])
+    tree.links.new(mix.outputs[0], tree.nodes["Material Output"].inputs[0])
+    b.ops.mesh.primitive_cone_add(vertices=96, radius1=1.05/scale, radius2=(1.05-4.6*k)/scale,
+                                  depth=4.6, end_fill_type="NOTHING")
+    cone = finish((2.3,0,0),shade,None)
+    cone.rotation_euler.y = pi/2
+    cone.visible_shadow = cone.visible_glossy = False
+
+    moon = ball((3,0,0), .49, "#fce9c1")
+    for loop in moon.data.loops:
+        x, y, z = moon.data.vertices[loop.vertex_index].co
+        moon.data.uv_layers.active.data[loop.index].uv = (.5+x, .5+z)
+    tree = moon.active_material.node_tree
+    texture = tree.nodes.new("ShaderNodeTexImage")
+    texture.image = b.data.images.load(str(art/"lunar.webp"))
+    edge = tree.nodes.new("ShaderNodeVectorMath")
+    edge.operation = "DOT_PRODUCT"
+    edge.inputs[1].default_value = (k/1.2,0,scale/1.2)
+    tree.links.new(tree.nodes.new("ShaderNodeNewGeometry").outputs["Position"], edge.inputs[0])
+    tint = ramp(tree, edge.outputs["Value"], [(.68,(.94,.11,.038)), (1.05/1.2,(1,.31,.09)), (1,(1,.92,.77))])
+    surface = tree.nodes.new("ShaderNodeVectorMath")
+    surface.operation = "MULTIPLY"
+    tree.links.new(texture.outputs[0], surface.inputs[0])
+    tree.links.new(tint, surface.inputs[1])
+    shader = tree.nodes["Principled BSDF"]
+    shader.inputs["Roughness"].default_value = .86
+    tree.links.new(surface.outputs[0], shader.inputs["Base Color"])
+
     def move(t):
-        a=.88*(1-ease(t*1.22))
+        a=.85*(1-ease(t*1.22))
         moon.location=(3*cos(a),0,3*sin(a))
-        dark=ease(1-moon.location.z)
-        color.default_value=(1-.39*dark,.82-.72*dark,.53-.51*dark,1)
     return move
 
 
@@ -184,8 +237,19 @@ def lever():
     pivot=group()
     rod((0,-.75,0),(0,.8,0),.18,gold)
     box((0,0,0),(8.45,.76,.31),"#b97439",parent=pivot)
-    for x in range(-4,5):
-        box((.9*x,-.39,0),(.054,.035,.21),ivory,.005,pivot)
+    for side in (-1,1):
+        box((2.34*side,-.41,-.13),(3.71,.07,.56),"#59321f",.025,pivot)
+        for i in range(1,5):
+            x = .9*side*i
+            box((x,-.45,.085),(.065,.02,.13),ivory,.005,pivot)
+            label = b.data.curves.new("刻度","FONT")
+            label.body, label.size = str(i), .49
+            label.align_x = label.align_y = "CENTER"
+            label.materials.append(mat(ivory))
+            digit = b.data.objects.new("刻度",label)
+            s.collection.objects.link(digit)
+            digit.parent, digit.location = pivot, (x,-.46,-.18)
+            digit.rotation_euler.x = pi/2
     def weight(x,color):
         hook=group((x,0,0),pivot)
         box((0,0,.53),(.8,.78,.75),color,.085,hook)

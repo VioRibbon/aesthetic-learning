@@ -918,7 +918,7 @@
 
   function renderGrid() {
     const topic = $("#topic").value;
-    const normalize = text => text.toLowerCase().replace(/为什么|怎么|如何|[，。、？?]/g, "");
+    const normalize = text => text.toLowerCase().replace(/\u200b|为什么|怎么|如何|[，。、？?]/g, "");
     const terms = normalize($("#search").value).trim().split(/\s+/);
     const walk = walks.has(topic);
     const list = (walk ? CARDS : catalog).filter(c => {

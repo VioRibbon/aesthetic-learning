@@ -707,7 +707,7 @@ window.EN = {
   "lunar-eclipse": {
     "title": "Why does the Moon turn dark red?",
     "scene": "A coppery full Moon rises above the mountains.",
-    "prompt": "The Sun is on the left. Earth is in the middle. Whose shadow does the Moon enter as it darkens?",
+    "prompt": "The Sun is on the left. Whose shadow does the Moon enter?",
     "heading": "Inside Earth’s shadow",
     "essence": "During a total lunar eclipse, Earth blocks direct sunlight. Red and orange light passing through our atmosphere still reaches the Moon.",
     "explain": "Air scatters blue light more readily. Some red and orange light bends into the shadow. The Moon’s tilted orbit takes most full moons above or below that shadow. Purple marks the umbra. Sizes and distances are not to scale.",
@@ -731,7 +731,7 @@ window.EN = {
   "pulley": {
     "title": "Pull down to lift a box?",
     "scene": "A crate hangs from a rope over a wheel.",
-    "prompt": "Watch the red ball move down. Which moves up, the crate or the axle?",
+    "prompt": "The red ball moves down. Which moves up, the crate or the pulley?",
     "heading": "A turn in the rope",
     "essence": "The axle stays put. Pull one end of the rope down and the other end lifts the crate.",
     "explain": "The taut rope does not stretch. Each extra centimeter on the right comes from the left. Ignoring friction and rope weight, the force needed to lift at constant speed equals the crate’s weight. The fixed pulley changes the direction of the pull.",

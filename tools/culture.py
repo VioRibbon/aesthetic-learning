@@ -52,7 +52,20 @@ def arches(x, z, r, width, depth, count, key=None):
 
 def arch():
     camera(11.2, (4, -20, 5), (0, 0, .15))
-    box((0, 0, -2.42), (7.6, 2.7, .25), "#8c6e56")
+    # This scene has its own material library, separate from the aqueduct.
+    for color, shade in zip(stone, (.57, .69, .47, .62)):
+        tree = mat(color).node_tree
+        surface = tree.nodes["Principled BSDF"]
+        surface.inputs["Roughness"].default_value = .83
+        grain = tree.nodes.new("ShaderNodeTexNoise")
+        grain.inputs["Scale"].default_value = 4
+        grain.inputs["Detail"].default_value = 2
+        rock = tree.nodes.new("ShaderNodeValToRGB")
+        for stop, v in zip(rock.color_ramp.elements, (shade-.18, shade+.18)):
+            stop.color = (v, v*.955, v*.875, 1)
+        tree.links.new(grain.outputs["Fac"], rock.inputs["Fac"])
+        tree.links.new(rock.outputs["Color"], surface.inputs["Base Color"])
+    box((0, 0, -2.42), (7.6, 2.7, .25), "#757671")
     box((0, 0, -2.25), (7.4, 2.5, .14), stone[1])
     for x in [-2.57, 2.57]:
         box((x, 0, -2.03), (1.98, 2.16, .3), stone[2])

@@ -9,7 +9,7 @@ window.CARDS = [
     ["MathWorld · 黄金比例", "https://mathworld.wolfram.com/GoldenRatio.html"],
     ["MathWorld · 黄金矩形", "https://mathworld.wolfram.com/GoldenRectangle.html"]
   ],
-  title: "黄金比例是怎么算出来的？", keywords: "黄金比例 φ ≈ 1.618",
+  title: "黄金比例\u200b是怎么\u200b算出来的？", keywords: "黄金比例 φ ≈ 1.618",
   related: ["phyllotaxis", "platonic-solids"],
   prompt: "遮住图中左边的大正方形，把剩下的长方形转个方向。它和原来的长方形有多像？",
   essence: "剪去正方形，剩下的长方形比例不变，长边仍是短边的约 1.618 倍。",
@@ -28,7 +28,7 @@ window.CARDS = [
     ["《University Physics》第 3 卷 1.3　折射", "https://openstax.org/books/university-physics-volume-3/pages/1-3-refraction"],
     ["《University Physics》第 3 卷 1.5　色散", "https://openstax.org/books/university-physics-volume-3/pages/1-5-dispersion"]
   ],
-  title: "白光为什么会分成彩色光？", keywords: "光的色散",
+  title: "白光\u200b为什么会\u200b分成\u200b彩色光？", keywords: "光的色散",
   related: ["sky", "refraction"],
   prompt: "一道白光穿过三棱镜，出来时变成了好几种颜色。把角度从 52° 调到 65°，红光和紫光离得更远了，还是更近了？",
   heading: "颜色是从哪儿来的？",
@@ -46,7 +46,7 @@ window.CARDS = [
   topic: "机械振动", sources: [
     ["《University Physics》第 1 卷 15.4　单摆", "https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums"]
   ],
-  title: "秋千绳越长，荡得越快吗？", keywords: "单摆 摆长 周期",
+  title: "秋千绳\u200b越长，\u200b荡得\u200b越快吗？", keywords: "单摆 摆长 周期",
   related: ["echo", "earth"],
   prompt: "两架秋千同时轻轻放开，哪架先荡回来？",
   heading: "怎样才算一个来回？",
@@ -66,9 +66,9 @@ window.CARDS = [
     ["Okabe（2015）叶序与黄金角", "https://www.nature.com/articles/srep15358"],
     ["向日葵花盘上的小花排列", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9974144/"]
   ],
-  title: "叶子怎样沿着茎错开长？", keywords: "叶序与黄金角",
+  title: "叶子\u200b怎样\u200b沿着茎\u200b错开长？", keywords: "叶序与黄金角",
   related: ["leaf-green", "stomata"],
-  flowerTitle: "向日葵的小花怎样排成螺旋？",
+  flowerTitle: "向日葵的\u200b小花\u200b怎样\u200b排成螺旋？",
   flowerPrompt: "把右边的角度从 120° 调到 137.5°，小花的排列有什么变化？",
   flowerHeading: "花盘上的螺旋是怎样排出来的？",
   flowerEssence: "每次转 120°，小花挤成三列。换成 137.5°，小花错开了，能看出两组螺旋。",
@@ -90,7 +90,7 @@ window.CARDS = [
     ["王维《山居秋暝》", "https://zh.wikisource.org/zh/山居秋暝"],
     ["《重编国语辞典修订本》「对仗」", "https://dict.revised.moe.edu.tw/dictView.jsp?ID=48195"]
   ],
-  title: "怎样看出两句诗的对仗？", keywords: "诗句中的对仗",
+  title: "怎样看出\u200b两句诗的\u200b对仗？", keywords: "诗句中的对仗",
   related: ["yixiang", "negative-space"],
   prompt: "读一读「明月松间照，清泉石上流」。上句的「明月」和下句哪两个字正好配成一对？",
   essence: "明月对清泉，松间对石上，照对流。景物、地点、动作都配成了对。",
@@ -109,7 +109,7 @@ window.CARDS = [
     ["张九龄《望月怀远》", "https://zh.wikisource.org/wiki/望月懷遠"],
     ["《重编国语辞典修订本》「意象」", "https://dict.revised.moe.edu.tw/dictView.jsp?ID=151656&la=1&powerMode=0"]
   ],
-  title: "诗里的明月为什么能寄托思念？", keywords: "诗里的明月意象",
+  title: "诗里的\u200b明月\u200b为什么能\u200b寄托思念？", keywords: "诗里的明月意象",
   related: ["duizhang", "moon"],
   prompt: "你和远方的朋友正看着同一轮月亮。读到诗里的「共」，你想起了谁？",
   essence: "「天涯」写两个人离得远，「共」却让他们在同一刻望见了同一轮月亮。",
@@ -127,7 +127,7 @@ window.CARDS = [
   topic: "科技史", sources: [
     ["沈括《梦溪笔谈》卷十八　毕昇制活版", "https://zh.wikisource.org/zh/夢溪筆談/卷18"]
   ],
-  title: "活字印刷的字是怎么复用的？", keywords: "活字印刷术",
+  title: "活字印刷的\u200b字是怎么\u200b复用的？", keywords: "活字印刷术",
   related: ["duizhang", "binary"],
   prompt: "刚印完「山上」，下一页要印「上山」。手里的「山」还要重新刻吗？",
   essence: "毕昇把每个字做成一枚活字。印完拆开，换个位置就能再用。",
@@ -145,7 +145,7 @@ window.CARDS = [
   topic: "色彩", sources: [
     ["新墨西哥州立大学《A Guide to Color》色相环与互补色", "https://pubs.nmsu.edu/_c/C316.pdf#page=6"]
   ],
-  title: "怎样在色相环上找互补色？", keywords: "色相环上的互补色",
+  title: "怎样在\u200b色相环上\u200b找互补色？", keywords: "色相环上的互补色",
   related: ["leaf-green", "negative-space"],
   prompt: "绿叶衬得红花格外显眼。从红色穿过色相环的圆心，对面是什么颜色？",
   essence: "在这个色相环上，隔着圆心正对的两种颜色叫互补色，比如红和绿。",
@@ -164,7 +164,7 @@ window.CARDS = [
     ["普林斯顿大学艺术博物馆 · 正空间与负空间（第 7 页）", "https://static.artmuseum.princeton.edu/asian-art/docs/chinese_landscape_resource.pdf#page=7"],
     ["王维《山居秋暝》", "https://zh.wikisource.org/zh/山居秋暝"]
   ],
-  title: "画里的空白有什么用？", keywords: "留白：空也是形",
+  title: "画里的空白\u200b有什么用？", keywords: "留白：空也是形",
   related: ["yixiang", "complementary"],
   prompt: "用手遮住红日和山脊之间的天空。这幅画看起来还像原来那么开阔吗？",
   essence: "画家没画天空，红日和山脊之间的空白却让我们看见了辽阔的天。",
@@ -182,7 +182,7 @@ window.CARDS = [
   topic: "数据表示", sources: [
     ["《Introduction to Computer Science》5.3　二进制表示", "https://openstax.org/books/introduction-computer-science/pages/5-3-machine-level-information-representation"]
   ],
-  title: "只用 0 和 1 怎么表示数字？", keywords: "二进制的位值",
+  title: "只用 0 和 1 怎么表示\u200b数字？", keywords: "二进制的位值",
   related: ["recursion", "golden-ratio"],
   prompt: "左边的灯亮，记作 1，右边的灯灭，记作 0。现在给你六盏灯，怎么用它们表示 45？",
   essence: "亮灯的位置代表 32、8、4 和 1，加起来正好是 45。",
@@ -200,7 +200,7 @@ window.CARDS = [
   topic: "算法", sources: [
     ["Runestone · Visualizing Recursion　用递归画树", "https://author.runestone.academy/ns/books/published/httlacs/intro-recursion_visualizing-recursion.html"]
   ],
-  title: "怎么用递归画出一棵树？", keywords: "用递归画一棵树",
+  title: "怎么\u200b用递归\u200b画出\u200b一棵树？", keywords: "用递归画一棵树",
   related: ["binary", "phyllotaxis"],
   prompt: "用手遮住树干和一边的树枝。剩下的半棵树，看起来像不像一棵更小的树？",
   essence: "每根新枝都调用同一套分叉步骤，直到枝条够短就停。这就是递归。",
@@ -220,7 +220,7 @@ window.CARDS = [
     ["《Psychology 2e》8.4　记忆策略", "https://openstax.org/books/psychology-2e/pages/8-4-ways-to-enhance-memory"],
     ["Cepeda 等（2006）分散练习与言语回忆综述", "https://wixtedlab.ucsd.edu/publications/wixted/Cepeda_et_al_%282006%29.pdf"]
   ],
-  title: "为什么分开几次学更容易记住？", keywords: "遗忘曲线与间隔效应",
+  title: "为什么\u200b分开几次学\u200b更容易记住？", keywords: "遗忘曲线与间隔效应",
   related: ["recursion", "binary"],
   prompt: "周五要听写，只有半小时练习时间。一次练完，还是分几天、每次练一会儿？",
   essence: "总时间一样，分几次练，每次先试着回想，通常能记得更久。",
@@ -238,7 +238,7 @@ window.CARDS = [
   topic: "分子结构", sources: [
     ["《Organic Chemistry》1.6　甲烷的结构（图 1.12）", "https://openstax.org/books/organic-chemistry/pages/1-6-sp3-hybrid-orbitals-and-the-structure-of-methane"]
   ],
-  title: "甲烷分子里的氢原子怎样排列？", keywords: "分子的形状",
+  title: "甲烷\u200b分子里的\u200b氢原子\u200b怎样排列？", keywords: "分子的形状",
   related: ["platonic-solids", "ice"],
   prompt: "纸上的甲烷像个十字。转动模型，四个橙球能同时碰到桌面吗？",
   essence: "碳原子在中心，四个氢原子各占正四面体的一个顶点。",
@@ -258,7 +258,7 @@ window.CARDS = [
     ["《Astronomy 2e》4.2　四季与地轴倾斜", "https://openstax.org/books/astronomy-2e/pages/4-2-the-seasons"],
     ["联合国粮农组织《作物蒸散量》第 3 章　昼长计算", "https://www.fao.org/4/X0490e/x0490e07.htm"]
   ],
-  title: "哪里会一整天都不天亮？", keywords: "地球自转与昼夜 极夜 极昼 太阳不落山",
+  title: "哪里会\u200b一整天\u200b都不天亮？", keywords: "地球自转与昼夜 极夜 极昼 太阳不落山",
   related: ["seasons", "moon"],
   prompt: "冬至时，把红点从赤道移到北纬 70°。那里有白天吗？",
   heading: "红点为什么一直在暗处？",
@@ -295,7 +295,7 @@ window.CARDS = [
     ["《Discrete Mathematics: An Open Introduction》4.3　平面图与欧拉公式", "https://discrete.openmathbooks.org/preview/sec_planar.html"],
     ["MathWorld · 五种正多面体的顶点、棱和面", "https://mathworld.wolfram.com/PlatonicSolid.html"]
   ],
-  title: "换个立体形状，答案还是 2 吗？", keywords: "正多面体",
+  title: "换个\u200b立体形状，\u200b答案\u200b还是 2 吗？", keywords: "正多面体",
   related: ["methane", "cell-size"],
   prompt: "转动木块，数数顶点、棱和面。换个形状，结果变了吗？",
   essence: "五种正多面体都满足「顶点数 − 棱数 + 面数 = 2」。",
@@ -313,7 +313,7 @@ window.CARDS = [
   topic: "光合作用", sources: [
     ["《Biology 2e》8.2　叶绿素的吸收光谱（图 8.14）", "https://openstax.org/books/biology-2e/pages/8-2-the-light-dependent-reactions-of-photosynthesis"]
   ],
-  title: "叶子为什么是绿色的？", keywords: "绿叶 树叶 叶片为什么是绿色的",
+  title: "叶子\u200b为什么是\u200b绿色的？", keywords: "绿叶 树叶 叶片为什么是绿色的",
   related: ["carbon", "sky", "cat-eyes"],
   prompt: "把一片绿叶举到亮窗前，再拿到白纸前。两次看到的绿光，走的是同一条路吗？",
   essence: "叶绿素吸收红光和蓝光较多，反射和透过叶片的光里，绿光更显眼。",
@@ -339,7 +339,7 @@ window.CARDS = [
     ["《Biology 2e》30.5　水分运输和气孔调节", "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"],
     ["《Biology 2e》3.2　碳水化合物与纤维素", "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"]
   ],
-  title: "树干里的碳从哪里来？", keywords: "树木 植物生长 木头",
+  title: "树干里的碳\u200b从哪里来？", keywords: "树木 植物生长 木头",
   related: ["stomata", "energy"],
   prompt: "一棵小树长成了大树。木头里的碳，主要是树根从土里吸来的，还是叶片从空气里得到的？",
   essence: "叶片用空气中的二氧化碳制造糖，树用糖里的碳长出木头。",
@@ -368,7 +368,7 @@ window.CARDS = [
     ["《Biology 2e》30.5　水分运输和气孔调节", "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"],
     ["《Biology 2e》8.1　光合作用概述", "https://openstax.org/books/biology-2e/pages/8-1-overview-of-photosynthesis"]
   ],
-  title: "叶片上的气孔为什么会开合？", keywords: "蒸腾 气体交换 叶子",
+  title: "叶片上的\u200b气孔\u200b为什么会\u200b开合？", keywords: "蒸腾 气体交换 叶子",
   related: ["xylem", "wilt"],
   prompt: "跟着左图的箭头，看二氧化碳和水蒸气各往哪儿走。",
   heading: "叶子开一道缝，会失去什么？",
@@ -405,7 +405,7 @@ window.CARDS = [
   topic: "植物水分", sources: [
     ["《Biology 2e》30.5　水分运输和气孔调节", "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"]
   ],
-  title: "水怎么从树根爬到树梢？", keywords: "树木吸水 蒸腾作用 导管",
+  title: "水怎么\u200b从树根\u200b爬到树梢？", keywords: "树木吸水 蒸腾作用 导管",
   related: ["stomata", "clouds"],
   prompt: "树根在土里，最高的叶片却在树顶。顺着蓝线找一找，水从哪里进，又从哪里出去？",
   essence: "叶片里的水蒸发，拉动导管里连成一列的水，从根一路往上走。",
@@ -449,7 +449,7 @@ window.CARDS = [
     ["《Biology 2e》30.5　水分运输和气孔调节", "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"],
     ["亚利桑那大学 · 生菜怎样恢复脆度", "https://extension.arizona.edu/publication/tips-eating-more-lettuce"]
   ],
-  title: "植物缺水为什么会打蔫？", keywords: "萎蔫 蔫了 枯萎",
+  title: "植物缺水\u200b为什么会\u200b打蔫？", keywords: "萎蔫 蔫了 枯萎",
   related: ["stomata", "cell-size"],
   prompt: "向日葵的叶尖垂下来了。给它浇水后，叶片细胞里蓝色的部分会变大还是变小？",
   heading: "水怎么撑起叶子？",
@@ -490,7 +490,7 @@ window.CARDS = [
   topic: "细胞结构", sources: [
     ["《Biology 2e》4.2　细胞大小与表面积", "https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells"]
   ],
-  title: "为什么多数细胞都很小？", keywords: "表面积体积比 细胞大小",
+  title: "为什么\u200b多数细胞\u200b都很小？", keywords: "表面积体积比 细胞大小",
   related: ["wilt", "platonic-solids"],
   prompt: "把显微镜下的细胞想成小方块。把右边的棱长调到 2，表面积和体积各变成几倍？",
   essence: "棱长翻倍，表面积变成 4 倍，体积变成 8 倍，单位体积的表面积减半。",
@@ -506,7 +506,7 @@ window.CARDS = [
   topic: "生态系统", sources: [
     ["《Biology 2e》46.2　生态系统的能量流动", "https://openstax.org/books/biology-2e/pages/46-2-energy-flow-through-ecosystems"]
   ],
-  title: "食物链越往上，能量为什么越少？", keywords: "能量金字塔 营养级",
+  title: "食物链\u200b越往上，\u200b能量\u200b为什么越少？", keywords: "能量金字塔 营养级",
   related: ["carbon", "leaf-green", "dolphin"],
   prompt: "兔子吃草，狐狸吃兔子。草里储存的能量，最后能全部传给狐狸吗？",
   essence: "兔子只吃掉部分草，还要消耗能量。只有留在兔子体内的能量才可能传给狐狸。",
@@ -528,7 +528,7 @@ window.CARDS = [
   topic: "地球运动", sources: [
     ["《Astronomy 2e》4.2　四季", "https://openstax.org/books/astronomy-2e/pages/4-2-the-seasons"]
   ],
-  title: "南北半球的季节为什么相反？", keywords: "四季 春夏秋冬 夏至 冬至",
+  title: "南北半球的\u200b季节\u200b为什么相反？", keywords: "四季 春夏秋冬 夏至 冬至",
   related: ["earth", "moon", "shadows"],
   prompt: "六月，北京穿短袖，悉尼穿外套。哪幅图里北极朝向太阳？",
   essence: "六月，北半球朝太阳倾斜，白天更长，阳光照得更直。半年后，南北对调。",
@@ -550,7 +550,7 @@ window.CARDS = [
   topic: "日月运动", sources: [
     ["《Astronomy 2e》4.5　月相与月球运动", "https://openstax.org/books/astronomy-2e/pages/4-5-phases-and-motions-of-the-moon"]
   ],
-  title: "月亮为什么有圆缺？", keywords: "月亮为什么有时圆有时弯 月相 月牙 阴晴圆缺",
+  title: "月亮\u200b为什么\u200b有圆缺？", keywords: "月亮为什么有时圆有时弯 月相 月牙 阴晴圆缺",
   related: ["earth", "seasons", "tides"],
   prompt: "有时月亮像一把弯弯的镰刀。拖动滑杆，左图里被太阳照亮的那一半也变小了吗？",
   essence: "除了月食，太阳总照亮约半个月球。我们能看见的亮面却时多时少。",
@@ -566,7 +566,7 @@ window.CARDS = [
   topic: "天气与水循环", sources: [
     ["NASA · 云是怎样形成的", "https://science.nasa.gov/kids/earth/how-do-clouds-form/"]
   ],
-  title: "看不见的水蒸气怎么变成云？", keywords: "云是怎么形成的 水汽 凝结 降水",
+  title: "看不见的\u200b水蒸气\u200b怎么变成云？", keywords: "云是怎么形成的 水汽 凝结 降水",
   related: ["rain-shadow", "evaporation", "xylem"],
   prompt: "水蒸气看不见，云为什么看得见？顺着上升的箭头，看看水发生了什么变化。",
   essence: "湿空气上升变冷，水蒸气凝成小水滴。小水滴或冰晶散射阳光，云就显出来了。",
@@ -600,7 +600,7 @@ window.CARDS = [
     ["NASA 地球观测站 · 玻利维亚安第斯山脉的雨影", "https://science.nasa.gov/earth/earth-observatory/bolivian-andes-8830/"],
     ["NASA · 云是怎样形成的", "https://science.nasa.gov/kids/earth/how-do-clouds-form/"]
   ],
-  title: "为什么一座山两侧雨量不同？", keywords: "地形雨 迎风坡 背风坡 气候",
+  title: "为什么\u200b一座山\u200b两侧\u200b雨量不同？", keywords: "地形雨 迎风坡 背风坡 气候",
   related: ["clouds", "runoff", "sea-breeze"],
   prompt: "风把湿空气从山的一边送到另一边。假如你住在山脚，哪一边更常需要带伞？",
   essence: "湿空气爬坡时变冷，容易下雨。翻过山后，空气下沉变暖，云就难形成了。",
@@ -636,7 +636,7 @@ window.CARDS = [
   topic: "光与颜色", sources: [
     ["NASA Space Place · 天空为什么是蓝色的", "https://spaceplace.nasa.gov/blue-sky/en/"]
   ],
-  title: "天空为什么是蓝色的？", keywords: "蓝天 蓝色 晚霞 日落 天为什么是蓝的",
+  title: "天空\u200b为什么是\u200b蓝色的？", keywords: "蓝天 蓝色 晚霞 日落 天为什么是蓝的",
   related: ["dispersion", "leaf-green"],
   prompt: "晴天，离太阳很远的那片天空也亮着。原本朝地面来的阳光，怎么从旁边跑进了眼睛？",
   essence: "空气分子更容易把蓝光散向四面八方，所以从各处天空传来的蓝光特别显眼。",
@@ -663,7 +663,7 @@ window.CARDS = [
   topic: "几何光学", sources: [
     ["《University Physics》第 3 卷 2.3　折射成像（图 2.14）", "https://openstax.org/books/university-physics-volume-3/pages/2-3-images-formed-by-refraction"]
   ],
-  title: "为什么池水看起来比实际浅？", keywords: "水池 水变浅 视深 折射",
+  title: "为什么\u200b池水\u200b看起来\u200b比实际浅？", keywords: "水池 水变浅 视深 折射",
   related: ["reflection", "dispersion", "sky"],
   prompt: "脸盆底有一枚硬币。加水后从斜上方看，硬币好像升高了。图里哪个位置才是真的？",
   essence: "光斜着穿出水面时拐了弯。眼睛沿直线往回看，就觉得硬币变浅了。",
@@ -688,7 +688,7 @@ window.CARDS = [
     ["《Biology 2e》2.2　水与冰的密度（图 2.14）", "https://openstax.org/books/biology-2e/pages/2-2-water"],
     ["《University Physics》第 1 卷 14.4　阿基米德原理与浮力", "https://openstax.org/books/university-physics-volume-1/pages/14-4-archimedes-principle-and-buoyancy"]
   ],
-  title: "冰为什么能浮在水面上？", keywords: "冰块 结冰 浮力 氢键",
+  title: "冰为什么\u200b能浮在\u200b水面上？", keywords: "冰块 结冰 浮力 氢键",
   related: ["clouds", "xylem"],
   prompt: "冰块越化越小，为什么总有一小截露在水面上？",
   essence: "同样大小，冰比水轻。冰还没完全没入水中，水的浮力就能托住它。",
@@ -711,7 +711,7 @@ window.CARDS = [
   topic: "声波", sources: [
     ["《College Physics 2e》17.2　声速、频率和波长", "https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength"]
   ],
-  title: "怎样用回声估算距离？", keywords: "声音 声波 反射 测距",
+  title: "怎样\u200b用回声\u200b估算距离？", keywords: "声音 声波 反射 测距",
   related: ["thunder", "pendulum", "refraction"],
   prompt: "朝山谷对面的岩壁拍一下手，过一会儿又听到一声。图里的两支箭头，哪一支代表回来的声音？",
   essence: "常温空气中，声音每秒约走 340 米。它跑了个来回，算距离要把路程除以 2。",
@@ -736,7 +736,7 @@ window.CARDS = [
     ["华盛顿州立大学兽医教学医院 · 猫眼的结构", "https://hospital.vetmed.wsu.edu/2022/01/03/examining-and-medicating-a-cats-eyes/"],
     ["康奈尔大学兽医学院 · 虹膜与瞳孔", "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-vision-problems-host-possible-causes"]
   ],
-  title: "猫的瞳孔怎么变成了一条缝？", keywords: "海边 seaside 瞳孔 虹膜 猫眼",
+  title: "猫的瞳孔\u200b怎么\u200b变成了\u200b一条缝？", keywords: "海边 seaside 瞳孔 虹膜 猫眼",
   related: ["dolphin", "refraction"],
   prompt: "橘猫从屋里走到阳光下。盯住眼睛中间的黑色部分。",
   heading: "瞳孔是个开口",
@@ -769,7 +769,7 @@ window.CARDS = [
   topic: "动物的身体", sources: [
     ["海豚研究中心 · 海豚的生理结构与呼吸", "https://dolphins.org/dolphin-information/physiology/"]
   ],
-  title: "海豚为什么总要浮上来？", keywords: "海边 seaside 鲸豚 鲸鱼 呼吸 换气 哺乳动物",
+  title: "海豚\u200b为什么\u200b总要\u200b浮上来？", keywords: "海边 seaside 鲸豚 鲸鱼 呼吸 换气 哺乳动物",
   related: ["gills", "sea-breeze", "stomata"],
   prompt: "船边传来一声“噗”。看看海豚换气时，头上哪一处露出了水面。",
   heading: "用肺吸空气",
@@ -809,7 +809,7 @@ window.CARDS = [
   topic: "天气与水循环", sources: [
     ["美国国家气象局 · 夏威夷的海风和陆风", "https://www.weather.gov/hfo/kids"]
   ],
-  title: "白天吹向岸的风，夜里会掉头吗？", keywords: "海边 seaside 陆风 海陆风 风向 温差",
+  title: "白天\u200b吹向岸的风，\u200b夜里\u200b会掉头吗？", keywords: "海边 seaside 陆风 海陆风 风向 温差",
   related: ["tides", "rain-shadow"],
   prompt: "海在左，陆地在右。沿着贴近地面的蓝箭头，看看风从哪边来。",
   heading: "风从哪边来？",
@@ -845,7 +845,7 @@ window.CARDS = [
     ["美国国家海洋局 · 太阴日与潮汐周期", "https://oceanservice.noaa.gov/facts/tidefrequency.html"],
     ["美国国家海洋局 · 各地的潮汐类型", "https://oceanservice.noaa.gov/education/tutorial_tides/tides07_cycles.html"]
   ],
-  title: "海水为什么会涨落？", keywords: "海边 seaside 潮水 潮汐 涨潮 退潮 引力",
+  title: "海水\u200b为什么会\u200b涨落？", keywords: "海边 seaside 潮水 潮汐 涨潮 退潮 引力",
   related: ["shadows", "moon"],
   prompt: "盯住码头柱子上的红线。水面升高时，小船和红线谁会跟着动？",
   heading: "小船随水升降",
@@ -889,7 +889,7 @@ window.CARDS = [
   topic: "几何光学", sources: [
     ["得克萨斯农工大学 · 立杆测影实验", "https://people.tamu.edu/~kevinkrisciunas/gnomon.html"]
   ],
-  title: "太阳越高，影子越短吗？", keywords: "海边 seaside 日影 光的直线传播 太阳高度角",
+  title: "太阳越高，\u200b影子越短吗？", keywords: "海边 seaside 日影 光的直线传播 太阳高度角",
   related: ["thunder", "seasons"],
   prompt: "两根杆都高 1 米。把右边的太阳调低，看看影子尖端往哪儿走。",
   heading: "看杆顶那束光",
@@ -907,7 +907,7 @@ window.CARDS = [
     ["美国国家气象局 · 雷声的产生", "https://www.weather.gov/safety/lightning-science-thunder"],
     ["《University Physics》第 1 卷 17.2　声速", "https://openstax.org/books/university-physics-volume-1/pages/17-2-speed-of-sound"]
   ],
-  title: "为什么雷声比闪电晚到？", keywords: "海边 seaside 打雷 闪电 光速 声速 雷电",
+  title: "为什么\u200b雷声\u200b比闪电\u200b晚到？", keywords: "海边 seaside 打雷 闪电 光速 声速 雷电",
   related: ["echo", "clouds"],
   prompt: "把右边的闪电调远。看加速演示，哪边的声波先到灯塔？",
   heading: "光先到，声音后到",
@@ -925,7 +925,7 @@ window.CARDS = [
     ["密苏里州保护局 · 青蛙和蟾蜍","https://mdc.mo.gov/wildlife/wildlife-facts/amphibian-and-reptile-facts/toad-frog-facts"],
     ["美国地质调查局 · 两栖动物幼体和卵野外指南","https://www.umesc.usgs.gov/documents/reports/2002/amphibian_larvae_and_eggs_field_guide.pdf#page=11"]
   ],
-  title: "小蝌蚪的尾巴哪儿去了？", keywords: "池塘 pond 青蛙 蝌蚪 变态发育 两栖动物",
+  title: "小蝌蚪的\u200b尾巴\u200b哪儿去了？", keywords: "池塘 pond 青蛙 蝌蚪 变态发育 两栖动物",
   related: ["dragonfly","gills"],
   prompt: "上周它还像个小逗号。盯住右边，长出第一对腿时，尾巴还在吗？",
   heading: "尾巴被身体吸收了",
@@ -974,7 +974,7 @@ window.CARDS = [
   topic: "动物的成长", sources: [
     ["英国蜻蜓学会 · 蜻蜓的一生","https://british-dragonflies.org.uk/wp-content/uploads/2019/04/BDS-Dragonfly-Information-Pack.pdf#page=14"]
   ],
-  title: "蜻蜓脚下的空壳是谁的？", keywords: "池塘 pond 蜻蜓 水虿 羽化 昆虫 蜕皮",
+  title: "蜻蜓脚下的\u200b空壳\u200b是谁的？", keywords: "池塘 pond 蜻蜓 水虿 羽化 昆虫 蜕皮",
   related: ["frog","strider"],
   prompt: "清早，芦苇上多了一只“小虫”。看它背上出来了什么。",
   heading: "一只蜻蜓，两副模样",
@@ -1016,7 +1016,7 @@ window.CARDS = [
   topic: "动物的身体", sources: [
     ["夏威夷大学马诺阿分校 · 鱼类的结构与功能","https://manoa.hawaii.edu/exploringourfluidearth/biological/fish/structure-and-function-fish"]
   ],
-  title: "金鱼一直张嘴，是饿了吗？", keywords: "池塘 pond 金鱼 鱼鳃 呼吸 溶解氧",
+  title: "金鱼\u200b一直张嘴，\u200b是饿了吗？", keywords: "池塘 pond 金鱼 鱼鳃 呼吸 溶解氧",
   related: ["dolphin","frog"],
   prompt: "一粒鱼食也没有。跟着蓝线，看从嘴里进去的水从哪里出来。",
   heading: "金鱼也需要氧气",
@@ -1055,7 +1055,7 @@ window.CARDS = [
   topic: "水面与波", sources: [
     ["美国地质调查局 · 水的表面张力","https://www.usgs.gov/water-science-school/science/surface-tension-and-water"]
   ],
-  title: "水黾怎么站在水面上？", keywords: "池塘 pond 水黾 表面张力 昆虫",
+  title: "水黾\u200b怎么站在\u200b水面上？", keywords: "池塘 pond 水黾 表面张力 昆虫",
   related: ["ripples","ice"],
   prompt: "水黾（mǐn）轻轻落下。看长腿碰到水的地方，水面还是平的吗？",
   heading: "凹下去的水面也能托住它",
@@ -1083,7 +1083,7 @@ window.CARDS = [
   topic: "水面与波", sources: [
     ["《Physics》13.1　波的类型","https://openstax.org/books/physics/pages/13-1-types-of-waves"]
   ],
-  title: "波纹会把木塞带走吗？", keywords: "池塘 pond 波动 涟漪 水波 传播 能量",
+  title: "波纹\u200b会把木塞\u200b带走吗？", keywords: "池塘 pond 波动 涟漪 水波 传播 能量",
   related: ["reflection","echo"],
   prompt: "雨点落进池塘。盯住右边的虚线，波纹经过后，木塞跑远了吗？",
   heading: "波纹向前，木塞起伏",
@@ -1116,7 +1116,7 @@ window.CARDS = [
   topic: "几何光学", sources: [
     ["《Physics》16.1　光的反射","https://openstax.org/books/physics/pages/16-1-reflection"]
   ],
-  title: "池塘里怎么多了一只白鹭？", keywords: "池塘 pond 白鹭 镜面反射 倒影 虚像",
+  title: "池塘里\u200b怎么\u200b多了一只\u200b白鹭？", keywords: "池塘 pond 白鹭 镜面反射 倒影 虚像",
   related: ["refraction","ripples"],
   prompt: "从鸟眼出发，跟着橙线走。光在哪儿拐了弯，又到了谁的眼里？",
   heading: "平静的水面像镜子",
@@ -1150,7 +1150,7 @@ window.CARDS = [
   topic: "天气与水循环", sources: [
     ["美国地质调查局 · 蒸发与水循环","https://www.usgs.gov/water-science-school/science/evaporation-and-water-cycle"]
   ],
-  title: "水没烧开，水洼怎么干了？", keywords: "山间 mountain 蒸发 水蒸气 水坑",
+  title: "水没烧开，\u200b水洼\u200b怎么干了？", keywords: "山间 mountain 蒸发 水蒸气 水坑",
   related: ["clouds","runoff"],
   prompt: "假设石坑不漏水。看水边的深色印子，和水面之间的空隙怎么变了？",
   heading: "水面上的分子溜走了",
@@ -1174,7 +1174,7 @@ window.CARDS = [
   topic: "天气与水循环", sources: [
     ["美国地质调查局 · 下渗与水循环","https://www.usgs.gov/water-science-school/science/infiltration-and-water-cycle"]
   ],
-  title: "同一场雨，水都流走了吗？", keywords: "山间 mountain 降雨 下渗 地表径流 土壤",
+  title: "同一场雨，\u200b水都\u200b流走了吗？", keywords: "山间 mountain 降雨 下渗 地表径流 土壤",
   related: ["spring","meander"],
   prompt: "两边的坡一样斜。看蓝线，哪边有水钻进了地下？",
   heading: "土壤里有空隙",
@@ -1200,7 +1200,7 @@ window.CARDS = [
   topic: "天气与水循环", sources: [
     ["美国地质调查局 · 泉与水循环","https://www.usgs.gov/water-science-school/science/springs-and-water-cycle"]
   ],
-  title: "雨停了，泉水怎么还在流？", keywords: "山间 mountain 泉眼 地下水 含水层",
+  title: "雨停了，\u200b泉水\u200b怎么\u200b还在流？", keywords: "山间 mountain 泉眼 地下水 含水层",
   related: ["meander","waterfall"],
   prompt: "从山坡上的雨点出发，沿着蓝线走。水在哪里重新见到了阳光？",
   heading: "地下也能存水",
@@ -1227,7 +1227,7 @@ window.CARDS = [
   topic: "河流与地貌", sources: [
     ["麻省理工学院 · 河曲","https://web.mit.edu/oeit/pgt/index-part%3D1.3.0.5%26img%3D0.html"]
   ],
-  title: "河流拐弯，沙滩长在哪边？", keywords: "山间 mountain 河曲 河湾 侵蚀 沉积 沙洲",
+  title: "河流拐弯，\u200b沙滩\u200b长在哪边？", keywords: "山间 mountain 河曲 河湾 侵蚀 沉积 沙洲",
   related: ["pebbles","runoff"],
   prompt: "看左边的河湾。虚线是原来的河岸，弯道哪一边露出了新沙滩？",
   heading: "水流搬走沙，也会留下沙",
@@ -1252,7 +1252,7 @@ window.CARDS = [
     ["《PLOS ONE》· 河中石块如何变圆","https://pmc.ncbi.nlm.nih.gov/articles/PMC3922984/"],
     ["南卡罗来纳州地质调查局 · 风化与侵蚀","https://www.dnr.sc.gov/geology/pdfs/education/Weathering%20and%20Erosion.pdf#page=11"]
   ],
-  title: "溪里的石头怎么变圆了？", keywords: "山间 mountain 卵石 磨蚀 搬运 河床",
+  title: "溪里的石头\u200b怎么变圆了？", keywords: "山间 mountain 卵石 磨蚀 搬运 河床",
   related: ["meander","waterfall"],
   prompt: "追着有浅色条纹的石头看。每次撞到河床，哪里最先磨掉？",
   heading: "棱角先磨掉",
@@ -1281,7 +1281,7 @@ window.CARDS = [
   topic: "运动与能量", sources: [
     ["麻省理工学院 · 经典力学 14A，瀑布中的能量变化","https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit8_01scs22_chapter14a.pdf#page=15"]
   ],
-  title: "瀑布里的水越落越快吗？", keywords: "山间 mountain 瀑布 自由落体 重力势能 动能",
+  title: "瀑布里的水\u200b越落越快吗？", keywords: "山间 mountain 瀑布 自由落体 重力势能 动能",
   related: ["pendulum","pebbles"],
   prompt: "红点代表一滴水。每隔相同时间记下它的高度，下面的点挨得更近吗？",
   heading: "同样的时间，落得更远",
@@ -1306,7 +1306,7 @@ window.CARDS = [
 },
 {
   id: "water-angle", subject: "化学", topic: "分子结构", form: "diagram", model: true, accent: "#97532f",
-  title: "水分子像一条直线吗？",
+  title: "水分子\u200b像一条\u200b直线吗？",
   keywords: "水分子 H₂O 键角",
   related: ["co2","ammonia"],
   sources: [["Chemistry 2e §7.6 · 分子结构","https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity"]],
@@ -1322,7 +1322,7 @@ window.CARDS = [
 },
 {
   id: "co2", subject: "化学", topic: "分子结构", form: "diagram", model: true, accent: "#97532f",
-  title: "汽水泡里的分子是弯的吗？",
+  title: "汽水泡里的\u200b分子\u200b是弯的吗？",
   keywords: "二氧化碳 CO₂ 直线形",
   related: ["water-angle","carbon"],
   sources: [["Chemistry 2e §7.6 · 分子结构","https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity"]],
@@ -1338,7 +1338,7 @@ window.CARDS = [
 },
 {
   id: "ammonia", subject: "化学", topic: "分子结构", form: "diagram", model: true, accent: "#97532f",
-  title: "氨分子能平贴在纸上吗？",
+  title: "氨分子\u200b能平贴在\u200b纸上吗？",
   keywords: "氨气 NH₃ 三角锥",
   related: ["methane","water-angle"],
   sources: [["Chemistry 2e §7.6 · 分子结构","https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity"]],
@@ -1354,7 +1354,7 @@ window.CARDS = [
 },
 {
   id: "salt", subject: "化学", topic: "晶体结构", form: "diagram", model: true, accent: "#97532f",
-  title: "一粒盐里，谁挨着谁？",
+  title: "一粒盐里，\u200b谁挨着谁？",
   keywords: "食盐 氯化钠 离子 晶格 NaCl",
   related: ["diamond","cube-net"],
   sources: [["Chemistry 2e §7.1 · 离子键","https://openstax.org/books/chemistry-2e/pages/7-1-ionic-bonding"],["Chemistry 2e §10.6 · 晶格","https://openstax.org/books/chemistry-2e/pages/10-6-lattice-structures-in-crystalline-solids"]],
@@ -1370,7 +1370,7 @@ window.CARDS = [
 },
 {
   id: "diamond", subject: "化学", topic: "晶体结构", form: "diagram", model: true, accent: "#97532f",
-  title: "钻石里的碳怎样牵手？",
+  title: "钻石里的碳\u200b怎样牵手？",
   keywords: "金刚石 钻石 碳 四面体",
   related: ["methane","salt"],
   sources: [["Chemistry 2e §18.4 · 金刚石的结构","https://openstax.org/books/chemistry-2e/pages/18-4-structure-and-general-properties-of-the-nonmetals"]],
@@ -1386,7 +1386,7 @@ window.CARDS = [
 },
 {
   id: "dna", subject: "生物", topic: "遗传", form: "diagram", model: true, accent: "#4a7c59",
-  title: "DNA 像一架怎样的梯子？",
+  title: "DNA 像一架\u200b怎样的梯子？",
   keywords: "DNA 脱氧核糖核酸 碱基 双螺旋",
   related: ["cell-size","germination"],
   sources: [["美国国家人类基因组研究所 · 双螺旋","https://www.genome.gov/genetics-glossary/Double-Helix"]],
@@ -1402,7 +1402,7 @@ window.CARDS = [
 },
 {
   id: "germination", subject: "生物", topic: "植物生长", form: "diagram", model: true, accent: "#4a7c59",
-  title: "豆子先长根还是先长叶？",
+  title: "豆子\u200b先长根\u200b还是\u200b先长叶？",
   keywords: "种子 萌发 胚根 发芽",
   related: ["xylem","wilt"],
   sources: [["佛罗里达大学 · 胚根萌发","https://propg.ifas.ufl.edu/04-seeds/03-germination/10-seedsgermination-radicle.html"]],
@@ -1418,12 +1418,12 @@ window.CARDS = [
 },
 {
   id: "lunar-eclipse", subject: "地理", topic: "日月运动", form: "diagram", model: true, accent: "#24665f",
-  title: "月亮为什么会变成暗红色？",
+  title: "月亮\u200b为什么会\u200b变成\u200b暗红色？",
   keywords: "月食 月全食 本影 红月亮",
   related: ["moon","earth"],
   sources: [["NASA · 月食和日食","https://science.nasa.gov/moon/eclipses/"]],
   scene: ["explore",1,"山头升起了一轮暗红的满月。"],
-  prompt: "左边是太阳，中间是地球。看月亮钻进谁的影子时，颜色变暗了。",
+  prompt: "左边是太阳。看月亮钻进谁的影子。",
   heading: "月亮走进地球的影子",
   essence: "月全食时，地球挡住直射的阳光。穿过地球大气的红橙光仍能照到月亮。",
   explain: "阳光穿过地球大气时，蓝光更容易被散射，一部分红橙光发生折射，进入地球的影子。月球轨道有点倾斜，满月时常从影子上方或下方经过。紫色表示本影，大小和距离未按比例绘制。",
@@ -1434,7 +1434,7 @@ window.CARDS = [
 },
 {
   id: "lever", subject: "物理", topic: "简单机械", form: "diagram", model: true, accent: "#3a6ea5",
-  title: "一块砝码怎样跟两块打平？",
+  title: "一块砝码\u200b怎样\u200b跟两块\u200b打平？",
   keywords: "杠杆 力臂 平衡 跷跷板",
   related: ["pulley","pendulum"],
   sources: [["College Physics 第 9 章 · 力矩和平衡","https://openstax.org/books/college-physics/pages/9-section-summary"]],
@@ -1450,12 +1450,12 @@ window.CARDS = [
 },
 {
   id: "pulley", subject: "物理", topic: "简单机械", form: "diagram", model: true, accent: "#3a6ea5",
-  title: "往下拉，箱子为什么往上走？",
+  title: "往下拉，\u200b箱子\u200b为什么\u200b往上走？",
   keywords: "定滑轮 方向 拉力 绳子",
   related: ["lever","waterfall"],
   sources: [["College Physics §9.5 · 简单机械","https://openstax.org/books/college-physics/pages/9-5-simple-machines"]],
   scene: ["explore",3,"木箱挂在绕过轮子的绳子上。"],
-  prompt: "看右边的红球往下走。左边的木箱和中间的轮轴，谁跟着动了？",
+  prompt: "右边的红球往下走。木箱和滑轮，谁升高了？",
   heading: "绳子绕了个弯",
   essence: "定滑轮的轴固定不动。拉下一头，另一头就带着箱子升起来。",
   explain: "绳子绕过轮子，两边共用同一根绳。绳子绷紧且不伸长时，右边多出多少，左边就缩短多少。忽略摩擦和绳重，匀速提起箱子需要的拉力等于箱子的重量。定滑轮能改变用力方向。",
@@ -1466,7 +1466,7 @@ window.CARDS = [
 },
 {
   id: "cube-net", subject: "数学", topic: "立体几何", form: "diagram", model: true, accent: "#b8860b",
-  title: "纸盒折起来，星星在哪一面？",
+  title: "纸盒\u200b折起来，\u200b星星在\u200b哪一面？",
   keywords: "正方体 展开图 折纸 相对的面",
   related: ["platonic-solids","cylinder"],
   sources: [["Maths Is Fun · 正方体的六个面","https://www.mathsisfun.com/definitions/cube.html"],["Maths Is Fun · 哪些展开图能折成正方体？","https://www.mathsisfun.com/puzzles/cube-nets-solution.html"]],
@@ -1482,7 +1482,7 @@ window.CARDS = [
 },
 {
   id: "equal-parts", subject: "数学", topic: "分数", form: "diagram", model: true, accent: "#b8860b",
-  title: "两块比萨一定比一块多吗？",
+  title: "两块比萨\u200b一定\u200b比一块\u200b多吗？",
   keywords: "等值分数 通分 约分 披萨 平均分",
   related: ["triangle-sum","golden-ratio"],
   sources: [["《Prealgebra》4.1　用图形理解分数","https://openstax.org/books/prealgebra/pages/4-1-visualize-fractions"]],
@@ -1498,7 +1498,7 @@ window.CARDS = [
 },
 {
   id: "triangle-sum", subject: "数学", topic: "平面几何", form: "diagram", model: true, accent: "#b8860b",
-  title: "三角形的三个角能拼成什么？",
+  title: "三角形的\u200b三个角\u200b能拼成什么？",
   keywords: "三角形 内角和 平角 一百八十度",
   related: ["equal-parts","cube-net"],
   sources: [["Maths Is Fun · 三角形内角和的证明","https://www.mathsisfun.com/proof180deg.html"]],
@@ -1514,7 +1514,7 @@ window.CARDS = [
 },
 {
   id: "cylinder", subject: "数学", topic: "立体几何", form: "diagram", model: true, accent: "#b8860b",
-  title: "圆柱长高一倍，体积怎么变？",
+  title: "圆柱\u200b长高一倍，\u200b体积怎么变？",
   keywords: "圆柱 体积 底面积 高 圆片",
   related: ["cube-net","stack"],
   sources: [["Maths Is Fun · 圆柱的体积","https://www.mathsisfun.com/geometry/cylinder.html"]],
@@ -1530,7 +1530,7 @@ window.CARDS = [
 },
 {
   id: "stack", subject: "计算机", topic: "数据结构", form: "diagram", model: true, accent: "#2a7f7f",
-  title: "最后放的盘子，为什么最先拿？",
+  title: "最后放的\u200b盘子，\u200b为什么\u200b最先拿？",
   keywords: "栈 入栈 出栈 后进先出 LIFO",
   related: ["queue","recursion"],
   sources: [["美国国家标准与技术研究院《算法与数据结构词典》· 栈","https://xlinux.nist.gov/dads/HTML/stack.html"]],
@@ -1546,7 +1546,7 @@ window.CARDS = [
 },
 {
   id: "queue", subject: "计算机", topic: "数据结构", form: "diagram", model: true, accent: "#2a7f7f",
-  title: "排队买冰淇淋，电脑也会这样排吗？",
+  title: "排队\u200b买冰淇淋，\u200b电脑也会\u200b这样排吗？",
   keywords: "队列 先进先出 FIFO 入队 出队",
   related: ["stack","bubble-sort"],
   sources: [["美国国家标准与技术研究院《算法与数据结构词典》· 队列","https://xlinux.nist.gov/dads/HTML/queue.html"]],
@@ -1562,7 +1562,7 @@ window.CARDS = [
 },
 {
   id: "bubble-sort", subject: "计算机", topic: "算法", form: "diagram", model: true, accent: "#2a7f7f",
-  title: "只跟邻居比，能找出最高的积木吗？",
+  title: "只跟邻居比，\u200b能找出\u200b最高的\u200b积木吗？",
   keywords: "冒泡排序 比较 交换 相邻",
   related: ["binary-search","queue"],
   sources: [["美国国家标准与技术研究院《算法与数据结构词典》· 冒泡排序","https://xlinux.nist.gov/dads/HTML/bubblesort.html"]],
@@ -1578,7 +1578,7 @@ window.CARDS = [
 },
 {
   id: "binary-search", subject: "计算机", topic: "算法", form: "diagram", model: true, accent: "#2a7f7f",
-  title: "找 12 号书，为什么从中间找？",
+  title: "找 12 号书，\u200b为什么\u200b从中间找？",
   keywords: "二分查找 折半查找 有序 中间",
   related: ["bubble-sort","binary"],
   sources: [["美国国家标准与技术研究院《算法与数据结构词典》· 二分查找","https://xlinux.nist.gov/dads/HTML/binarySearch.html"]],
@@ -1594,7 +1594,7 @@ window.CARDS = [
 },
 {
   id: "arch", subject: "历史", topic: "古代建筑", form: "diagram", model: true, accent: "#a0522d",
-  title: "石拱中间的木架能拆吗？",
+  title: "石拱\u200b中间的\u200b木架\u200b能拆吗？",
   keywords: "古罗马 拱券 拱心石 木架",
   related: ["aqueduct","dome"],
   sources: [["亚利桑那州立大学 · 拱心石","https://askabiologist.asu.edu/what-keystone"],["伊利诺伊大学 · 拱的支撑与推力","https://iopn.library.illinois.edu/pressbooks/designbuiltenvironment/back-matter/glossary/"]],
@@ -1610,7 +1610,7 @@ window.CARDS = [
 },
 {
   id: "aqueduct", subject: "历史", topic: "古代建筑", form: "diagram", model: true, accent: "#a0522d",
-  title: "桥上为什么还要走水？",
+  title: "桥上\u200b为什么\u200b还要走水？",
   keywords: "古罗马 输水道 加尔水道桥 尼姆 重力",
   related: ["arch","column"],
   sources: [["加尔水道桥管理机构 · 桥顶的水渠","https://pontdugard.fr/sites/default/files/2021-07/plan_du_site_2019_1.pdf#page=2"]],
@@ -1626,7 +1626,7 @@ window.CARDS = [
 },
 {
   id: "dome", subject: "历史", topic: "古代建筑", form: "diagram", model: true, accent: "#a0522d",
-  title: "万神殿的屋顶怎么有个洞？",
+  title: "万神殿的\u200b屋顶\u200b怎么有个洞？",
   keywords: "古罗马 万神殿 穹顶 天窗 采光",
   related: ["arch","shadows"],
   sources: [["罗马万神殿 · 穹顶圆孔与日光","https://www.pantheonroma.com/en/pantheon-with-official-audio-guide/"]],
@@ -1642,7 +1642,7 @@ window.CARDS = [
 },
 {
   id: "column", subject: "历史", topic: "古代建筑", form: "diagram", model: true, accent: "#a0522d",
-  title: "神庙的柱子是一整块石头吗？",
+  title: "神庙的柱子\u200b是一整块\u200b石头吗？",
   keywords: "希腊 帕特农神庙 多立克 柱鼓 石柱",
   related: ["arch","aqueduct"],
   sources: [["哥伦比亚大学 · 帕特农神庙建筑图解","https://projects.mcah.columbia.edu/arthumanities/pdfs/arthum_parthenon_diagram.pdf#page=1"]],
@@ -1658,7 +1658,7 @@ window.CARDS = [
 },
 {
   id: "beacon", subject: "历史", topic: "科技史", form: "diagram", model: true, accent: "#a0522d",
-  title: "烽火台为什么常建在高处？",
+  title: "烽火台\u200b为什么\u200b常建在高处？",
   keywords: "明代 烽燧 长城 烽火台 通信 狼烟",
   related: ["movable-type","tower"],
   sources: [["靖远县人民政府 · 靖远境内的长城及烽燧","https://www.jingyuan.gov.cn/zjjy/rwjy/wwgj/art/2023/art_324c846b6df64e20a567371dcd8c8d44.html"]],
@@ -1674,7 +1674,7 @@ window.CARDS = [
 },
 {
   id: "geese", subject: "文学", topic: "诗歌鉴赏", form: "diagram", model: true, accent: "#8e44ad",
-  title: "白鹅游水，为什么用两个动词？",
+  title: "白鹅游水，\u200b为什么用\u200b两个动词？",
   keywords: "骆宾王 咏鹅 动词 红掌拨清波 白毛浮绿水",
   related: ["lotus","duizhang"],
   sources: [["骆宾王《咏鹅》","https://zh.wikisource.org/zh-hans/詠鵝"]],
@@ -1690,7 +1690,7 @@ window.CARDS = [
 },
 {
   id: "snow", subject: "文学", topic: "诗歌鉴赏", form: "diagram", model: true, accent: "#8e44ad",
-  title: "《江雪》里，哪里最显得静？",
+  title: "《江雪》里，\u200b哪里\u200b最显得静？",
   keywords: "柳宗元 江雪 千山鸟飞绝 万径人踪灭 孤舟 对比",
   related: ["tower","negative-space"],
   sources: [["柳宗元《江雪》","https://zh.wikisource.org/zh-hans/江雪"]],
@@ -1706,7 +1706,7 @@ window.CARDS = [
 },
 {
   id: "tower", subject: "文学", topic: "诗歌鉴赏", form: "diagram", model: true, accent: "#8e44ad",
-  title: "「更上一层楼」想看什么？",
+  title: "「更上一层楼」\u200b想看什么？",
   keywords: "王之涣 登鹳雀楼 欲穷千里目 更上一层楼 黄河",
   related: ["snow","beacon"],
   sources: [["《全唐诗》卷二百五十三 · 登鹳雀楼","https://zh.wikisource.org/zh-hans/登鸛雀樓_(王之渙)"]],
@@ -1722,7 +1722,7 @@ window.CARDS = [
 },
 {
   id: "lotus", subject: "文学", topic: "诗歌鉴赏", form: "diagram", model: true, accent: "#8e44ad",
-  title: "蜻蜓为什么来得这么巧？",
+  title: "蜻蜓\u200b为什么\u200b来得这么巧？",
   keywords: "杨万里 小池 小荷才露尖尖角 早有蜻蜓立上头",
   related: ["geese","dragonfly"],
   sources: [["杨万里《小池》","https://zh.wikisource.org/zh-hans/小池"]],
@@ -1738,7 +1738,7 @@ window.CARDS = [
 },
 {
   id: "proximity", subject: "心理学", topic: "视觉与知觉", form: "diagram", model: true, accent: "#b03a2e",
-  title: "六个苹果，怎么变成三对了？",
+  title: "六个苹果，\u200b怎么变成\u200b三对了？",
   keywords: "接近原则 距离 苹果",
   related: ["similarity","chunking"],
   sources: [["《Psychology 2e》5.6　知觉的格式塔原则","https://openstax.org/books/psychology-2e/pages/5-6-gestalt-principles-of-perception"]],
@@ -1754,7 +1754,7 @@ window.CARDS = [
 },
 {
   id: "similarity", subject: "心理学", topic: "视觉与知觉", form: "diagram", model: true, accent: "#b03a2e",
-  title: "花没挪地方，怎么排成竖列了？",
+  title: "花没挪地方，\u200b怎么排成\u200b竖列了？",
   keywords: "相似原则 颜色 郁金香",
   related: ["proximity","complementary"],
   sources: [["《Psychology 2e》5.6　知觉的格式塔原则","https://openstax.org/books/psychology-2e/pages/5-6-gestalt-principles-of-perception"]],
@@ -1770,7 +1770,7 @@ window.CARDS = [
 },
 {
   id: "closure", subject: "心理学", topic: "视觉与知觉", form: "diagram", model: true, accent: "#b03a2e",
-  title: "缺了几块，为什么还像个圆？",
+  title: "缺了几块，\u200b为什么\u200b还像个圆？",
   keywords: "闭合原则 视觉补全 圆 贝壳",
   related: ["continuity","negative-space"],
   sources: [["《Psychology 2e》5.6　知觉的格式塔原则","https://openstax.org/books/psychology-2e/pages/5-6-gestalt-principles-of-perception"]],
@@ -1786,7 +1786,7 @@ window.CARDS = [
 },
 {
   id: "continuity", subject: "心理学", topic: "视觉与知觉", form: "diagram", model: true, accent: "#b03a2e",
-  title: "两条小路交叉，眼睛会怎么走？",
+  title: "两条小路\u200b交叉，\u200b眼睛会\u200b怎么走？",
   keywords: "连续原则 交叉 平滑 小路",
   related: ["closure","perspective"],
   sources: [["《Psychology 2e》5.6　知觉的格式塔原则","https://openstax.org/books/psychology-2e/pages/5-6-gestalt-principles-of-perception"]],
@@ -1802,7 +1802,7 @@ window.CARDS = [
 },
 {
   id: "chunking", subject: "心理学", topic: "学习与记忆", form: "diagram", model: true, accent: "#b03a2e",
-  title: "一串数字，怎样读更好记？",
+  title: "一串数字，\u200b怎样读\u200b更好记？",
   keywords: "组块 数字 记忆策略 分组",
   related: ["spacing","proximity"],
   sources: [["《Psychology 2e》8.4　记忆策略","https://openstax.org/books/psychology-2e/pages/8-4-ways-to-enhance-memory"]],
@@ -1818,7 +1818,7 @@ window.CARDS = [
 },
 {
   id: "value", subject: "艺术", topic: "光与空间", form: "diagram", model: true, accent: "#c0392b",
-  title: "画白瓷瓶，为什么要用灰色？",
+  title: "画白瓷瓶，\u200b为什么\u200b要用灰色？",
   keywords: "明暗 素描 明度 体积感 光源",
   related: ["shadows","perspective"],
   sources: [["盖蒂博物馆 · 用明暗表现立体感","https://getty.edu/education/teachers/classroom_resources/tips_tools/downloads/exploring_value.pdf#page=1"]],
@@ -1834,7 +1834,7 @@ window.CARDS = [
 },
 {
   id: "perspective", subject: "艺术", topic: "光与空间", form: "diagram", model: true, accent: "#c0392b",
-  title: "铁轨越往远处越窄吗？",
+  title: "铁轨\u200b越往远处\u200b越窄吗？",
   keywords: "一点透视 平行 消失点 铁轨 近大远小",
   related: ["value","continuity"],
   sources: [["Smarthistory · 画面的空间与透视","https://smarthistory.org/space/"]],
@@ -1850,7 +1850,7 @@ window.CARDS = [
 },
 {
   id: "balance", subject: "艺术", topic: "构图", form: "diagram", model: true, accent: "#c0392b",
-  title: "左右不一样，画面也能稳吗？",
+  title: "左右不一样，\u200b画面\u200b也能稳吗？",
   keywords: "视觉重量 均衡 非对称 静物",
   related: ["negative-space","rhythm"],
   sources: [["盖蒂博物馆 · 设计原理","https://www.getty.edu/education/for_teachers/curricula/landscapes/downloads/worksheet03.pdf#page=1"]],
@@ -1866,7 +1866,7 @@ window.CARDS = [
 },
 {
   id: "rhythm", subject: "艺术", topic: "构图", form: "diagram", model: true, accent: "#c0392b",
-  title: "不出声的画面也有节奏吗？",
+  title: "不出声的\u200b画面\u200b也有节奏吗？",
   keywords: "节奏 重复 拱门 韵律",
   related: ["balance","similarity"],
   sources: [["盖蒂博物馆 · 画面的节奏","https://www.getty.edu/education/teachers/building_lessons/ufa_rhythm_pr2.pdf#page=1"]],

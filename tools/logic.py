@@ -70,7 +70,9 @@ def cube_net():
 
     def update(t):
         a = step(t, .09, .62)
-        whole.location = (-1+a, .24, -.75*a)
+        zoom = step(t, .59, .97)
+        s.camera.data.ortho_scale = 10.8 - 4.3*zoom
+        whole.location = (-1+a, .24*(1-zoom), -.75*a-.45*zoom)
         whole.rotation_euler.z = -.32*step(t, .63, .98)
         left.rotation_euler.y = a*pi/2
         front.rotation_euler.x = -a*pi/2

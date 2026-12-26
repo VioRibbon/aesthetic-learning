@@ -29,6 +29,10 @@ def check_model(page):
     canvas = page.locator(".art canvas")
     page.wait_for_selector(".playback input:enabled")
     assert slider.input_value() == "1000", "减少动态时应先展示折好的纸盒"
+    steps = page.locator(".steps button")
+    steps.nth(1).click()
+    assert canvas.is_visible(), "讲解下方空间足够时应保留纸盒，方便对照"
+    steps.first.click()
     folded = canvas.screenshot()
     button.click()
     page.wait_for_function("""() => {
@@ -49,6 +53,18 @@ def check_model(page):
     target = link.get_attribute("href")[1:]
     link.click()
     page.wait_for_function("id => document.querySelector('#contents')?.value === id", arg=target)
+
+
+def check_title(page):
+    split = page.locator(".lead h2").evaluate(r"""title => {
+      const text = title.firstChild, range = document.createRange();
+      for (const part of text.data.matchAll(/[^\u200b ]+/g)) {
+        range.setStart(text, part.index);
+        range.setEnd(text, part.index + part[0].length);
+        if (new Set([...range.getClientRects()].map(r => r.top)).size > 1) return part[0];
+      }
+    }""")
+    assert not split, f"{page.url.split('#')[-1]} 标题拆开了「{split}」，请按词组换行"
 
 
 def check_animation(page):
@@ -91,6 +107,7 @@ with sync_playwright() as pw:
             page.evaluate("id => location.hash = id", card["id"])
             page.wait_for_function("id => document.querySelector('#contents')?.value === id", arg=card["id"])
             check(page, "观察")
+            check_title(page)
             steps = page.locator(".steps button")
             steps.nth(1).click()
             check(page, "讲解")
