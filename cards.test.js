@@ -10,10 +10,13 @@ require("./en.js");
 test("每个问题都能从目录和「接着问」正确打开", () => {
   const ids = new Set(window.CARDS.map(card => card.id));
   assert.equal(ids.size, window.CARDS.length, "问题编号重复会打开错误的书页，请更换重复的 id");
-  for (const {id, form, svg, related} of window.CARDS) {
+  for (const {id, form, model, svg, related} of window.CARDS) {
     assert.match(id, /^[a-z0-9-]+$/, "请用小写字母、数字和连字符设置书页地址");
     assert.ok(["diagram", "interactive-2d", "scene-3d"].includes(form), `${id} 请使用已注册的书页形式`);
-    if (form === "diagram") {
+    if (model) {
+      assert.equal(form, "diagram");
+      assert.ok(existsSync(`${__dirname}/art/${id}.webp`), `${id} 请补齐 Blender 动画图集`);
+    } else if (form === "diagram") {
       assert.match(svg, /<svg\b/, `${id} 请补上图解`);
       assert.doesNotMatch(svg, /<g\s[^>]*\sd=|<g d=/, `${id} 的线条无法显示，请把路径 d 写在 path 元素上`);
     }

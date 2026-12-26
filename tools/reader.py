@@ -22,6 +22,35 @@ def check(page, stage):
     assert fits, f"{page.url.split('#')[-1]} {page.viewport_size} {stage} 版面异常，请检查插画与读数、平放书页的倾角和翻页栏间距"
 
 
+def check_model(page):
+    page.goto(home + "#cube-net")
+    slider = page.locator(".playback input")
+    button = page.locator(".playback button")
+    canvas = page.locator(".art canvas")
+    page.wait_for_selector(".playback input:enabled")
+    assert slider.input_value() == "1000", "减少动态时应先展示折好的纸盒"
+    folded = canvas.screenshot()
+    button.click()
+    page.wait_for_function("""() => {
+      const progress = document.querySelector('.playback input').valueAsNumber;
+      return progress > 150 && progress < 500;
+    }""")
+    button.click()
+    paused = canvas.screenshot()
+    assert paused != folded and canvas.screenshot() == paused, "手动重播后应能暂停在折叠途中"
+    slider.fill("0")
+    flat = canvas.screenshot()
+    slider.drag_to(slider, source_position={"x": 8, "y": 8})
+    assert 480 <= int(slider.input_value()) <= 520, "拖到中点时进度应接近一半"
+    assert len({flat, canvas.screenshot(), folded}) == 3, "拖动进度条应看到展开、折叠中和合上的三种画面"
+    slider.fill("1000")
+    assert canvas.screenshot() == folded and page.url.endswith("#cube-net"), "拖回末尾应恢复同一画面，不应翻页"
+    link = page.locator(".turn a").last
+    target = link.get_attribute("href")[1:]
+    link.click()
+    page.wait_for_function("id => document.querySelector('#contents')?.value === id", arg=target)
+
+
 def check_animation(page):
     page.emulate_media(reduced_motion="no-preference")
     page.goto(home)
@@ -70,6 +99,7 @@ with sync_playwright() as pw:
             check(page, "答错提示")
             page.locator(".show-answer").click()
             check(page, "查看答案")
+        check_model(page)
         check_animation(page)
         page.close()
     browser.close()

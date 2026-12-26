@@ -115,16 +115,25 @@
     for (const name of names) menu.add(new Option(name));
   }
 
-  function playDiagram(art) {
+  function playDiagram(art, sheet) {
     const svg = art.querySelector("svg");
+    const ctx = art.querySelector("canvas")?.getContext("2d");
     art.insertAdjacentHTML("beforeend", '<div class="playback"><button>▶ 播放' + translation("Play") + '</button>' +
       '<input type="range" aria-label="动画进度 Animation" min="0" max="1000" value="0"></div>');
-    let tracks = svg.getAnimations({subtree:true});
-    const duration = Math.max(...tracks.map(a => a.effect.getComputedTiming().endTime));
+    let tracks = svg?.getAnimations({subtree:true}) || [];
+    const duration = sheet ? 3200 : Math.max(...tracks.map(a => a.effect.getComputedTiming().endTime));
     const button = art.querySelector("button"), slider = art.querySelector("input");
-    let frame, time = 0;
+    let frame, time = 0, painted;
     function seek(ms) {
       time = ms;
+      if (sheet) {
+        const i = Math.round(ms / duration * 47);
+        if (i !== painted) {
+          ctx.clearRect(0, 0, 640, 400);
+          ctx.drawImage(sheet, i % 6 * 640, Math.floor(i / 6) * 400, 640, 400, 0, 0, 640, 400);
+          painted = i;
+        }
+      }
       for (const a of tracks) a.currentTime = ms;
       slider.value = Math.round(ms / duration * 1000);
       slider.style.setProperty("--progress", slider.value / 10 + "%");
@@ -132,7 +141,8 @@
     function pause() {
       cancelAnimationFrame(frame);
       frame = 0;
-      button.innerHTML = time === duration ? "↻ 重播" + translation("Replay") : "▶ 继续" + translation("Play");
+      button.innerHTML = time === duration ? "↻ 重播" + translation("Replay")
+        : (time ? "▶ 继续" : "▶ 播放") + translation("Play");
     }
     function play(ms) {
       cancelAnimationFrame(frame);
@@ -140,7 +150,7 @@
       const start = performance.now() - ms;
       function tick(now) {
         if (!art.isConnected) return;
-        seek(Math.min(duration, now - start));
+        seek(Math.max(0, Math.min(duration, now - start)));
         if (time < duration) frame = requestAnimationFrame(tick);
         else pause();
       }
@@ -151,10 +161,22 @@
       seek(duration * slider.valueAsNumber / 1000);
       pause();
     };
-    const replay = () => play(0);
+    const replay = () => { if (!button.disabled) play(0); };
+    let unfolded = false;
+    if (sheet) {
+      slider.disabled = button.disabled = true;
+      sheet.onload = () => {
+        slider.disabled = button.disabled = false;
+        seek(reducedMotion.matches ? duration : 0);
+        if (reducedMotion.matches) pause();
+        else if (unfolded) replay();
+      };
+      if (reducedMotion.matches) return;
+    }
     art.onanimationend = e => {
       if (e.animationName !== "unfold") return;
-      tracks = svg.getAnimations({subtree:true});
+      unfolded = true;
+      if (svg) tracks = svg.getAnimations({subtree:true});
       if (!time && !frame) replay();
       else seek(time);
     };
@@ -163,6 +185,12 @@
 
   const forms = {
     diagram(art, card) {
+      if (card.model) {
+        art.innerHTML = '<canvas width="640" height="400" role="img" aria-label="' + esc(card.title) + '"></canvas>';
+        const sheet = new Image();
+        sheet.src = "art/" + card.id + ".webp";
+        return playDiagram(art, sheet);
+      }
       art.innerHTML = card.svg;
       if (!reducedMotion.matches) return playDiagram(art);
     },
@@ -879,9 +907,10 @@
     return '<p class="tag">' + esc(card.subject) + " · " + esc(card.topic) + "</p>";
   }
 
-  function illustration({scene: [sheet, tile, caption]}, decorative = false) {
-    const square = walks.get(sheet);
-    const row = square && decorative ? square.crop[tile] : Math.floor(tile / 3) * 100;
+  function illustration({scene: [sheet, tile, caption], model}, decorative = false) {
+    const walk = walks.get(sheet);
+    const square = walk || model;
+    const row = square && decorative ? walk?.crop[tile] ?? (tile < 3 ? 10 : 90) : Math.floor(tile / 3) * 100;
     const position = (tile % 3) * 50 + "% " + row + "%";
     const alt = decorative ? "" : `role="img" aria-label="${esc(caption)}"`;
     return `<span class="scene${square ? " square" : ""}" ${alt} style="--scene:url(art/${sheet}.webp) ${position}"></span>`;
@@ -1031,7 +1060,7 @@
         answer.insertAdjacentHTML("afterbegin", `<svg class="plate" aria-hidden="true" viewBox="204 50 80 80">${pore.outerHTML}</svg>`);
       }
       if (!reducedMotion.matches) {
-        if (replay) whenVisible(view.querySelector(".art svg"), replay);
+        if (replay) whenVisible(view.querySelector(".art svg, .art canvas"), replay);
         answer.animate([{opacity:0, transform:"translateY(-5px)"}, {opacity:1, transform:"none"}], 230);
         selected.querySelector("b").animate({transform:["scale(.75)", "scale(1.15)", "scale(1)"]}, 260);
       }

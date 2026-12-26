@@ -10,27 +10,30 @@
 
 ## 按学科学习
 
-现有 48 个问题，分属 10 个学科、30 个专题。首页优先展示生物、地理和物理。选「科学」可集中浏览下表五个学科的 40 个问题。
+现有 84 个问题，分属 10 个学科、40 个专题。首页优先展示生物、地理和物理。选「科学」可集中浏览下表前五个学科的 54 个问题。
 
 在「全部」或「科学」下展开「全部专题」，还可以跨学科连读。选「池塘六问」看蝌蚪长腿、蜻蜓展翅、金鱼呼吸、水黾站立、波纹和倒影。选「山间六问」看蒸发、下渗、山泉、河湾、卵石和瀑布。选「海边六问」看猫眼、海豚换气、海陆风、潮汐、影长和雷声。
 
-图解下方可暂停、拖动进度或重播。试着把蝌蚪停在前腿刚露出的时候，仔细看看尾巴。滑杆实验旁的 ↻ 会按当前参数重演实验。
+图解下方可暂停、拖动进度或重播。试试在 `#cube-net` 把纸盒停在合上前，猜猜星星会落在哪一面。再打开 `#arch`，倒着拖进度条，看看木架和拱心石谁先动。滑杆实验旁的 ↻ 会按当前参数重演实验。
 
-| 学科 | 专题 | 从哪里读起 |
+| 学科与题数 | 专题 | 从哪里读起 |
 |---|---|---|
-| 生物 | 植物形态、光合作用、植物水分、细胞结构、生态系统、动物的身体、动物的成长 | [Biology 2e §30.4](https://openstax.org/books/biology-2e/pages/30-4-leaves) · 先辨认茎上的节，再看叶片的排列 |
-| 地理 | 地球运动、日月运动、天气与水循环、海洋与海岸、河流与地貌 | [Astronomy 2e §4.2](https://openstax.org/books/astronomy-2e/pages/4-2-the-seasons) · 比较同一天不同纬度的昼长 |
-| 物理 | 几何光学、机械振动、光与颜色、物质与密度、声波、水面与波、运动与能量 | University Physics [第 3 卷 §1.5](https://openstax.org/books/university-physics-volume-3/pages/1-5-dispersion) 和 [第 1 卷 §15.4](https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums) |
-| 化学 | 分子结构 | [Organic Chemistry §1.6](https://openstax.org/books/organic-chemistry/pages/1-6-sp3-hybrid-orbitals-and-the-structure-of-methane) · 对照甲烷结构式与空间模型 |
-| 数学 | 数列与比例、立体几何 | [Contemporary Mathematics §13.1](https://openstax.org/books/contemporary-mathematics/pages/13-1-math-and-art) 和 [Discrete Mathematics §4.3](https://discrete.openmathbooks.org/preview/sec_planar.html) |
-
-其余学科有文学、历史、艺术、计算机和心理学。例如，读活字印刷术时可以打开沈括《梦溪笔谈》卷十八，核对制字、排版和拆版的描述。
+| 生物 15 | 植物形态、光合作用、植物水分、细胞结构、生态系统、动物的身体、动物的成长、遗传、植物生长 | [Biology 2e §30.4](https://openstax.org/books/biology-2e/pages/30-4-leaves) · 先辨认茎上的节，再看叶片的排列 |
+| 地理 13 | 地球运动、日月运动、天气与水循环、海洋与海岸、河流与地貌 | [Astronomy 2e §4.2](https://openstax.org/books/astronomy-2e/pages/4-2-the-seasons) · 比较同一天不同纬度的昼长 |
+| 物理 14 | 几何光学、机械振动、光与颜色、物质与密度、声波、水面与波、运动与能量、简单机械 | University Physics [第 3 卷 §1.5](https://openstax.org/books/university-physics-volume-3/pages/1-5-dispersion) 和 [第 1 卷 §15.4](https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums) |
+| 化学 6 | 分子结构、晶体结构 | [Organic Chemistry §1.6](https://openstax.org/books/organic-chemistry/pages/1-6-sp3-hybrid-orbitals-and-the-structure-of-methane) · 对照甲烷结构式与空间模型 |
+| 数学 6 | 数列与比例、立体几何、分数、平面几何 | [Contemporary Mathematics §13.1](https://openstax.org/books/contemporary-mathematics/pages/13-1-math-and-art) 和 [Discrete Mathematics §4.3](https://discrete.openmathbooks.org/preview/sec_planar.html) |
+| 文学 6 | 诗歌格律、诗歌鉴赏 | 读《咏鹅》，对照白鹅的身体和脚掌，分辨「浮」和「拨」 |
+| 历史 6 | 科技史、古代建筑 | 跟着水流，找出加尔水道桥上送水的那一层 |
+| 艺术 6 | 色彩、构图、光与空间 | 看平行的钢轨在远处怎样靠拢 |
+| 计算机 6 | 数据表示、算法、数据结构 | 比较叠盘子和排队买冰淇淋，看看谁先出栈、谁先出队 |
+| 心理学 6 | 学习与记忆、视觉与知觉 | 看六个苹果挪动，找出它们最像三对的那一刻 |
 
 ## 如何选择卡片形式
 
 | 要理解的关系 | 形式 | 例子 |
 |---|---|---|
-| 固定结构或对照 | 动画图解 `diagram` | 二进制位值 |
+| 结构变化或对照 | 动画图解 `diagram` | 二进制位值、种子萌发、纸盒折叠 |
 | 参数关系 | 二维滑杆 `interactive-2d` | 单摆、光的色散、叶序、细胞大小、影长、雷声做定值对照，月相对照轨道位置与所见亮面 |
 | 空间结构 | 可拖动的三维模型 `scene-3d` | 分子的形状、地球自转与昼夜、正多面体 |
 | 顺序或因果 | 时间线（规划中） | 历史事件的先后与联系 |
@@ -44,7 +47,7 @@
 
 ## 运行
 
-零构建，无需安装依赖。仅在打开三维卡片时通过 import map 从 CDN 加载 Three.js，需要联网并启用 WebGL 2。
+零构建，无需安装依赖。Blender 渲染的动画随书页从本地加载。只有打开可拖动的三维卡片时才通过 import map 从 CDN 加载 Three.js，需要联网并启用 WebGL 2。
 
 ```bash
 # 直接打开
@@ -88,7 +91,9 @@ python3 -m http.server 8000
 }
 ```
 
-情境插画放在 `art/` 下，每张情境图集排三列两行，每格按 4∶3 展示，海边、池塘和山间图集保留方形原画并按场景取景，从左到右、从上到下编号 0 到 5。运行 `node --test` 检查配图是否缺失或重复，以及中英文字段、观察提示、短解释长度和练习配置。安装 Playwright 和 Chromium 后可运行 `python tools/reader.py`，检查手机和电脑上观察、讲解和答题是否超出书页。
+情境插画放在 `art/` 下。每张图集排三列两行，从左到右、从上到下编号 0 到 5。目录统一取景为 4∶3。海边、池塘、山间和 Blender 动画书页的插画在正文保留方形原画。
+
+运行 `node --test` 检查配图是否缺失或重复，以及中英文字段、观察提示、短解释长度和练习配置。安装 Playwright 和 Chromium 后可运行 `python tools/reader.py`，检查手机和电脑上观察、讲解和答题是否超出书页。
 
 - 二维卡在 `app.js` 的 `experiments` 中按卡片 id 登记参照值、滑杆和绘图函数，三维卡在 `showModel` 中按 id 创建模型
 - 同一张卡切换观察对象时，问题、图示和讲解要一起切换。
@@ -105,6 +110,19 @@ python3 -m http.server 8000
 - [ ] 复习到期提醒（可选、本地通知）
 - [ ] 打印版式：A6 卡片 PDF，一页四卡
 - [ ] 社区投稿模板与 SVG 尺寸自动校验
+
+## 重制动画与素材来源
+
+36 个问题采用 Blender 逐帧渲染的动画图解。卡片设为 `form: "diagram", model: true`，省略 `svg`。播放器从 `art/<id>.webp` 读取 6 列 × 8 行的透明图集，每帧 640 × 400 像素，共 48 帧。拖动进度条可前后查看，不能自由旋转视角。
+
+仅重制时需要 Blender 5.3 和 FFmpeg。在空目录运行以下示例，将 `/path/to/tools` 换成仓库的 `tools` 路径。分组名对应 `science`、`logic`、`culture`、`mind` 四个脚本。把 `final` 改成 `preview` 可先在 `previews/` 查看首、中、末帧。
+
+```bash
+blender -b --factory-startup --python-exit-code 1 -P /path/to/tools/studio.py -- science final lever
+ffmpeg -i models/lever/%04d.png -vf tile=6x8 -frames:v 1 -c:v libwebp -quality 86 -compression_level 4 lever.webp
+```
+
+确认动作和画面无误后，用生成的 `lever.webp` 替换 `art/lever.webp`。
 
 向日葵由 Blender 建模并逐帧渲染。左右两盆共用 `art/lift.webp` 的起始帧，右盆浇水后按顺序播放 8 × 8 格透明图集，时间经过压缩。
 
