@@ -388,6 +388,9 @@ window.CARDS = [
       ${[-1,1].map(side=>`<g transform="scale(${side} 1)"><path class="${i ? "closing" : ""}" fill="url(#guard)" stroke="#3f692a" d="M0-51C-74-57-74 57 0 51Q0 41 ${i ? -3 : -9} 25Q${i ? -6 : -23} 0 ${i ? -3 : -9} -25Q0-41 0-51Z"/><use href="#plastids" x="-9"/></g>`).join("")}
       <g class="exchange"><path stroke="#ffcb97" d="M-5-18V15l-4-7m4 7 4-7"/><path stroke="#9cedff" d="M5 18V-15l-4 7m4-7 4 7"/></g>
     </g>`).join("")}
+    <g fill="#af5820">
+      ${[0,1,2,3].map(i=>`<circle class="in-gas" style="--wait:${i*.95}s" cx="79" cy="51" r="2.5"/><circle class="out-gas" style="--wait:${i*.95}s" cx="89" cy="51" r="2.5" fill="#4ccfea"/>`).join("")}
+    </g>
     <text x="50" y="25">CO₂ 入</text><text x="120" y="25">水汽出</text><text x="83" y="174">气孔张开</text><text x="244" y="174">气孔收窄</text>
   </svg>`,
   explain: "在叶片表面，成对的保卫细胞围出一条小缝。保卫细胞吸水膨胀时，小缝通常张开。叶片进行光合作用、外界空气较干时，二氧化碳通过气孔向内扩散，水蒸气则向外扩散。缺水时，许多植物会缩小气孔开度，减慢失水。",
@@ -426,9 +429,11 @@ window.CARDS = [
     <use href="#water-path" stroke="#e4feff" stroke-width="5"/>
     <use href="#water-path" stroke="#146397" stroke-width="3.4"/>
     <use href="#water-path" class="sap-flow" stroke="#a1f6ff"/>
+    ${[0,1,2,3,4,5].map(i=>`<circle class="transpire" cx="${i%2?163:89}" cy="42" r="3" style="--wait:${i*.63}s" fill="#237bac"/>`).join("")}
+    <path class="trace" pathLength="1" style="--wait:1.5s;--duration:2s" d="M33 184H56M43 179l8 5-8 5" stroke="#155485"/>
     <path stroke="#174d7f" d="M116 119l6-10 6 10M89 44Q73 33 82 11l-7 6m7-6 2 9M163 42Q188 33 173 9l-3 10m3-10 9 5"/>
-    <path stroke="#335741" stroke-dasharray="3 4" d="M133 128H221M183 28H221M181 178H221"/>
-    <text x="250" y="33">蒸腾</text><text x="250" y="133">木质部</text><text x="251" y="182">根吸水</text>
+    <path stroke="#335741" stroke-dasharray="3 4" d="M133 113H221M183 28H221M181 178H221"/>
+    <text x="250" y="33">蒸腾</text><text x="250" y="118">木质部</text><text x="251" y="182">根吸水</text>
   </svg>`,
   explain: "水从叶肉细胞湿润的细胞壁表面蒸发，水蒸气经气孔离开叶片。细胞壁细孔里的水面变得更弯，产生拉动水的张力。水分子彼此吸引，使木质部里的水能连成水柱。上端的水被拉走，下方的水跟着补上，根再从土壤中吸水。",
   question: "空气变得更湿，如果温度和气孔开度不变，这股拉力通常怎样变化？",
@@ -562,7 +567,7 @@ window.CARDS = [
     ["NASA · 云是怎样形成的", "https://science.nasa.gov/kids/earth/how-do-clouds-form/"]
   ],
   title: "看不见的水蒸气怎么变成云？", keywords: "云是怎么形成的 水汽 凝结 降水",
-  related: ["rain-shadow", "xylem"],
+  related: ["rain-shadow", "evaporation", "xylem"],
   prompt: "水蒸气看不见，云为什么看得见？顺着上升的箭头，看看水发生了什么变化。",
   essence: "湿空气上升变冷，水蒸气凝成小水滴。小水滴或冰晶散射阳光，云就显出来了。",
   svg: `<svg class="plate" viewBox="0 0 320 200">
@@ -572,12 +577,15 @@ window.CARDS = [
     </defs>
     <path fill="#bad7db" d="M9 162Q44 150 85 162T164 162T245 162T311 162V191H9Z"/>
     <path stroke="#357592" d="M9 162Q44 150 85 162T164 162T245 162T311 162M49 148Q36 126 59 105T80 63l-5 13m5-13 8 10M91 148Q78 126 101 105T122 63l-5 13m5-13 8 10"/>
-    <path fill="url(#cloud)" stroke="#376779" d="M58 63C23 62 33 26 64 32C73 1 117 8 122 31Q160 18 162 48Q162 64 144 63Z"/>
+    <g class="cloud-build"><path fill="url(#cloud)" stroke="#376779" d="M58 63C23 62 33 26 64 32C73 1 117 8 122 31Q160 18 162 48Q162 64 144 63Z"/></g>
+    <g fill="#17799b">
+      ${[0,1,2,3,4].map(i=>`<circle class="lift-air" style="--wait:${.4*i}s" cx="${i%2 ? 91 : 49}" cy="145" r="2.6"/>`).join("")}
+    </g>
     <path stroke="#376779" stroke-dasharray="3 4" d="M143 39L216 57M142 57L203 101"/>
     <circle cx="248" cy="90" r="46" fill="#e0eef0" stroke="#376779"/>
-    <g class="condense" stroke="#36728a" fill="url(#droplet)"><circle cx="232" cy="78" r="13"/><circle cx="268" cy="80" r="9"/><circle cx="251" cy="110" r="16"/></g>
+    <g class="condense" style="--wait:1.55s" stroke="#36728a" fill="url(#droplet)"><circle cx="232" cy="78" r="13"/><circle cx="268" cy="80" r="9"/><circle cx="251" cy="110" r="16"/></g>
     <path stroke="#805636" stroke-width="5" d="M232 78h.1M268 80h.1M251 110h.1"/>
-    <text x="155" y="106">水蒸气</text><text x="155" y="129">上升冷却</text><text x="82" y="183">水面</text><text x="248" y="31">颗粒与水滴</text>
+    <text x="155" y="96">水蒸气</text><text x="155" y="115">上升冷却</text><text x="82" y="183">水面</text><text x="248" y="31">颗粒与水滴</text>
   </svg>`,
   explain: "空气上升时，周围气压降低，空气膨胀并冷却。温度降到一定程度，水蒸气就能在细小颗粒上凝结。大量微小的水滴聚在一起，散射光线，我们就看到了云。很冷的云中还可能有冰晶。",
   question: "晴天看不到云，是因为空气里一点水都没有吗？",
@@ -593,7 +601,7 @@ window.CARDS = [
     ["NASA · 云是怎样形成的", "https://science.nasa.gov/kids/earth/how-do-clouds-form/"]
   ],
   title: "为什么一座山两侧雨量不同？", keywords: "地形雨 迎风坡 背风坡 气候",
-  related: ["clouds", "seasons", "sea-breeze"],
+  related: ["clouds", "runoff", "sea-breeze"],
   prompt: "风把湿空气从山的一边送到另一边。假如你住在山脚，哪一边更常需要带伞？",
   essence: "湿空气爬坡时变冷，容易下雨。翻过山后，空气下沉变暖，云就难形成了。",
   svg: `<svg class="plate" viewBox="0 0 320 200">
@@ -606,10 +614,15 @@ window.CARDS = [
     <path fill="#3c593b" opacity=".6" d="M164 48L153 94L136 96L115 131L60 155L124 139L144 110L158 102Z"/>
     <path fill="#fff1d0" opacity=".65" d="M164 48L181 66L184 80L206 106L220 112L241 131L207 118L197 107L187 101L175 71L176 87Z"/>
     <path stroke="#3d5c3d" fill="#3d633e" d="M37 150l4-12 4 12m7-5 5-16 5 16m4-5 4-12 4 12m10-9 4-12 4 12m7-4 3-9 3 9"/>
-    <path fill="#fffdf6" stroke="#426a79" d="M34 75C6 73 17 45 40 49C43 26 75 27 82 48Q115 36 115 64Q112 79 91 75Z"/>
-    <path class="rainfall" stroke="#2e7096" d="M39 85l-7 14m23-14-7 14m23-14-7 14m23-14-7 14m-30 7-7 14m23-14-7 14"/><path stroke="#2e7096" d="M98 40Q120 20 158 21l-9-6m9 6-9 6"/>
-    <path stroke="#954927" d="M174 20C228 21 221 101 296 104l-8-7m8 7-9 6"/>
-    <text x="69" y="179">迎风坡 · 多雨</text><text x="246" y="179">背风坡 · 较干</text><text x="269" y="56">下沉</text><text x="269" y="76">变暖</text>
+    <path class="trace" pathLength="1" style="--duration:1.2s" stroke="#216888" d="M7 132Q15 97 43 77l-9 1m9-1-3 10"/>
+    <path class="cloud-build" fill="#fffdf6" stroke="#426a79" d="M34 75C6 73 17 45 40 49C43 26 75 27 82 48Q115 36 115 64Q112 79 91 75Z"/>
+    <g stroke="#2e7096">
+      ${[36,49,62,75,88,101].map((x,i)=>`<path class="rainfall" style="--wait:${1.95+i*.13}s" d="M${x} 82l-13 ${i<4?43:25}"/>`).join("")}
+    </g>
+    <path class="trace" style="--wait:2.05s" pathLength="1" stroke="#2e7096" d="M98 40Q120 20 158 21l-9-6m9 6-9 6"/>
+    <path class="trace" pathLength="1" style="--wait:2.77s;--duration:1.65s" stroke="#954927" d="M174 20C228 21 221 101 296 104l-8-7m8 7-9 6"/>
+    <g class="light-up" style="--wait:3.35s"><circle cx="284" cy="27" r="15" fill="#f6b63a"/><circle cx="284" cy="27" r="20" fill="#ffc94644"/></g>
+    <text x="69" y="179">迎风坡 · 多雨</text><text x="246" y="179">背风坡 · 较干</text><text x="279" y="65">下沉</text><text x="279" y="84">变暖</text>
   </svg>`,
   explain: "潮湿的气流遇到山脉，被迫沿迎风坡上升。空气冷却后，水蒸气凝结成云，可能降下雨雪。越过山顶时，气流已经失去部分水分。沿背风坡下沉时，空气受到压缩而升温，相对湿度下降，不容易形成降水。山后较干的区域称为雨影区。",
   question: "如果湿润气流换了方向，原本较干的那一坡一定还是背风坡吗？",
@@ -651,7 +664,7 @@ window.CARDS = [
     ["《University Physics》第 3 卷 2.3　折射成像（图 2.14）", "https://openstax.org/books/university-physics-volume-3/pages/2-3-images-formed-by-refraction"]
   ],
   title: "为什么池水看起来比实际浅？", keywords: "水池 水变浅 视深 折射",
-  related: ["dispersion", "sky"],
+  related: ["reflection", "dispersion", "sky"],
   prompt: "脸盆底有一枚硬币。加水后从斜上方看，硬币好像升高了。图里哪个位置才是真的？",
   essence: "光斜着穿出水面时拐了弯。眼睛沿直线往回看，就觉得硬币变浅了。",
   svg: `<svg class="plate" viewBox="0 0 320 200">
@@ -757,7 +770,7 @@ window.CARDS = [
     ["海豚研究中心 · 海豚的生理结构与呼吸", "https://dolphins.org/dolphin-information/physiology/"]
   ],
   title: "海豚为什么总要浮上来？", keywords: "海边 seaside 鲸豚 鲸鱼 呼吸 换气 哺乳动物",
-  related: ["sea-breeze", "stomata"],
+  related: ["gills", "sea-breeze", "stomata"],
   prompt: "船边传来一声“噗”。看看海豚换气时，头上哪一处露出了水面。",
   heading: "用肺吸空气",
   essence: "海豚用肺呼吸。它得把头顶的呼吸孔露出水面，才能吸进空气。",
@@ -778,6 +791,7 @@ window.CARDS = [
     </g></g>
     <path fill="url(#water)" d="M8 85Q48 81 88 85T168 85T248 85T312 85V144Q312 153 302 153H18Q8 153 8 144Z"/>
     <path stroke="#187295" d="M8 85Q48 81 88 85T168 85T248 85T312 85"/>
+    <g class="mist" stroke="#287595" stroke-width="1.5"><path d="M195 61Q184 55 188 44M199 60Q198 46 191 40M203 61Q208 53 203 46"/></g>
     <g class="breath"><path stroke="#2d6c83" d="M167 26H203L200 62"/><text x="137" y="30">呼吸孔</text>
       <path stroke="#4886a3" class="exhale" d="M195 60Q193 46 179 40m9 2-9-2 2 8"/>
       <path stroke="#a84d26" class="inhale" d="M226 40Q211 42 207 60l-3-9m3 9 8-5"/></g>
@@ -810,8 +824,8 @@ window.CARDS = [
       <path fill="#eaba77" d="M56 147Q83 99 148 98V147Z"/>
       <path stroke="#779c4a" stroke-width="6" d="M100 108Q126 99 145 100"/>
       <g transform="${i?'translate(148) scale(-1 1)':''}">
-        <path class="trace" pathLength="1" stroke="${i?'#91eeff':'#156392'}" stroke-width="3.5" d="M20 91H121l-10-7m10 7-10 7"/>
-        <path class="trace" pathLength="1" stroke="${i?'#ffc584':'#b3532b'}" stroke-width="3" d="M120 77Q134 55 112 41l2 9m-2-9 10-1"/>
+        <path class="breeze" stroke="${i?'#91eeff':'#156392'}" stroke-width="3.5" d="M20 91H121"/><path stroke="${i?'#91eeff':'#156392'}" stroke-width="3.5" d="M111 84l10 7-10 7"/>
+        <path class="trace" style="--duration:1.2s" pathLength="1" stroke="${i?'#ffc584':'#b3532b'}" stroke-width="3" d="M120 77Q134 55 112 41l2 9m-2-9 10-1"/>
       </g>
       <g style="font-weight:bold"><text x="34" y="140" style="fill:white">海</text><text x="118" y="140">陆</text></g>
       <text x="74" y="177">${i?'夜里 · 陆风':'白天 · 海风'}</text>
@@ -850,11 +864,15 @@ window.CARDS = [
       <g class="tide">
         <path fill="url(#tide-sea)" fill-opacity=".87" d="M9 73Q51 69 92 73T176 73T260 73T311 73V160H9Z"/>
         <path stroke="#fff" d="M26 81h24m49 7h33m72 9h67m-159 7h48m118-26h22"/>
+        <g class="rock-boat">
+        <path stroke="#70432a" d="M175 33V16"/><path fill="#bc4b28" d="M175 16l19 5-19 4Z"/>
         <path fill="#f5e3c4" stroke="#734d3a" d="M145 57V33H194L209 57Z"/><path stroke="#99462e" stroke-width="5" d="M141 33H198"/>
         <path stroke="#285265" stroke-width="9" d="M156 44h8m13 0h12"/>
         <path fill="#d57b28" stroke="#7d4626" d="M119 54Q176 62 251 49L227 74H134Z"/>
         <path stroke="#fff2d6" stroke-width="4" d="M128 60Q186 68 240 56"/>
         <path stroke="#275874" stroke-width="3" d="M127 74h109"/>
+        </g>
+        <path class="rippling" stroke="white" stroke-width="1.6" d="M14 73h33m19 4h63m84-3h65m-127 9h39"/>
       </g>
     </g>
     <text x="160" y="177">同一个码头 · 水面升高</text>
@@ -899,5 +917,411 @@ window.CARDS = [
   choices: ["约 3 秒", "约 6 秒"], correct: 0,
   hint: "雷声直接传到灯塔，需要像回声那样往返吗？",
   answer: "只走一趟。1 020 除以 340，约为 3 秒。"
+},
+{
+  id: "frog", form: "diagram", subject: "生物", accent: "#4a7c59",
+  scene: ["pond", 0, "水草旁有只长着小脚的蝌蚪，尾巴还在摆。"],
+  topic: "动物的成长", sources: [
+    ["密苏里州保护局 · 青蛙和蟾蜍","https://mdc.mo.gov/wildlife/wildlife-facts/amphibian-and-reptile-facts/toad-frog-facts"],
+    ["美国地质调查局 · 两栖动物幼体和卵野外指南","https://www.umesc.usgs.gov/documents/reports/2002/amphibian_larvae_and_eggs_field_guide.pdf#page=11"]
+  ],
+  title: "小蝌蚪的尾巴哪儿去了？", keywords: "池塘 pond 青蛙 蝌蚪 变态发育 两栖动物",
+  related: ["dragonfly","gills"],
+  prompt: "上周它还像个小逗号。盯住右边，长出第一对腿时，尾巴还在吗？",
+  heading: "尾巴被身体吸收了",
+  essence: "先能看见后腿，再看见前腿。变成小青蛙时，尾巴逐渐被身体吸收。",
+  svg: waterside(`<defs>
+      <radialGradient id="skin" cx=".4" cy=".3" r=".75"><stop stop-color="#c6dc60"/><stop offset=".65" stop-color="#56863e"/><stop offset="1" stop-color="#214a35"/></radialGradient>
+      <g id="tad">
+        <path fill="#fdedaaaa" stroke="#71804c" stroke-width=".9" d="M0-9C30-29 56 10 78-16C66 20 31-1 0 12Z"/>
+        <path fill="#434c32" d="M0-7C31-16 53 9 75-13Q64 3 40-1L0 7Z"/>
+      </g>
+      <g id="head">
+        <path fill="url(#skin)" stroke="#355031" d="M-30 0C-29-18-7-25 12-15S30 4 16 13Q-13 26-30 4Z"/>
+        <path fill="#fff2bc" d="M-29 4Q-18 12 10 11Q-14 27-29 4"/>
+        <path stroke="#243d2a" stroke-width="1.2" d="M-29 4q8 5 17 3"/>
+        <use href="#eye" x="-16" y="-7"/><path stroke="#345123" stroke-width="4" d="M-2-11h3m9 5h1M0 0h1"/>
+      </g>
+    </defs>
+    <path fill="url(#pool)" d="M8 54Q67 44 129 52T312 50V133Q312 154 282 154H38Q8 154 8 132Z"/>
+    <use href="#rush" transform="translate(25 140) scale(.65)"/><use href="#rush" transform="translate(297 147) scale(-.56 .57)"/>
+    <g fill="#fff" fill-opacity=".4" stroke="#ecffff" stroke-width=".8">
+      <circle class="bubble" cx="47" cy="106" r="3"/><circle class="bubble" cx="51" cy="99" r="1.6" style="--wait:.6s"/>
+    </g>
+    <use href="#glint" y="65"/><use href="#glint" y="128"/>
+    <g transform="translate(57 93) rotate(-13)"><g class="swim"><g class="tail-beat"><use href="#tad"/></g><use href="#head"/></g></g>
+    <path stroke="#1f5d68" d="M137 97h22l-7-6m7 6-7 6"/>
+    <g transform="translate(211 92) scale(1.25)">
+      <g class="resorb"><use href="#tad"/></g>
+      <g class="hind" stroke="#3d682c" fill="#87b642">
+        <path d="M12-6Q12-17 31-21Q35-20 31-17L24-10Q32-12 39-8L45-11L41-7L46-5L39-5L31-7Q13 1 18-10L20-13Z"/>
+        <path d="M12 7Q17 3 32 17Q36 24 24 21L21 20L31 26L40 23L36 26L41 28L33 29Q24 28 15 18Q14 15 24 16Q5 16 12 7Z"/>
+      </g>
+      <use href="#head"/>
+      <path class="fore" stroke="#3d682c" fill="#a1c951" d="M-6 7Q0 13-2 22L-11 24L-17 27L-14 23L-19 21L-9 21Q-7 17-12 9M-8-16Q-4-26-10-24L-14-24L-18-28L-17-24L-22-22L-13-21L-13-16"/>
+    </g>
+    <g class="light-up" style="--wait:1.4s"><text x="268" y="26">后腿</text><path stroke="#305538" d="M267 32L254 59"/></g>
+    <g class="light-up" style="--wait:2.9s"><text x="173" y="26">前腿</text><path stroke="#305538" d="M173 32L193 56"/></g>`, ["小蝌蚪","长腿，尾巴缩短"]),
+  explain: "常见的青蛙从卵里孵出来时是蝌蚪，靠尾巴摆动游泳。前腿刚露出来时，它还能拖着尾巴游。后来，尾巴里的组织逐渐分解，身体能再利用其中的物质。这样从幼体到成体的大变样叫变态发育。",
+  question: "看见一只四条腿、还有短尾巴的小蛙，正常吗？",
+  choices: ["正常","不正常"], correct: 0,
+  hint: "把动画往回拖，停在前腿刚露出来的时候。",
+  answer: "正常。四条腿已经露出来了，尾巴还没完全被吸收。"
+},
+{
+  id: "dragonfly", form: "diagram", subject: "生物", accent: "#4a7c59",
+  scene: ["pond", 1, "蓝蜻蜓下方，有一副紧抱草茎的空壳。"],
+  topic: "动物的成长", sources: [
+    ["英国蜻蜓学会 · 蜻蜓的一生","https://british-dragonflies.org.uk/wp-content/uploads/2019/04/BDS-Dragonfly-Information-Pack.pdf#page=14"]
+  ],
+  title: "蜻蜓脚下的空壳是谁的？", keywords: "池塘 pond 蜻蜓 水虿 羽化 昆虫 蜕皮",
+  related: ["frog","strider"],
+  prompt: "清早，芦苇上多了一只“小虫”。看它背上出来了什么。",
+  heading: "一只蜻蜓，两副模样",
+  essence: "蜻蜓的幼虫生活在水里。它爬出水面，最后一次蜕皮，留下空壳。",
+  svg: waterside(`<path fill="url(#pool)" d="M9 124Q72 114 180 124T311 121V151H9Z"/>
+    <use href="#glint" y="137"/><use href="#rush" transform="translate(30 144) scale(.8)"/><use href="#rush" transform="translate(284 144)"/>
+    <path stroke="url(#reed)" stroke-width="7" d="M185 150Q168 54 188 11"/>
+    <g transform="translate(164 101)" stroke="#724223" fill="url(#rock)">
+      <path d="M-10-12L-16-22L-19-8M-9 0L-20-7L-24 4M-8 4L-18 8L-22 20M8-10L14-21L16-9M8-4L17 0L16 9M8 8L16 13L16 20"/>
+      <path d="M-9-7Q-17-18 0-19Q17-18 9-7Q15 5 0 24Q-15 5-9-7Z"/>
+      <path stroke-width="1" d="M-9-6H9M-9 3H9M-6 9H6M-3 15H3M0-16V-5"/>
+    </g>
+    <g class="emerge">
+      <g class="abdomen">
+        <path fill="#217596" stroke="#17436b" d="M159 41Q159 78 165 100Q171 72 169 41Z"/>
+        <path stroke="#82e3ef" stroke-dasharray="1 6" stroke-width="6" d="M164 51L165 93"/>
+      </g>
+      <path stroke="#295443" d="M156 31l-9-5-4-6M157 37l-12 3-5 6M158 43l-9 11 2 8M170 31l10-5 1-7M171 37l9 2 2-5M171 43l10 7-1 6"/>
+      ${[-1,1].map(k=>`<g transform="translate(164 39) scale(${k} 1)">
+        <g class="wings" stroke="#276783" stroke-width=".9" fill="#ccf5f3" fill-opacity=".87">
+          <path d="M0 1C40-16 111-42 109-20C106-3 58 0 0 1ZM3 4C41 1 102 0 104 22C105 34 41 22 3 4Z"/>
+          <path d="M5 0L101-21M8 5L98 19M28-6L39-1L47-11L59-4L68-15L83-9L87-19M37 9L52 4L60 13L77 8L85 17" fill="none"/>
+          <path stroke="#8c5529" stroke-width="2.5" d="M88-24l10-1M87 10l8 3"/>
+        </g></g>`).join("")}
+      <ellipse cx="164" cy="38" rx="9" ry="14" fill="url(#bead)" stroke="#104968"/>
+      <circle cx="158" cy="22" r="8" fill="#19777d" stroke="#1d414c"/><circle cx="170" cy="22" r="8" fill="#19777d" stroke="#1d414c"/>
+      <path stroke="#f8ffdc" stroke-width="3" d="M154 20l2-2m10 2 2-2"/>
+    </g>
+    <g class="light-up" style="--wait:2.5s"><text x="94" y="104">空壳</text><path d="M114 100H143" stroke="#805030"/></g>`, ["爬出水面","脱壳展翅"]),
+  explain: "蜻蜓的幼虫叫水虿（chài）。它抓牢草茎，背上的旧外骨骼裂开，成虫从中慢慢抽出身体。体液进入翅脉，柔软的翅膀逐渐展开。要等翅膀和身体变硬，它才能飞走。这里把过程加快了。",
+  question: "刚脱壳的蜻蜓为什么先停在草茎上？",
+  choices: ["等壳长回来","等翅膀变硬"], correct: 1,
+  hint: "刚展开的翅膀还是软的。",
+  answer: "它得先展开翅膀，等翅膀变硬才能飞。"
+},
+{
+  id: "gills", form: "diagram", subject: "生物", accent: "#4a7c59",
+  scene: ["pond", 2, "小金鱼没吃东西，嘴和眼睛后面的鳃盖却一直在动。"],
+  topic: "动物的身体", sources: [
+    ["夏威夷大学马诺阿分校 · 鱼类的结构与功能","https://manoa.hawaii.edu/exploringourfluidearth/biological/fish/structure-and-function-fish"]
+  ],
+  title: "金鱼一直张嘴，是饿了吗？", keywords: "池塘 pond 金鱼 鱼鳃 呼吸 溶解氧",
+  related: ["dolphin","frog"],
+  prompt: "一粒鱼食也没有。跟着蓝线，看从嘴里进去的水从哪里出来。",
+  heading: "金鱼也需要氧气",
+  essence: "水从嘴里进，流过鳃，再从鳃盖后流出。鳃能从水中吸收溶解的氧气。",
+  svg: waterside(`<defs>
+      <linearGradient id="carp" x2=".25" y2="1"><stop stop-color="#cf461c"/><stop offset=".42" stop-color="#ff9b2e"/><stop offset=".8" stop-color="#ffd576"/><stop offset="1" stop-color="#fff8db"/></linearGradient>
+      <pattern id="scales" width="15" height="12" patternUnits="userSpaceOnUse"><path d="M0 0Q12 6 0 12M8-6Q20 0 8 6T8 18" stroke="#ffe393" stroke-width="1"/></pattern>
+    </defs>
+    <path fill="url(#pool)" d="M8 44Q65 31 138 42T312 33V132Q312 156 282 156H36Q8 156 8 132Z"/>
+    <use href="#glint" y="53"/><use href="#rush" transform="translate(294 148) scale(-.7 .7)"/>
+    <g class="swim" stroke="#b34d25" fill="url(#carp)">
+      <path class="fin" d="M208 82Q252 39 282 45Q264 58 258 84Q259 104 283 128Q254 132 207 94Z"/>
+      <path d="M109 52Q155 8 179 31L192 64M152 114L178 138L183 113"/>
+      <path id="body" d="M52 93C77 34 155 22 216 78L226 97Q163 119 133 125Q77 134 52 93Z"/>
+      <use href="#body" fill="url(#scales)" opacity=".66"/>
+      <path d="M52 93Q68 46 120 46Q147 79 117 125Q74 125 52 93Z"/>
+      <use href="#eye" transform="translate(82 73) scale(1.42)"/>
+      <g class="pectoral"><path d="M133 100Q166 101 173 124Q149 124 133 100"/>
+        <path fill="none" stroke="#e38732" stroke-width=".9" d="M136 103L162 120M139 102L159 111"/></g>
+      <path fill="#a83425" class="operculum" d="M113 54Q138 86 109 119Q150 95 113 54Z"/>
+      <ellipse class="gulp" cx="57" cy="93" rx="5.5" ry="6" fill="#792b14" stroke="#f38b37"/>
+      <path fill="none" stroke="#e6ffff" stroke-width="6" d="M19 93H76Q132 79 124 103T162 145"/>
+      <path fill="none" class="flow-line" stroke="#14638a" stroke-width="3" d="M19 93H76Q132 79 124 103T162 145"/>
+      <path stroke="#14638a" fill="none" d="M37 86l9 7-9 7M148 135l10 8-13 3"/>
+    </g>
+    <path d="M97 22H121L122 54" stroke="#663321"/><text x="79" y="26">鳃</text>`, ["嘴里进水","鳃盖后出水"]),
+  explain: "水里溶着氧气。金鱼张合嘴和鳃盖，让新鲜的水不断流过鳃。鳃上有许多很薄的小片，里面有细小的血管。氧气从水里进入血液，二氧化碳则从血液进入水里。",
+  question: "金鱼和海豚，谁可以直接用鳃从水里取氧？",
+  choices: ["金鱼","海豚","都可以"], correct: 0,
+  hint: "想想哪一种动物必须到水面换气。",
+  answer: "金鱼有鳃。海豚用肺呼吸，得浮上水面吸空气。"
+},
+{
+  id: "strider", form: "diagram", subject: "物理", accent: "#3a6ea5",
+  scene: ["pond", 3, "水黾在水面上停住，细腿下方有小小的凹窝。"],
+  topic: "水面与波", sources: [
+    ["美国地质调查局 · 水的表面张力","https://www.usgs.gov/water-science-school/science/surface-tension-and-water"]
+  ],
+  title: "水黾怎么站在水面上？", keywords: "池塘 pond 水黾 表面张力 昆虫",
+  related: ["ripples","ice"],
+  prompt: "水黾（mǐn）轻轻落下。看长腿碰到水的地方，水面还是平的吗？",
+  heading: "凹下去的水面也能托住它",
+  essence: "水面有表面张力。水黾的长腿把水面压出浅窝，四周的水面向上拉住腿。",
+  svg: waterside(`<path fill="url(#pool)" class="dimples" d="M8 98H32Q48 98 60 112Q72 98 87 98H221Q238 98 251 112Q265 98 280 98H312V142Q312 155 298 155H22Q8 155 8 142Z"/>
+    <use href="#glint" y="131"/>
+    <g class="land">
+      <g stroke="#654125" stroke-width="2.4"><path opacity=".58" d="M148 61L63 45L26 91M166 57L207 38L228 91M181 57L219 63L236 91"/>
+      <path d="M148 62L86 52L60 112M166 60L213 62L251 112M180 58L200 83L232 86M182 52Q207 11 236 19M186 54Q225 32 245 43"/></g>
+      <path fill="url(#rock)" stroke="#463627" d="M92 76Q112 52 166 51Q190 44 185 61Q163 70 92 76Z"/>
+      <path d="M96 74L154 60" stroke="#fff1b2"/><use href="#eye" x="180" y="54"/>
+    </g>
+    <g class="light-up" style="--wait:1.5s" stroke="#0e527e">
+      ${[60,251].map(x=>`<g transform="translate(${x} 112)"><path d="M-24 8Q0 19 24 8M0 27V8l-5 6m5-6 5 6"/></g>`).join("")}
+    </g>`, ["脚下凹下去","水面向上托"]),
+  explain: "水分子彼此吸引，水面有收缩的趋势。腿压出浅窝时，周围的水面斜着向上拉。各个方向的拉力合起来，就有一股向上的力。水黾身体轻，几条长腿分担重量，水面就能托住它。",
+  question: "两条长腿下的水面有什么变化？",
+  choices: ["向上鼓起","向下凹陷"], correct: 1,
+  hint: "把画面停在腿刚碰水的地方，再慢慢往后拖。",
+  answer: "腿把水面压下去，凹窝四周的水面向上拉。"
+},
+{
+  id: "ripples", form: "diagram", subject: "物理", accent: "#3a6ea5",
+  scene: ["pond", 4, "雨点落下，池塘里冒出一圈又一圈波纹。"],
+  topic: "水面与波", sources: [
+    ["《Physics》13.1　波的类型","https://openstax.org/books/physics/pages/13-1-types-of-waves"]
+  ],
+  title: "波纹会把木塞带走吗？", keywords: "池塘 pond 波动 涟漪 水波 传播 能量",
+  related: ["reflection","echo"],
+  prompt: "雨点落进池塘。盯住右边的虚线，波纹经过后，木塞跑远了吗？",
+  heading: "波纹向前，木塞起伏",
+  essence: "波把能量传向远处。平静水面上，小波经过时，木塞主要在原处附近起伏。",
+  svg: waterside(`<ellipse cx="160" cy="100" rx="152" ry="57" fill="url(#pool)"/>
+    <use href="#glint" y="111"/><use href="#glint" y="82"/>
+    <g transform="translate(160 100)">
+      <circle class="splash" r="6" fill="url(#bead)"/>
+      ${[0,1,2].map(i=>`<g class="ring" style="--wait:${.85+i*.42}s">
+        <ellipse rx="140" ry="50" stroke="#1f7993" stroke-width="3"/>
+        <ellipse rx="140" ry="50" cy="-2" stroke="#efffff"/>
+      </g>`).join("")}
+      <g class="still-rings"><ellipse rx="109" ry="39" stroke="#eaffff" opacity=".78"/><ellipse rx="77" ry="27" stroke="#eaffff" opacity=".85"/></g>
+    </g>
+    <path stroke="#744825" stroke-dasharray="3 4" d="M251 49V144"/>
+    <g class="bob"><ellipse cx="251" cy="107" rx="17" ry="4" fill="#1f56688c"/>
+      <path fill="url(#rock)" stroke="#7b472c" d="M239 86H263V101C263 110 239 110 239 101Z"/>
+      <ellipse cx="251" cy="86" rx="12" ry="5" fill="#f8ce80" stroke="#87512c"/>
+      <path stroke="#83472b" d="M243 92v2m6 5h2m7-6v3M248 85h3"/></g>
+    <text x="251" y="31">软木塞</text>`, ["波纹往外扩","木塞上下动"]),
+  explain: "水面一处受到扰动，附近的水也跟着动起来，起伏就传开了。真实的水还会前后运动，木塞也可能稍有漂移。图里突出上下起伏。要是有水流，木塞就可能顺流漂远。",
+  question: "没有水流时，小波经过，什么传到了远处？",
+  choices: ["波的能量","原来那团水"], correct: 0,
+  hint: "木塞跟着附近的水动。看看它最后在哪里。",
+  answer: "波把能量传开，木塞只在原来的位置附近起伏。"
+},
+{
+  id: "reflection", form: "diagram", subject: "物理", accent: "#3a6ea5",
+  scene: ["pond", 5, "白鹭低头时，水下的另一只白鹭也跟着动。"],
+  topic: "几何光学", sources: [
+    ["《Physics》16.1　光的反射","https://openstax.org/books/physics/pages/16-1-reflection"]
+  ],
+  title: "池塘里怎么多了一只白鹭？", keywords: "池塘 pond 白鹭 镜面反射 倒影 虚像",
+  related: ["refraction","ripples"],
+  prompt: "从鸟眼出发，跟着橙线走。光在哪儿拐了弯，又到了谁的眼里？",
+  heading: "平静的水面像镜子",
+  essence: "白鹭身上的光被水面反射进眼睛。沿来光方向往回看，就看到了水下的倒影。",
+  svg: waterside(`<defs>
+      <g id="egret" transform="translate(0 6) scale(1 .82)">
+        <path stroke="#383827" stroke-width="2.4" d="M61 93L56 71M71 93L66 72"/>
+        <path fill="#fffefa" stroke="#5b7886" stroke-width="1.2" d="M23 75Q44 49 67 50C84 49 55 41 61 25Q70 6 92 23L82 29C59 26 102 55 75 69Q55 80 23 75Z"/>
+        <path fill="#e2e9e6" d="M27 73Q48 53 68 55Q62 67 27 73"/>
+        <path fill="#d98020" d="M86 22L116 30L85 27"/><circle cx="80" cy="22" r="2.4" fill="#212e31"/>
+      </g>
+    </defs>
+    <path fill="url(#pool)" d="M9 82H311V152Q249 171 165 159T9 154Z"/>
+    <use href="#egret"/><g class="mirror"><use href="#egret" transform="translate(0 164) scale(1 -1)" opacity=".72"/></g>
+    <use href="#glint" y="104"/><path stroke="#237289" d="M10 82H310"/>
+    <path stroke="#526957" stroke-dasharray="3 4" d="M160 17V82"/>
+    <path fill="white" stroke="#704129" d="M230 23Q248 6 266 23Q248 39 230 23Z"/><use href="#eye" x="244" y="23"/>
+    <path class="trace" style="--duration:1.9s" stroke="#c34c19" stroke-width="2.5" pathLength="1" d="M80 24L160 82L240 24"/>
+    <path class="extension" stroke="#225380" stroke-dasharray="4 4" d="M160 82L80 140"/>
+    <g class="light-up" style="--wait:1.7s" stroke="#ad4219"><path d="M117 44l4 10-11-1M193 51l11-1-3 10M142 69Q151 60 160 60T178 69"/></g>
+    <g class="light-up" style="--wait:2.9s"><text x="222" y="125">反向延长</text><path d="M188 119L123 109" stroke="#225380"/></g>`, ["白鹭的倒影","光进了眼睛"]),
+  explain: "在反射点画一条垂直于水面的虚线。入射光和反射光与它的夹角一样大。眼睛沿反射光往回看，好像光来自水下。水面平静时，白鹭身上每一点和它的像到水面的距离相等。蓝线表示反向延长的方向。",
+  question: "鸟眼高出平静水面 30 厘米，倒影的眼睛在哪里？",
+  choices: ["水下 15 厘米","水下 30 厘米"], correct: 1,
+  hint: "把水面当作一条对称轴。",
+  answer: "鸟眼和它的像到水面的距离相等，都是 30 厘米。"
+},
+{
+  id: "evaporation", form: "diagram", subject: "地理", accent: "#24665f",
+  scene: ["mountain", 0, "雨后，岩石的小凹坑里盛着一汪清水。"],
+  topic: "天气与水循环", sources: [
+    ["美国地质调查局 · 蒸发与水循环","https://www.usgs.gov/water-science-school/science/evaporation-and-water-cycle"]
+  ],
+  title: "水没烧开，水洼怎么干了？", keywords: "山间 mountain 蒸发 水蒸气 水坑",
+  related: ["clouds","runoff"],
+  prompt: "假设石坑不漏水。看水边的深色印子，和水面之间的空隙怎么变了？",
+  heading: "水面上的分子溜走了",
+  essence: "有些水分子从水面跑进空气，变成看不见的水蒸气。水不用烧开也能蒸发。",
+  svg: waterside(`<circle cx="59" cy="39" r="27" fill="#ffe490" opacity=".5"/><circle cx="59" cy="39" r="19" fill="#ffbb39"/>
+    <path fill="url(#rock)" d="M7 113L35 82L103 75L158 89L245 68L311 105V142L269 157L52 152L7 138Z"/>
+    <path fill="#6d5545" d="M36 110Q49 95 137 94Q276 88 281 107Q261 136 124 131Q56 129 36 110Z"/>
+    <g class="puddle"><ellipse cx="158" cy="113" rx="101" ry="15" fill="url(#pool)"/><path stroke="#fffeed" d="M80 111h30m5 0h8m60 7h49"/></g>
+    <use href="#rush" transform="translate(278 103) scale(.65)"/>
+    ${[111,154,201,135,176,217].map((x,i)=>`<g transform="translate(${x} 110)"><circle class="vapor" style="--wait:${i*.54}s" r="4" fill="url(#bead)" stroke="#246b92" stroke-width=".7"/></g>`).join("")}
+    <text x="184" y="20">蓝点代表水分子</text>`, ["小水洼","水面在缩小"]),
+  explain: "水分子一直在运动。有些分子能从水面离开，也有水分子从空气回到水里。离开的比回来的多，水就慢慢变少了。蒸发需要能量，阳光可以提供能量。图里的蓝点是放大画出的水分子。",
+  question: "水洼变小了，为什么没看见白雾？",
+  choices: ["水蒸气看不见","水全消失了"], correct: 0,
+  hint: "云看得见，是因为里面有小水滴或冰晶。",
+  answer: "水以气体的形式进入了空气。水蒸气本身看不见。"
+},
+{
+  id: "runoff", form: "diagram", subject: "地理", accent: "#24665f",
+  scene: ["mountain", 1, "山路上有小股水往下流，旁边的草地也淋了雨。"],
+  topic: "天气与水循环", sources: [
+    ["美国地质调查局 · 下渗与水循环","https://www.usgs.gov/water-science-school/science/infiltration-and-water-cycle"]
+  ],
+  title: "同一场雨，水都流走了吗？", keywords: "山间 mountain 降雨 下渗 地表径流 土壤",
+  related: ["spring","meander"],
+  prompt: "两边的坡一样斜。看蓝线，哪边有水钻进了地下？",
+  heading: "土壤里有空隙",
+  essence: "雨水能钻进松软土壤的空隙。落到不透水的斜路上，水更容易沿路面流走。",
+  svg: waterside(`${[9,163].map((x,i)=>`<g transform="translate(${x} 0)">
+      <path fill="url(#rock)" d="M0 62L147 87V150H0Z"/>
+      <path stroke="#f3cf95" stroke-width="2" d="M10 103l12 2m22 17h14m1-15 4 1m30 14h12m12 11h15m-57 6h9"/>
+      ${i?`<path fill="#676e74" d="M0 54L147 79V99L0 74Z"/><path stroke="#ccd3cd" d="M5 62l130 22"/>`:
+      `<path stroke="#629335" stroke-width="9" d="M5 61L142 84"/><use href="#rush" transform="translate(18 59) scale(.42)"/><use href="#rush" transform="translate(93 73) scale(.32)"/>`}
+      <g class="shower" stroke="#176993" stroke-width="2.5">${[26,53,75,112,134].map(a=>`<path d="M${a} 10l-8 ${45+a*.16}"/>`).join("")}</g>
+      <path stroke="#eafaff" stroke-width="6" d="${i?'M18 54L139 75':'M40 70L46 108L39 137M103 81L100 122L111 140'}"/>
+      <path stroke="#086b94" stroke-width="3" class="flow-line" style="--wait:.62s" d="${i?'M18 54L139 75':'M40 70L46 108L39 137M103 81L100 122L111 140'}"/>
+    </g>`).join("")}`, ["松软草地","不透水路面"]),
+  explain: "水从地面进入土壤叫下渗。沿地面往低处流的水形成地表径流。草地也会有径流，比如雨下得太急，水来不及渗进去，或土里已经装满了水。图中各画出一条常见的去路。",
+  question: "大雨下了很久，草地也可能出现小水流吗？",
+  choices: ["可能","绝不会"], correct: 0,
+  hint: "土里的空隙能一直装水吗？",
+  answer: "土里装满了水，后来的雨就可能沿地面流走。"
+},
+{
+  id: "spring", form: "diagram", subject: "地理", accent: "#24665f",
+  scene: ["mountain", 2, "山石缝里涌出一股清泉，今天却没下雨。"],
+  topic: "天气与水循环", sources: [
+    ["美国地质调查局 · 泉与水循环","https://www.usgs.gov/water-science-school/science/springs-and-water-cycle"]
+  ],
+  title: "雨停了，泉水怎么还在流？", keywords: "山间 mountain 泉眼 地下水 含水层",
+  related: ["meander","waterfall"],
+  prompt: "从山坡上的雨点出发，沿着蓝线走。水在哪里重新见到了阳光？",
+  heading: "地下也能存水",
+  essence: "渗入地下的水可以在土石空隙里慢慢流动。地下水从地面冒出来，就形成了泉。",
+  svg: waterside(`<path fill="url(#rock)" d="M8 58L77 34L151 54L202 94L241 119L311 128V154H8Z"/>
+    <path fill="#875b3c" d="M8 123L92 105L217 126L310 139V154H8Z"/>
+    <path fill="url(#pool)" opacity=".83" d="M8 86Q102 77 211 101L242 120Q266 120 311 128V143Q168 111 94 111L8 127Z"/>
+    <path stroke="#73983e" stroke-width="6" d="M12 56L77 34L151 54L201 94"/>
+    <use href="#rush" transform="translate(37 48) scale(.46)"/><use href="#rush" transform="translate(277 121) scale(.51)"/>
+    <g class="shower" stroke="#19608a"><path d="M71 6L64 33M100 4L92 36M121 10L114 40M141 10L134 45"/></g>
+    <path class="trace" pathLength="1" stroke="#eaffff" stroke-width="6" style="--duration:3.5s" d="M94 42L99 63L88 73L91 96Q196 106 214 104Q242 103 247 123L292 131"/>
+    <path class="flow-line" stroke="#126292" stroke-width="3" d="M94 42L99 63L88 73L91 96Q196 106 214 104Q242 103 247 123L292 131"/>
+    <path fill="#f4ebc8" d="M13 87H76V111H13Z"/><text x="45" y="104">地下水</text>
+    <g class="light-up" style="--wait:2.9s"><text x="232" y="57">泉眼</text><path stroke="#136787" d="M232 65L214 100"/></g>`, ["雨水下渗","泉水流出"]),
+  explain: "一部分雨水往下渗，补充地下水。能储存并传送地下水的岩土层叫含水层。山坡切到含水层，地下水就可能从那里流出来。雨停以后，先前存下的水还能继续补给泉眼。图中把过程加快了。",
+  question: "山泉今天流出的水，可能来自上个月的雨吗？",
+  choices: ["只能是今天的雨","有可能"], correct: 1,
+  hint: "想想水在地下能不能停留一阵子。",
+  answer: "地下能储水，水从下渗到流出也需要时间。"
+},
+{
+  id: "meander", form: "diagram", subject: "地理", accent: "#24665f",
+  scene: ["mountain", 3, "从山顶往下看，弯弯的河道旁有一弯浅色沙滩。"],
+  topic: "河流与地貌", sources: [
+    ["麻省理工学院 · 河曲","https://web.mit.edu/oeit/pgt/index-part%3D1.3.0.5%26img%3D0.html"]
+  ],
+  title: "河流拐弯，沙滩长在哪边？", keywords: "山间 mountain 河曲 河湾 侵蚀 沉积 沙洲",
+  related: ["pebbles","runoff"],
+  prompt: "看左边的河湾。虚线是原来的河岸，弯道哪一边露出了新沙滩？",
+  heading: "水流搬走沙，也会留下沙",
+  essence: "弯道外侧的水通常流得快，容易冲刷河岸。内侧流得慢，沙粒容易沉下来。",
+  svg: waterside(`<path fill="#b3d378" d="M10 32Q48 5 90 11H249Q309 11 310 49V126Q307 151 264 151H40Q10 151 10 122Z"/>
+    <path fill="#e2af65" d="M9 98C110-28 207 176 311 53V98C210 224 113 17 9 143Z"/>
+    <path class="bend" fill="url(#pool)" d="M9 98C110-82 207 202 311 53V98C210 247 113-37 9 143Z"/>
+    <path stroke="#f8fff6" stroke-width="3" class="current" d="M10 107C110-34 207 195 310 77"/>
+    <path stroke="#7b4223" stroke-dasharray="3 4" d="M9 98C110-28 207 176 311 53"/>
+    <path stroke="#4c5c33" d="M106 119L72 91M182 28L107 39"/>
+    <text x="225" y="31">外岸被冲刷</text><text x="110" y="138">内岸积沙</text>`, ["内岸堆积","外岸侵蚀"]),
+  explain: "俯看河道，靠近转弯中心的一边叫内岸，另一边叫外岸。外岸受冲刷退后，内岸的沙滩慢慢长大，整段河弯的位置就可能改变。动画把很长时间里的变化压缩到几秒钟。",
+  question: "同一个河湾，哪边通常更容易被冲掉一块土？",
+  choices: ["内岸","外岸"], correct: 1,
+  hint: "找一找弯道上水流通常较快的那一边。",
+  answer: "外岸附近的水流通常更快，更容易冲走泥沙。"
+},
+{
+  id: "pebbles", form: "diagram", subject: "地理", accent: "#24665f",
+  scene: ["mountain", 4, "溪底的石头各有花纹，边角却都圆溜溜的。"],
+  topic: "河流与地貌", sources: [
+    ["《PLOS ONE》· 河中石块如何变圆","https://pmc.ncbi.nlm.nih.gov/articles/PMC3922984/"],
+    ["南卡罗来纳州地质调查局 · 风化与侵蚀","https://www.dnr.sc.gov/geology/pdfs/education/Weathering%20and%20Erosion.pdf#page=11"]
+  ],
+  title: "溪里的石头怎么变圆了？", keywords: "山间 mountain 卵石 磨蚀 搬运 河床",
+  related: ["meander","waterfall"],
+  prompt: "追着有浅色条纹的石头看。每次撞到河床，哪里最先磨掉？",
+  heading: "棱角先磨掉",
+  essence: "石块被水搬运时，会和河床、其他石块碰撞摩擦。突出的棱角容易先磨掉。",
+  svg: waterside(`<path fill="url(#pool)" d="M9 53Q50 44 105 52T218 52T311 47V145H9Z"/>
+    <use href="#glint" y="64"/>
+    <path class="current" d="M17 82Q75 64 122 74T220 69T301 68" stroke="white"/>
+    <path fill="url(#rock)" d="M8 137Q53 124 96 138T201 138T311 127V155H8Z"/>
+    ${[21,87,174,236,295].map((x,i)=>`<ellipse cx="${x}" cy="${135-i%2*4}" rx="17" ry="9" fill="url(#rock)" stroke="#805239"/>`).join("")}
+    <g class="roll">
+      <path class="abrade" d="M-20-7Q-16-19 0-19Q20-17 21 1Q19 20 1 19Q-24 19-20-7Z" fill="url(#rock)" stroke="#644031"/>
+      <path stroke="#ffdda4" stroke-width="3" d="M-12-7Q-4-14 8-10M-8-2L4-6"/>
+    </g>
+    <path stroke="#724021" stroke-width="3" stroke-dasharray="1 5" class="chips" d="M81 120l-16-18"/>
+    <path stroke="#724021" stroke-width="3" stroke-dasharray="1 5" class="chips" style="--wait:2.52s" d="M171 124l-20-15"/>
+    <text x="160" y="28">把漫长的搬运过程加快看</text>`, ["有棱角","变圆滑"]),
+  explain: "水流足够强时，石块会滚动、滑动或跳跃。突出的尖角容易碰到别的石头，碎屑一次次脱落，轮廓就慢慢变圆。不同岩石的硬度和搬运经历不同，溪里的石头也会有棱有角。",
+  question: "一块石头只是静静泡在水里，也发生了图里的碰撞吗？",
+  choices: ["没有","有"], correct: 0,
+  hint: "留意石块落到河床时飞出的小碎屑。",
+  answer: "图里靠相互碰撞和摩擦磨掉棱角。静静浸泡缺少这样的碰撞。"
+},
+{
+  id: "waterfall", form: "diagram", subject: "物理", accent: "#3a6ea5",
+  scene: ["mountain", 5, "山崖上一股水飞落，在潭面溅起白色水花。"],
+  topic: "运动与能量", sources: [
+    ["麻省理工学院 · 经典力学 14A，瀑布中的能量变化","https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit8_01scs22_chapter14a.pdf#page=15"]
+  ],
+  title: "瀑布里的水越落越快吗？", keywords: "山间 mountain 瀑布 自由落体 重力势能 动能",
+  related: ["pendulum","pebbles"],
+  prompt: "红点代表一滴水。每隔相同时间记下它的高度，下面的点挨得更近吗？",
+  heading: "同样的时间，落得更远",
+  essence: "忽略空气阻力，水滴在重力作用下越落越快。相同时间里，它向下走得越来越远。",
+  svg: waterside(`<path fill="url(#rock)" d="M9 27H95L102 67L90 86L100 112L142 140H9Z"/>
+    <path fill="#8e684e" d="M9 64L100 51L21 74L90 86L9 93Z"/>
+    <path fill="url(#pool)" d="M9 21H92Q161 18 183 130H309V153H9V130H135Q119 42 90 39H9Z"/>
+    <use href="#glint" y="139"/><use href="#rush" transform="translate(43 134) scale(.62)"/>
+    ${[0,1,2,3].map(i=>`<path class="current" style="--wait:${.12*i}s" stroke="white" stroke-width="2.5" d="M12 ${22+i*4}H90Q${161-10*i} ${22+4*i} ${181-14*i} 134"/>`).join("")}
+    <g class="foam" fill="#f1fffa"><circle cx="130" cy="131" r="9"/><circle cx="144" cy="128" r="13"/><circle cx="164" cy="128" r="11"/><circle cx="182" cy="132" r="9"/></g>
+    <g transform="translate(201 24)">
+      <path d="M0 0V107" stroke="#216a83" stroke-dasharray="2 4"/>
+      ${[0,1,2,3,4].map(i=>`<circle cy="${6.5*i*i}" r="3" fill="#147b9b"/>`).join("")}
+      <circle class="fall" r="6" fill="#cc4a22" stroke="#fff"/>
+    </g>
+    <text x="263" y="47">每隔相同</text><text x="263" y="67">时间记一点</text>`, ["水往下落","速度变快"]),
+  explain: "假设水滴刚离开崖边时只有水平速度。重力让它向下的速度不断增大，重力势能转化为动能。图中只记录竖直方向的运动，并放慢播放。真实瀑布中，空气阻力和水滴之间的相互作用也会影响速度。",
+  question: "同样长的一段时间里，红点在哪一段下降得更远？",
+  choices: ["刚开始","快到水面时"], correct: 1,
+  hint: "比较最上面两个蓝点和最下面两个蓝点的间距。",
+  answer: "快到水面时，蓝点间隔更大，说明向下的速度更快。"
 }
 ];
+
+// 水边的纸景共用水面、草叶和石岸。图解的最后一帧也是静态读图。
+function waterside(picture, captions) {
+  return `<svg class="plate" viewBox="0 0 320 200">
+    <defs>
+      <linearGradient id="pool" x2=".2" y2="1"><stop stop-color="#c8f4e8"/><stop offset=".55" stop-color="#69c9c9"/><stop offset="1" stop-color="#277899"/></linearGradient>
+      <linearGradient id="reed" x2=".8" y2="1"><stop stop-color="#c3d954"/><stop offset=".5" stop-color="#639638"/><stop offset="1" stop-color="#195b46"/></linearGradient>
+      <linearGradient id="rock" x2=".25" y2="1"><stop stop-color="#fae1b8"/><stop offset=".47" stop-color="#b49273"/><stop offset="1" stop-color="#674945"/></linearGradient>
+      <radialGradient id="bead" cx=".32" cy=".23" r=".79"><stop stop-color="white"/><stop offset=".45" stop-color="#7ae9fc"/><stop offset="1" stop-color="#196391"/></radialGradient>
+      <g id="rush" fill="url(#reed)">
+        <path d="M0 0Q-2-32-23-64Q-4-51 3-10Q0-71 14-94Q6-49 7-19Q18-54 32-54Q14-35 10 0Z"/>
+        <path stroke="#eaf995" stroke-width="1" d="M4-7Q3-41 10-65M-2-14L-9-40"/>
+      </g>
+      <path id="glint" d="M15 0h23m4 0h5m56 8h21m75-11h31m6 0h8m33 8h16" stroke="white" opacity=".77"/>
+      <g id="eye"><circle r="6" fill="#162824" stroke="#e8ac42"/><circle cx="-2" cy="-2" r="1.8" fill="white"/></g>
+    </defs>
+    ${picture}
+    ${captions.map((label,i) => `<text x="${320*(i+.5)/captions.length}" y="181">${label}</text>`).join("")}
+  </svg>`;
+}

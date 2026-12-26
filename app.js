@@ -8,6 +8,11 @@
   var subject = "全部", status = "all";
   const science = ["生物", "地理", "物理", "化学", "数学"];
   const topics = science.flatMap(name => CARDS.filter(card => card.subject === name));
+  const walks = new Map([
+    ["pond", {name:"池塘", crop:[10,2,9,90,90,81]}],
+    ["mountain", {name:"山间", crop:[10,10,10,90,90,90]}],
+    ["coast", {name:"海边", crop:[10,10,2,90,82,90]}]
+  ]);
   const byId = new Map(CARDS.map(card => [card.id, card]));
   const first = ["wilt", "phyllotaxis", "earth", "dispersion", "moon"];
   const catalog = first.map(id => byId.get(id)).concat(
@@ -104,22 +109,62 @@
     const names = new Set(catalog.filter(inSubject).map(c => c.topic));
     menu.hidden = names.size < 2;
     menu.replaceChildren(new Option("全部专题", ""));
+    if (subject === "全部" || subject === "科学") {
+      for (const [id, {name}] of walks) menu.add(new Option(name + "六问", id));
+    }
     for (const name of names) menu.add(new Option(name));
+  }
+
+  function playDiagram(art) {
+    const svg = art.querySelector("svg");
+    art.insertAdjacentHTML("beforeend", '<div class="playback"><button>▶ 播放' + translation("Play") + '</button>' +
+      '<input type="range" aria-label="动画进度 Animation" min="0" max="1000" value="0"></div>');
+    let tracks = svg.getAnimations({subtree:true});
+    const duration = Math.max(...tracks.map(a => a.effect.getComputedTiming().endTime));
+    const button = art.querySelector("button"), slider = art.querySelector("input");
+    let frame, time = 0;
+    function seek(ms) {
+      time = ms;
+      for (const a of tracks) a.currentTime = ms;
+      slider.value = Math.round(ms / duration * 1000);
+      slider.style.setProperty("--progress", slider.value / 10 + "%");
+    }
+    function pause() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      button.innerHTML = time === duration ? "↻ 重播" + translation("Replay") : "▶ 继续" + translation("Play");
+    }
+    function play(ms) {
+      cancelAnimationFrame(frame);
+      button.innerHTML = "Ⅱ 暂停" + translation("Pause");
+      const start = performance.now() - ms;
+      function tick(now) {
+        if (!art.isConnected) return;
+        seek(Math.min(duration, now - start));
+        if (time < duration) frame = requestAnimationFrame(tick);
+        else pause();
+      }
+      frame = requestAnimationFrame(tick);
+    }
+    button.onclick = () => frame ? pause() : play(time === duration ? 0 : time);
+    slider.oninput = () => {
+      seek(duration * slider.valueAsNumber / 1000);
+      pause();
+    };
+    const replay = () => play(0);
+    art.onanimationend = e => {
+      if (e.animationName !== "unfold") return;
+      tracks = svg.getAnimations({subtree:true});
+      if (!time && !frame) replay();
+      else seek(time);
+    };
+    return replay;
   }
 
   const forms = {
     diagram(art, card) {
       art.innerHTML = card.svg;
-      if (!reducedMotion.matches) {
-        art.insertAdjacentHTML("beforeend", '<button class="replay">↻ 再看一次' + translation("Replay") + '</button>');
-        art.querySelector(".replay").onclick = () => {
-          const svg = art.querySelector("svg");
-          svg.style.setProperty("--intro", "0s");
-          for (const motion of svg.getAnimations({subtree:true})) motion.currentTime = 0;
-        };
-        art.classList.add("waiting");
-        whenVisible(art, () => art.classList.remove("waiting"));
-      }
+      if (!reducedMotion.matches) return playDiagram(art);
     },
     "interactive-2d": drawExperiment,
     "scene-3d"(art, card) {
@@ -835,18 +880,21 @@
   }
 
   function illustration({scene: [sheet, tile, caption]}, decorative = false) {
-    const row = sheet === "coast" ? [10,10,2,90,82,90][tile] : Math.floor(tile / 3) * 100;
+    const square = walks.get(sheet);
+    const row = square && decorative ? square.crop[tile] : Math.floor(tile / 3) * 100;
     const position = (tile % 3) * 50 + "% " + row + "%";
     const alt = decorative ? "" : `role="img" aria-label="${esc(caption)}"`;
-    return `<span class="scene${sheet === "coast" ? " coast" : ""}" ${alt} style="--scene:url(art/${sheet}.webp) ${position}"></span>`;
+    return `<span class="scene${square ? " square" : ""}" ${alt} style="--scene:url(art/${sheet}.webp) ${position}"></span>`;
   }
 
   function renderGrid() {
     const topic = $("#topic").value;
     const normalize = text => text.toLowerCase().replace(/为什么|怎么|如何|[，。、？?]/g, "");
     const terms = normalize($("#search").value).trim().split(/\s+/);
-    const list = catalog.filter(c => {
-      if (!inSubject(c) || (topic && topic !== c.topic) || (status !== "all" && statusOf(c) !== status)) return false;
+    const walk = walks.has(topic);
+    const list = (walk ? CARDS : catalog).filter(c => {
+      if (topic && topic !== (walk ? c.scene[0] : c.topic)) return false;
+      if (!inSubject(c) || (status !== "all" && statusOf(c) !== status)) return false;
       const en = EN[c.id];
       const text = normalize([c.subject, c.topic, c.title, c.keywords, c.scene[2], c.prompt, c.essence, c.explain,
         c.flowerTitle, c.flowerExplain, volumes.find(([name]) => name === c.subject)[1], en.title, en.scene, en.prompt, en.essence,
@@ -883,13 +931,16 @@
 
   function reader(card, story) {
     const [name, english, color] = volumes.find(([s]) => s === card.subject);
-    const pages = chapters.get(name).map(c => [c.id, c.title, EN[c.id].title]);
-    if (name === "生物") pages.unshift(["garden", "浇水实验", "Water the sunflower"]);
+    const topic = $("#topic").value;
+    const walk = walks.has(topic) && card.scene[0] === topic;
+    const sequence = walk ? CARDS.filter(c => c.scene[0] === topic) : chapters.get(name);
+    const pages = sequence.map(c => [c.id, c.title, EN[c.id].title]);
+    if (!walk && name === "生物") pages.unshift(["garden", "浇水实验", "Water the sunflower"]);
     const i = pages.findIndex(([id]) => id === (story ? "garden" : card.id));
     const turn = (offset, label) => pages[i + offset]
       ? `<a href="#${pages[i + offset][0]}">${label}</a>` : '<span></span>';
     return `<nav class="turn" style="--cloth:${color}" aria-label="翻书">
-      <b>${name}${translation(english)}</b>
+      <b>${walk ? walks.get(topic).name + translation(topic) : name + translation(english)}</b>
       ${turn(-1, "← 上一页")}
       <label class="chapters">目录　${i + 1} / ${pages.length}　▾<select id="contents" aria-label="本册目录">${pages.map(([id, title, en], n) =>
         `<option value="${id}" ${n === i ? "selected" : ""}>${n + 1} / ${pages.length}　${esc(title)} · ${esc(en)}</option>`).join("")}</select></label>
@@ -947,7 +998,7 @@
       '<div class="practice"><div class="mark">' +
       '<button class="known-btn">已掌握<span class="en" lang="en">Learned</span></button><button class="review-btn">还需复习<span class="en" lang="en">Practice again</span></button>' +
       '</div><p class="mark-note" role="status"></p></div></section></article>');
-    forms[card.form](view.querySelector(".art"), card);
+    const replay = forms[card.form](view.querySelector(".art"), card);
     placeBook(view, lastBook, reducedMotion.matches);
 
     const steps = view.querySelectorAll(".steps button");
@@ -957,7 +1008,7 @@
         step.ariaPressed = i === j;
         panels[j].hidden = i !== j;
       });
-      if (i === 1 && $(".experiment").offsetWidth) view.querySelector(".replay")?.click();
+      if (i === 1 && $(".experiment").offsetWidth) replay?.();
     });
     const options = view.querySelectorAll(".reveal");
     const answer = view.querySelector(".answer");
@@ -980,8 +1031,7 @@
         answer.insertAdjacentHTML("afterbegin", `<svg class="plate" aria-hidden="true" viewBox="204 50 80 80">${pore.outerHTML}</svg>`);
       }
       if (!reducedMotion.matches) {
-        const replay = view.querySelector(".art:not(.waiting) .replay");
-        if (replay) whenVisible(view.querySelector(".art svg"), replay.onclick);
+        if (replay) whenVisible(view.querySelector(".art svg"), replay);
         answer.animate([{opacity:0, transform:"translateY(-5px)"}, {opacity:1, transform:"none"}], 230);
         selected.querySelector("b").animate({transform:["scale(.75)", "scale(1.15)", "scale(1)"]}, 260);
       }

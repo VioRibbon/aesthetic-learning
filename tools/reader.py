@@ -22,6 +22,37 @@ def check(page, stage):
     assert fits, f"{page.url.split('#')[-1]} {page.viewport_size} {stage} 版面异常，请检查插画与读数、平放书页的倾角和翻页栏间距"
 
 
+def check_animation(page):
+    page.emulate_media(reduced_motion="no-preference")
+    page.goto(home)
+    for topic in ("pond", "mountain", "coast"):
+        page.select_option("#topic", topic)
+        ids = page.locator(".card").evaluate_all("cards => cards.map(c => c.dataset.id)")
+        assert len(ids) == 6, f"{topic} 请补齐六个问题"
+        page.locator(".card").first.click()
+        page.wait_for_selector("#contents", state="attached")
+        assert page.locator("#contents option").evaluate_all("opts => opts.map(o => o.value)") == ids, "专题翻页顺序应与目录一致"
+        page.locator(".back").click()
+    page.goto(home + "#frog")
+    slider = page.locator(".playback input")
+    page.wait_for_function("document.querySelector('.playback input')?.valueAsNumber > 0")
+    page.locator(".playback button").click()
+    for step, visible in [(350, False), (800, True)]:
+        slider.fill(str(step))
+        assert page.evaluate("""() => {
+          const tracks = document.querySelector('.art svg').getAnimations({subtree:true});
+          return tracks.length && tracks.every(a => a.playState === 'paused');
+        }"""), "拖动进度条时，所有动作都应停在同一时刻"
+        assert page.evaluate("""() => {
+            const height = sel => document.querySelector(sel).getBoundingClientRect().height;
+            return height(".fore") > height(".hind") / 2;
+        }""") == visible, "蝌蚪应先露出后腿，再露出前腿"
+    slider.fill("1000")
+    page.locator(".playback button").click()
+    page.wait_for_function("document.querySelector('.playback input').valueAsNumber < 500")
+    assert page.url.endswith("#frog"), "拖动动画进度不应触发翻页"
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
     for width, height in [(375, 667), (1280, 720)]:
@@ -39,5 +70,6 @@ with sync_playwright() as pw:
             check(page, "答错提示")
             page.locator(".show-answer").click()
             check(page, "查看答案")
+        check_animation(page)
         page.close()
     browser.close()

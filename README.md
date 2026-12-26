@@ -10,15 +10,17 @@
 
 ## 按学科学习
 
-现有 36 个问题，分属 10 个学科、26 个专题。首页优先展示生物、地理和物理。选「科学」可集中浏览下表五个学科的 28 个问题。
+现有 48 个问题，分属 10 个学科、30 个专题。首页优先展示生物、地理和物理。选「科学」可集中浏览下表五个学科的 40 个问题。
 
-搜「海边」可以一起看猫眼、海豚换气、海陆风、潮汐、影长和雷声。图解下方点「再看一次」可重播，滑杆旁的 ↻ 会按当前参数重演实验。
+在「全部」或「科学」下展开「全部专题」，还可以跨学科连读。选「池塘六问」看蝌蚪长腿、蜻蜓展翅、金鱼呼吸、水黾站立、波纹和倒影。选「山间六问」看蒸发、下渗、山泉、河湾、卵石和瀑布。选「海边六问」看猫眼、海豚换气、海陆风、潮汐、影长和雷声。
+
+图解下方可暂停、拖动进度或重播。试着把蝌蚪停在前腿刚露出的时候，仔细看看尾巴。滑杆实验旁的 ↻ 会按当前参数重演实验。
 
 | 学科 | 专题 | 从哪里读起 |
 |---|---|---|
-| 生物 | 植物形态、光合作用、植物水分、细胞结构、生态系统、动物的身体 | [Biology 2e §30.4](https://openstax.org/books/biology-2e/pages/30-4-leaves) · 先辨认茎上的节，再看叶片的排列 |
-| 地理 | 地球运动、日月运动、天气与水循环、海洋与海岸 | [Astronomy 2e §4.2](https://openstax.org/books/astronomy-2e/pages/4-2-the-seasons) · 比较同一天不同纬度的昼长 |
-| 物理 | 几何光学、机械振动、光与颜色、物质与密度、声波 | University Physics [第 3 卷 §1.5](https://openstax.org/books/university-physics-volume-3/pages/1-5-dispersion) 和 [第 1 卷 §15.4](https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums) |
+| 生物 | 植物形态、光合作用、植物水分、细胞结构、生态系统、动物的身体、动物的成长 | [Biology 2e §30.4](https://openstax.org/books/biology-2e/pages/30-4-leaves) · 先辨认茎上的节，再看叶片的排列 |
+| 地理 | 地球运动、日月运动、天气与水循环、海洋与海岸、河流与地貌 | [Astronomy 2e §4.2](https://openstax.org/books/astronomy-2e/pages/4-2-the-seasons) · 比较同一天不同纬度的昼长 |
+| 物理 | 几何光学、机械振动、光与颜色、物质与密度、声波、水面与波、运动与能量 | University Physics [第 3 卷 §1.5](https://openstax.org/books/university-physics-volume-3/pages/1-5-dispersion) 和 [第 1 卷 §15.4](https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums) |
 | 化学 | 分子结构 | [Organic Chemistry §1.6](https://openstax.org/books/organic-chemistry/pages/1-6-sp3-hybrid-orbitals-and-the-structure-of-methane) · 对照甲烷结构式与空间模型 |
 | 数学 | 数列与比例、立体几何 | [Contemporary Mathematics §13.1](https://openstax.org/books/contemporary-mathematics/pages/13-1-math-and-art) 和 [Discrete Mathematics §4.3](https://discrete.openmathbooks.org/preview/sec_planar.html) |
 
@@ -86,7 +88,7 @@ python3 -m http.server 8000
 }
 ```
 
-情境插画放在 `art/` 下，每张情境图集排三列两行，每格按 4∶3 展示，海边图集保留方形原画并按场景取景，从左到右、从上到下编号 0 到 5。运行 `node --test` 检查配图是否缺失或重复，以及中英文字段、观察提示、短解释长度和练习配置。安装 Playwright 和 Chromium 后可运行 `python tools/reader.py`，检查手机和电脑上观察、讲解和答题是否超出书页。
+情境插画放在 `art/` 下，每张情境图集排三列两行，每格按 4∶3 展示，海边、池塘和山间图集保留方形原画并按场景取景，从左到右、从上到下编号 0 到 5。运行 `node --test` 检查配图是否缺失或重复，以及中英文字段、观察提示、短解释长度和练习配置。安装 Playwright 和 Chromium 后可运行 `python tools/reader.py`，检查手机和电脑上观察、讲解和答题是否超出书页。
 
 - 二维卡在 `app.js` 的 `experiments` 中按卡片 id 登记参照值、滑杆和绘图函数，三维卡在 `showModel` 中按 id 创建模型
 - 同一张卡切换观察对象时，问题、图示和讲解要一起切换。
