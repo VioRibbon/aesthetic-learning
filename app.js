@@ -875,7 +875,6 @@
   }
 
   function clearDetail() {
-    $(".flip, .opening")?.remove();
     entrance?.disconnect();
     closeModel?.();
     closeModel = null;
@@ -900,9 +899,7 @@
 
   function renderDetail(card, story) {
     const previous = $("#contents option[selected]")?.index;
-    const outgoing = $("#detail-view article");
-    const cover = document.activeElement.closest(".volume");
-    const rect = cover?.getBoundingClientRect();
+    const lastBook = $(".paperbook")?.getBoundingClientRect();
     clearDetail();
     $("#list-view").hidden = true;
     $(".lookup").hidden = true;
@@ -914,15 +911,14 @@
     const contents = $("#contents");
     view.dataset.turn = previous == null ? "open" : previous > contents.selectedIndex ? "back" : "forward";
     contents.onchange = () => location.hash = contents.value;
-    const book = $(".turn");
-    view.style.setProperty("--cloth", book.style.getPropertyValue("--cloth"));
+    view.style.setProperty("--cloth", $(".turn").style.getPropertyValue("--cloth"));
     view.style.setProperty("--position", contents.selectedIndex / Math.max(1, contents.length - 1));
     window.scrollTo(0, 0);
     if (story) {
       document.title = "浇水实验 · 知美学习";
       view.insertAdjacentHTML("afterbegin", '<article class="garden"></article>');
       showGarden($(".garden"), reducedMotion);
-      return animatePage();
+      return placeBook(view, lastBook, reducedMotion.matches);
     }
     const en = EN[card.id];
     const line = field => esc(card[field]) + translation(en[field]);
@@ -935,7 +931,7 @@
       '<div class="lead"><div>' + category(card) + "<h2>" + line("title") + "</h2></div>" +
       '<div class="print">' + illustration(card) + '</div>' +
       '<div><p class="essence">' + line("prompt") + '</p></div></div>' +
-      '<div class="experiment"><div class="readout"></div><div class="exhibit"><figure class="art"></figure></div></div>' +
+      '<div class="experiment"><div class="readout"></div><div class="exhibit"><div class="paperbook" aria-hidden="true"></div><figure class="art"></figure></div></div>' +
       '<section class="block" hidden><h3>' + (card.heading ? line("heading") : "原来是这样" + translation("How it works")) + '</h3><p>' + line("essence") + "</p>" +
       '<details class="deeper"><summary>看原理' + translation("Dig deeper") + '</summary><p>' + line("explain") + '</p>' +
       (card.aesthetic ? '<p>' + line("aesthetic") + '</p>' : '') + '</details>' +
@@ -952,12 +948,7 @@
       '<button class="known-btn">已掌握<span class="en" lang="en">Learned</span></button><button class="review-btn">还需复习<span class="en" lang="en">Practice again</span></button>' +
       '</div><p class="mark-note" role="status"></p></div></section></article>');
     forms[card.form](view.querySelector(".art"), card);
-    function animatePage() {
-      if (reducedMotion.matches) return;
-      if (outgoing) turnPage(outgoing, view);
-      else if (cover) openBook(cover, rect, view);
-    }
-    animatePage();
+    placeBook(view, lastBook, reducedMotion.matches);
 
     const steps = view.querySelectorAll(".steps button");
     const panels = view.querySelectorAll(".lead, .block");
@@ -1019,11 +1010,16 @@
     };
   }
 
-  function navigate() {
+  async function navigate() {
     const story = location.hash === "#garden";
     const card = byId.get(story ? "wilt" : location.hash.slice(1));
     if (card) {
       if (!$("#list-view").hidden) listY = scrollY;
+      else if (!reducedMotion.matches) {
+        const target = location.hash;
+        await foldScene();
+        if (target !== location.hash) return;
+      }
       renderDetail(card, story);
     } else {
       clearDetail();

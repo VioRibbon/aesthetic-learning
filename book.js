@@ -1,83 +1,61 @@
-function openBook(cover, rect, view) {
-  const jacket = cover.cloneNode(true);
-  jacket.classList.add("opening");
-  jacket.inert = true;
-  const page = view.querySelector("article");
-  page.getAnimations().forEach(animation => animation.finish());
-  const box = page.getBoundingClientRect();
-  const width = box.width / (getComputedStyle(view).getPropertyValue("--spread") === "1" ? 2 : 1);
-  const x = box.right - width;
-  jacket.style.cssText += `;left:${x}px;top:${box.y}px;width:${width}px;height:${box.height}px`;
-  document.body.append(jacket);
-  page.animate([{opacity:0},{opacity:1}],{duration:330,delay:260,fill:"backwards"});
-  const timing = {duration:1040,easing:"ease-in-out"};
-  jacket.querySelector(".jacket").animate([{opacity:1,offset:.64},{opacity:0,offset:.641},{opacity:0}],timing);
-  jacket.animate([
-    {transform:`translate(${rect.x-x}px,${rect.y-box.y-(box.height-rect.height)/2}px) scale(${rect.width/width},${rect.height/box.height})`},
-    {transform:"perspective(3500px) rotateY(-8deg)",offset:.37},
-    {transform:"perspective(3500px) rotateY(-90deg)",offset:.64},
-    {transform:"perspective(3500px) rotateY(-159deg)",opacity:1,offset:.88},
-    {transform:"perspective(3500px) rotateY(-179deg)",opacity:0}
-  ],timing).onfinish = () => jacket.remove();
+function foldScene() {
+  const pieces = document.querySelectorAll(".art, .cut");
+  return Promise.all([...pieces].map(piece => piece.animate(
+    {transform:piece.matches(".art") ? "perspective(1000px) rotateX(-78deg) scale(.86)" : "rotateX(-2deg)", opacity:0}, {duration:200, easing:"ease-in", fill:"forwards"}
+  ).finished));
 }
 
-// 每条窄纸片从上一片的外缘接起，沿书脊转动。纸面内容跟着弧度走。
-function turnPage(oldPage, view) {
-  const page = view.querySelector("article");
-  const {left, top, width, height} = page.getBoundingClientRect();
-  const spread = getComputedStyle(view).getPropertyValue("--spread") === "1";
-  const forward = view.dataset.turn === "forward";
-  const side = spread ? -1 : 1;
-  const incoming = spread === forward;
-  const spine = spread ? width / 2 : 0;
-  const layer = document.createElement("div");
-  layer.className = "flip";
-  layer.inert = true;
-  layer.style.cssText = `left:${left}px;top:${top}px;width:${width}px;height:${height}px;perspective:${width * 2.7}px`;
-  const paper = (incoming ? page : oldPage).cloneNode(true);
-  paper.querySelectorAll(".experiment,.theatre,[hidden]").forEach(el => el.remove());
-  paper.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
-  paper.style.width = width + "px";
+function placeBook(view, lastBook, still) {
+  const book = view.querySelector(".paperbook");
+  book.insertAdjacentHTML("afterbegin", '<div class="sheet"></div><div class="sheet"></div>');
+  if (still || view.dataset.turn === "open") return;
+  const box = book.getBoundingClientRect();
+  if (!box.width) return;
+  if (lastBook?.width) {
+    const x = lastBook.left + lastBook.width / 2 - box.left - box.width / 2;
+    const y = lastBook.bottom - box.bottom;
+    book.parentElement.animate([
+      {transform:`translate(${x}px,${y}px) scale(${lastBook.width / box.width})`},
+      {transform:"none"}
+    ], {duration:650, easing:"ease-in-out"});
+  }
+
+  // 相邻纸片共用一道边。外缘先抬起，书脊处稍后弯过来。
+  const side = view.dataset.turn === "forward" ? 1 : -1;
+  const count = 28, width = book.offsetWidth, size = width / 2 / count;
   const shade = document.createElement("div");
   shade.className = "shade";
-  layer.append(oldPage, shade);
-  const count = 24, size = (width - spine) / count;
-  const strips = Array.from({length:count}, (_, i) => {
+  book.append(shade);
+  const strips = Array.from({length:count}, () => {
     const strip = document.createElement("div");
     strip.className = "strip";
-    strip.style.cssText = `width:${size + .65}px;left:${spine - (spread ? size + .65 : 0)}px;transform-origin:${spread ? "right" : "left"}`;
-    const ink = paper.cloneNode(true);
-    ink.style.left = -(spine + side * i * size - (spread ? size + .65 : 0)) + "px";
-    strip.append(ink);
-    layer.append(strip);
+    strip.style.width = size + .6 + "px";
+    book.append(strip);
     return strip;
   });
-  document.body.append(layer);
   const start = performance.now();
   function frame(now) {
-    if (!layer.isConnected) return;
-    const t = Math.max(0, (now - start - 210) / 850);
-    if (t >= 1) return layer.remove();
-    if (t > 0) {
-      oldPage.style.clipPath = spread && forward ? "inset(0 50% 0 0)" : "inset(0 100% 0 0)";
+    if (!book.isConnected) return;
+    const t = Math.min(1, (now - start) / 820);
+    if (t === 1) {
+      shade.remove();
+      strips.forEach(strip => strip.remove());
+      return;
     }
-    const p = (1 - Math.cos(Math.PI * (incoming ? 1 - t : t))) / 2;
+    const p = (1 - Math.cos(Math.PI * t)) / 2;
     const lift = Math.sin(p * Math.PI);
-    let x = 0, z = 0;
+    let x = 0, z = 1;
     strips.forEach((strip, i) => {
       const u = (i + .5) / count;
-      const a = Math.PI * p + (incoming ? -1 : 1) * lift * (u * u * 1.22 - .38);
-      const dx = Math.cos(a), dz = Math.sin(a);
-      strip.style.visibility = t > 0 ? "visible" : "hidden";
-      strip.firstChild.style.opacity = dx > 0 ? 1 : .07;
-      strip.style.zIndex = Math.round(z) + 1;
-      strip.style.transform = `translate3d(${x}px,0,${z}px) rotateY(${-side * a}rad)`;
-      strip.style.setProperty("--dim", lift * (.05 + .24 * Math.max(0, dz - .6 * dx)));
-      x += side * size * dx;
+      const angle = Math.PI * p + lift * (u * u * 1.35 - .45);
+      const dx = Math.cos(angle), dz = Math.sin(angle);
+      strip.style.transform = `translate3d(${side * x}px,0,${z}px) rotateY(${side > 0 ? -angle : angle - Math.PI}rad)`;
+      strip.style.backgroundColor = `hsl(44 72% ${95 - lift * (13 + 7 * dx)}%)`;
+      x += size * dx;
       z += size * dz;
     });
-    shade.style.opacity = lift * .3;
-    shade.style.setProperty("--edge", spine + x * .75 + "px");
+    shade.style.opacity = lift * .37;
+    shade.style.setProperty("--edge", width / 2 + side * x * .7 + "px");
     requestAnimationFrame(frame);
   }
   frame(start);

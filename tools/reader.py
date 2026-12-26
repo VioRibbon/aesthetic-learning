@@ -10,13 +10,16 @@ def check(page, stage):
     fits = page.evaluate("""() => {
       const rect = sel => document.querySelector(sel).getBoundingClientRect();
       const lead = rect('.lead'), art = rect('.experiment'), nav = rect('.turn');
+      const book = rect('.paperbook'), print = rect('.print'), value = rect('.readout');
       const panel = document.querySelector('.block:not([hidden])');
       return document.documentElement.scrollWidth <= innerWidth && nav.bottom <= innerHeight + 1
         && (panel ? panel.scrollHeight <= panel.clientHeight + 1 :
-          rect('.print').width >= 75 && (lead.right <= art.left || lead.bottom <= art.top)
-          && Math.max(lead.bottom, art.bottom) <= nav.top);
+          print.width >= 75 && (lead.right <= art.left || lead.bottom <= art.top)
+          && (!value.width || print.bottom <= value.top || print.right <= value.left)
+          && book.width > 3 * book.height && book.height > 0 && book.top > art.top
+          && Math.max(lead.bottom, art.bottom, book.bottom) <= nav.top + 1);
     }""")
-    assert fits, f"{page.url.split('#')[-1]} {page.viewport_size} {stage} 超出书页或重叠，请调整正文、插画或留白"
+    assert fits, f"{page.url.split('#')[-1]} {page.viewport_size} {stage} 版面异常，请检查插画与读数、平放书页的倾角和翻页栏间距"
 
 
 with sync_playwright() as pw:
