@@ -1,0 +1,9 @@
+name: 书页检查
+on: pull_request
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check app.js && node --check garden.js
+      - run: node --test

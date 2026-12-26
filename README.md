@@ -10,12 +10,14 @@
 
 ## 按学科学习
 
-现有 30 个问题，分属 10 个学科、24 个专题。首页优先展示生物、地理和物理。选「科学」可集中浏览下表五个学科的 22 个问题。
+现有 36 个问题，分属 10 个学科、26 个专题。首页优先展示生物、地理和物理。选「科学」可集中浏览下表五个学科的 28 个问题。
+
+搜「海边」可以一起看猫眼、海豚换气、海陆风、潮汐、影长和雷声。图解下方点「再看一次」可重播，滑杆旁的 ↻ 会按当前参数重演实验。
 
 | 学科 | 专题 | 从哪里读起 |
 |---|---|---|
-| 生物 | 植物形态、光合作用、植物水分、细胞结构、生态系统 | [Biology 2e §30.4](https://openstax.org/books/biology-2e/pages/30-4-leaves) · 先辨认茎上的节，再看叶片的排列 |
-| 地理 | 地球运动、日月运动、天气与水循环 | [Astronomy 2e §4.2](https://openstax.org/books/astronomy-2e/pages/4-2-the-seasons) · 比较同一天不同纬度的昼长 |
+| 生物 | 植物形态、光合作用、植物水分、细胞结构、生态系统、动物的身体 | [Biology 2e §30.4](https://openstax.org/books/biology-2e/pages/30-4-leaves) · 先辨认茎上的节，再看叶片的排列 |
+| 地理 | 地球运动、日月运动、天气与水循环、海洋与海岸 | [Astronomy 2e §4.2](https://openstax.org/books/astronomy-2e/pages/4-2-the-seasons) · 比较同一天不同纬度的昼长 |
 | 物理 | 几何光学、机械振动、光与颜色、物质与密度、声波 | University Physics [第 3 卷 §1.5](https://openstax.org/books/university-physics-volume-3/pages/1-5-dispersion) 和 [第 1 卷 §15.4](https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums) |
 | 化学 | 分子结构 | [Organic Chemistry §1.6](https://openstax.org/books/organic-chemistry/pages/1-6-sp3-hybrid-orbitals-and-the-structure-of-methane) · 对照甲烷结构式与空间模型 |
 | 数学 | 数列与比例、立体几何 | [Contemporary Mathematics §13.1](https://openstax.org/books/contemporary-mathematics/pages/13-1-math-and-art) 和 [Discrete Mathematics §4.3](https://discrete.openmathbooks.org/preview/sec_planar.html) |
@@ -26,8 +28,8 @@
 
 | 要理解的关系 | 形式 | 例子 |
 |---|---|---|
-| 固定结构或对照 | 静态图解 `diagram` | 二进制位值 |
-| 参数关系 | 二维滑杆 `interactive-2d` | 单摆、光的色散、叶序、细胞大小做定值对照，月相对照轨道位置与所见亮面 |
+| 固定结构或对照 | 动画图解 `diagram` | 二进制位值 |
+| 参数关系 | 二维滑杆 `interactive-2d` | 单摆、光的色散、叶序、细胞大小、影长、雷声做定值对照，月相对照轨道位置与所见亮面 |
 | 空间结构 | 可拖动的三维模型 `scene-3d` | 分子的形状、地球自转与昼夜、正多面体 |
 | 顺序或因果 | 时间线（规划中） | 历史事件的先后与联系 |
 | 地理分布 | 地图（规划中） | 气候带分布 |
@@ -74,7 +76,7 @@ python3 -m http.server 8000
   prompt: "红光和紫光，哪一种偏折得更多？",
   essence: "白光包含不同颜色的光。在这块三棱镜里，紫光比红光偏得更多。",
   heading: "为什么会这样？",    // 可选，讲解小标题
-  svg: `<svg viewBox="0 0 320 200">…</svg>`,  // 静态图解或三维预览，二维卡省略
+  svg: `<svg viewBox="0 0 320 200">…</svg>`,  // 动画图解或三维预览，二维卡省略
   explain: "展开阅读的原理、公式和模型适用条件。",
   question: "各种颜色的光如果走相同的路，能分出彩色光带吗？",
   choices: ["能", "不能"], correct: 1, // 每题至少两个选项，正确选项从 0 编号
@@ -84,7 +86,7 @@ python3 -m http.server 8000
 }
 ```
 
-情境插画放在 `art/` 下，每张情境图集排三列两行，每格宽高比为 4∶3，从左到右、从上到下编号 0 到 5。运行 `node --test` 检查配图是否缺失或重复，以及中英文字段、观察提示、短解释长度和练习配置。
+情境插画放在 `art/` 下，每张情境图集排三列两行，每格按 4∶3 展示，海边图集保留方形原画并按场景取景，从左到右、从上到下编号 0 到 5。运行 `node --test` 检查配图是否缺失或重复，以及中英文字段、观察提示、短解释长度和练习配置。
 
 - 二维卡在 `app.js` 的 `experiments` 中按卡片 id 登记参照值、滑杆和绘图函数，三维卡在 `showModel` 中按 id 创建模型
 - 同一张卡切换观察对象时，问题、图示和讲解要一起切换。

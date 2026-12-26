@@ -314,7 +314,7 @@ window.CARDS = [
     ["《Biology 2e》8.2　叶绿素的吸收光谱（图 8.14）", "https://openstax.org/books/biology-2e/pages/8-2-the-light-dependent-reactions-of-photosynthesis"]
   ],
   title: "叶子为什么是绿色的？", keywords: "绿叶 树叶 叶片为什么是绿色的",
-  related: ["carbon", "sky"],
+  related: ["carbon", "sky", "cat-eyes"],
   prompt: "把一片绿叶举到亮窗前，再拿到白纸前。两次看到的绿光，走的是同一条路吗？",
   essence: "叶绿素吸收红光和蓝光较多，反射和透过叶片的光里，绿光更显眼。",
   svg: `<svg class="plate" viewBox="0 0 320 200">
@@ -502,7 +502,7 @@ window.CARDS = [
     ["《Biology 2e》46.2　生态系统的能量流动", "https://openstax.org/books/biology-2e/pages/46-2-energy-flow-through-ecosystems"]
   ],
   title: "食物链越往上，能量为什么越少？", keywords: "能量金字塔 营养级",
-  related: ["carbon", "leaf-green"],
+  related: ["carbon", "leaf-green", "dolphin"],
   prompt: "兔子吃草，狐狸吃兔子。草里储存的能量，最后能全部传给狐狸吗？",
   essence: "兔子只吃掉部分草，还要消耗能量。只有留在兔子体内的能量才可能传给狐狸。",
   svg: `<svg class="plate" viewBox="0 0 320 200">
@@ -524,7 +524,7 @@ window.CARDS = [
     ["《Astronomy 2e》4.2　四季", "https://openstax.org/books/astronomy-2e/pages/4-2-the-seasons"]
   ],
   title: "南北半球的季节为什么相反？", keywords: "四季 春夏秋冬 夏至 冬至",
-  related: ["earth", "moon"],
+  related: ["earth", "moon", "shadows"],
   prompt: "六月，北京的小朋友穿上了短袖，悉尼的小朋友却穿起了外套。图里哪一幅的北极朝太阳倾斜？",
   essence: "六月，北半球朝太阳倾斜，白天更长，阳光照得更直。半年后，南北对调。",
   svg: `<svg class="plate" viewBox="0 0 320 200">
@@ -546,7 +546,7 @@ window.CARDS = [
     ["《Astronomy 2e》4.5　月相与月球运动", "https://openstax.org/books/astronomy-2e/pages/4-5-phases-and-motions-of-the-moon"]
   ],
   title: "月亮为什么有圆缺？", keywords: "月亮为什么有时圆有时弯 月相 月牙 阴晴圆缺",
-  related: ["earth", "seasons"],
+  related: ["earth", "seasons", "tides"],
   prompt: "有时月亮像一把弯弯的镰刀。拖动滑杆，左图里被太阳照亮的那一半也变小了吗？",
   essence: "除了月食，太阳总照亮约半个月球。我们能看见的亮面却时多时少。",
   explain: "左图从北侧俯看，右图把月面北方朝上。模型把轨道简化为圆，忽略月食，大小和距离不按比例。月球绕地球运行时，朝太阳的半球始终被照亮。新月时，月球在靠近太阳的方向，亮面大多背对我们。上弦和下弦时，从地球看，月球和太阳的方向约成直角，月面看起来亮了一半。满月时，亮面几乎正对我们。平常的月相变化和月球进入地球影子的月食有不同的成因。",
@@ -593,7 +593,7 @@ window.CARDS = [
     ["NASA · 云是怎样形成的", "https://science.nasa.gov/kids/earth/how-do-clouds-form/"]
   ],
   title: "为什么一座山两侧雨量不同？", keywords: "地形雨 迎风坡 背风坡 气候",
-  related: ["clouds", "seasons"],
+  related: ["clouds", "seasons", "sea-breeze"],
   prompt: "风把湿空气从山的一边送到另一边。假如你住在山脚，哪一边更常需要带伞？",
   essence: "湿空气爬坡时变冷，容易下雨。翻过山后，空气下沉变暖，云就难形成了。",
   svg: `<svg class="plate" viewBox="0 0 320 200">
@@ -699,7 +699,7 @@ window.CARDS = [
     ["《College Physics 2e》17.2　声速、频率和波长", "https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength"]
   ],
   title: "怎样用回声估算距离？", keywords: "声音 声波 反射 测距",
-  related: ["pendulum", "refraction"],
+  related: ["thunder", "pendulum", "refraction"],
   prompt: "朝山谷对面的岩壁拍一下手，过一会儿又听到一声。图里的两支箭头，哪一支代表回来的声音？",
   essence: "常温空气中，声音每秒约走 340 米。它跑了个来回，算距离要把路程除以 2。",
   svg: `<svg class="plate" viewBox="0 0 320 200">
@@ -715,5 +715,189 @@ window.CARDS = [
   choices: ["约 170 米", "约 340 米"], correct: 0,
   hint: "声音用一秒钟跑了一个来回。到墙边只需要跑一半的路。",
   answer: "约 170 米。声音在这一秒里走了大约 340 米，去和回各走了一半。"
+},
+{
+  id: "cat-eyes", form: "diagram", subject: "生物", accent: "#4a7c59",
+  scene: ["coast", 0, "海边窗台上，橘猫的眼睛里有一道黑色的细缝。"],
+  topic: "动物的身体", sources: [
+    ["华盛顿州立大学兽医教学医院 · 猫眼的结构", "https://hospital.vetmed.wsu.edu/2022/01/03/examining-and-medicating-a-cats-eyes/"],
+    ["康奈尔大学兽医学院 · 虹膜与瞳孔", "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-vision-problems-host-possible-causes"]
+  ],
+  title: "猫的瞳孔怎么变成了一条缝？", keywords: "海边 seaside 瞳孔 虹膜 猫眼",
+  related: ["dolphin", "refraction"],
+  prompt: "橘猫从屋里走到阳光下。盯住眼睛中间的黑色部分。",
+  heading: "瞳孔是个开口",
+  essence: "光线变强，猫的瞳孔通常会缩成竖缝，让更少的光进入眼睛。",
+  svg: `<svg class="plate" viewBox="0 0 320 200">
+    <defs>
+      <radialGradient id="iris"><stop stop-color="#302518"/><stop offset=".45" stop-color="#b3cb4d"/><stop offset=".8" stop-color="#6f9843"/><stop offset="1" stop-color="#244f3e"/></radialGradient>
+      <g id="cat-eye">
+        <path fill="#d6883c" d="M-67 1Q-54-52-18-51L0-38 22-52Q54-47 67 1Q46 54 0 52Q-47 53-67 1Z"/>
+        <path fill="#382a20" d="M-64-4Q-22-78 58-15L66 11Q12 66-53 20Z"/>
+        <ellipse rx="45" ry="41" fill="url(#iris)"/>
+        ${Array.from({length:44},(_,i)=>`<path stroke="#ffef9270" stroke-width="1" transform="rotate(${i*360/44})" d="M0 -${i%3+34}V-19"/>`).join("")}
+      </g>
+    </defs>
+    ${[80,240].map((x,i)=>`<g transform="translate(${x} 87)">
+      <use href="#cat-eye"/><ellipse class="${i?"pupil":""}" rx="${i?4:29}" ry="33" fill="#162021"/>
+      <ellipse cx="-13" cy="-18" rx="9" ry="5" fill="#fff" opacity=".84"/><circle cx="-2" cy="-11" r="2" fill="#fff"/>
+    </g>`).join("")}
+    <text x="80" y="175">屋里 · 较暗</text><text x="240" y="175">窗边 · 明亮</text>
+  </svg>`,
+  explain: "那道黑缝叫瞳孔，是眼睛里有颜色的那一圈（虹膜）中央的开口。虹膜里的肌肉能调节开口大小。光线暗下来，瞳孔通常会变大，帮助猫接收更多光线。",
+  question: "橘猫又走进昏暗的屋里。瞳孔通常会怎样？",
+  choices: ["变窄", "变大"], correct: 1,
+  hint: "屋里光线弱，眼睛需要让更多光进来。",
+  answer: "瞳孔变大，同样暗的环境下，进入眼睛的光就更多。"
+},
+{
+  id: "dolphin", form: "diagram", subject: "生物", accent: "#4a7c59",
+  scene: ["coast", 1, "一只海豚浮出海面，头顶刚好露在空气里。"],
+  topic: "动物的身体", sources: [
+    ["海豚研究中心 · 海豚的生理结构与呼吸", "https://dolphins.org/dolphin-information/physiology/"]
+  ],
+  title: "海豚为什么总要浮上来？", keywords: "海边 seaside 鲸豚 鲸鱼 呼吸 换气 哺乳动物",
+  related: ["sea-breeze", "stomata"],
+  prompt: "船边传来一声“噗”。看看海豚换气时，头上哪一处露出了水面。",
+  heading: "用肺吸空气",
+  essence: "海豚用肺呼吸。它得把头顶的呼吸孔露出水面，才能吸进空气。",
+  svg: `<svg class="plate" viewBox="0 0 320 200">
+    <defs>
+      <linearGradient id="back" x2=".15" y2="1"><stop stop-color="#91c2d5"/><stop offset=".53" stop-color="#457e9e"/><stop offset="1" stop-color="#163c62"/></linearGradient>
+      <linearGradient id="water" x2="0" y2="1"><stop stop-color="#70decc" stop-opacity=".42"/><stop offset="1" stop-color="#2f8fb8" stop-opacity=".82"/></linearGradient>
+    </defs>
+    <clipPath id="bay"><rect x="8" y="37" width="304" height="116" rx="12"/></clipPath>
+    <rect x="8" y="37" width="304" height="116" rx="12" fill="#d7eff4"/>
+    <g clip-path="url(#bay)"><g class="surfacing">
+      <path fill="url(#back)" stroke="#234c6b" d="M43 129Q54 111 111 86Q121 65 150 64Q139 74 144 78C180 69 229 63 242 87Q244 91 266 88Q284 89 272 96C243 117 205 119 179 117Q158 138 133 134Q148 121 147 114Q90 112 43 129Z"/>
+      <path fill="#e3f2ee" d="M55 125Q116 99 177 108Q219 116 273 94Q261 110 189 120L174 114Q122 103 55 125"/>
+      <path stroke="#234c6b" d="M236 99Q253 100 272 94"/>
+      <circle cx="223" cy="94" r="3.6" fill="#0a273b"/><circle cx="224" cy="93" r="1" fill="white"/>
+      <ellipse cx="200" cy="70" rx="5" ry="1.7" fill="#172a40"/>
+      <path d="M46 128Q42 110 20 110Q25 121 35 128Q23 131 20 146Q39 142 46 128" fill="#34678a"/>
+    </g></g>
+    <path fill="url(#water)" d="M8 85Q48 81 88 85T168 85T248 85T312 85V144Q312 153 302 153H18Q8 153 8 144Z"/>
+    <path stroke="#187295" d="M8 85Q48 81 88 85T168 85T248 85T312 85"/>
+    <g class="breath"><path stroke="#2d6c83" d="M167 26H203L200 62"/><text x="137" y="30">呼吸孔</text>
+      <path stroke="#4886a3" class="exhale" d="M195 60Q193 46 179 40m9 2-9-2 2 8"/>
+      <path stroke="#a84d26" class="inhale" d="M226 40Q211 42 207 60l-3-9m3 9 8-5"/></g>
+    <text x="80" y="177">先呼气</text><text x="240" y="177">再吸气</text>
+  </svg>`,
+  explain: "海豚是哺乳动物。它没有鱼鳃，不能像鱼那样从水中获取氧气。浮上来时，它通过头顶的呼吸孔呼出气体，再吸入空气。潜水时，呼吸孔紧闭。",
+  question: "海豚换气，必须把整个身体跳出水面吗？",
+  choices: ["只要露出呼吸孔", "必须跳出来"], correct: 0,
+  hint: "想想空气从哪里进入海豚的身体。",
+  answer: "头顶的呼吸孔接触到空气，海豚就能换气。"
+},
+{
+  id: "sea-breeze", form: "diagram", subject: "地理", accent: "#24665f",
+  scene: ["coast", 2, "海边的风向袋朝着沙丘飘，风是从哪边来的？"],
+  topic: "天气与水循环", sources: [
+    ["美国国家气象局 · 夏威夷的海风和陆风", "https://www.weather.gov/hfo/kids"]
+  ],
+  title: "白天吹向岸的风，夜里会掉头吗？", keywords: "海边 seaside 陆风 海陆风 风向 温差",
+  related: ["tides", "rain-shadow"],
+  prompt: "海在左，陆地在右。沿着贴近地面的蓝箭头，看看风从哪边来。",
+  heading: "风从哪边来？",
+  essence: "晴天里，如果没有别的强风，白天常吹海风，夜里可能改吹陆风。",
+  svg: `<svg class="plate" viewBox="0 0 320 200">
+    ${[6,166].map((x,i)=>`<g transform="translate(${x} 0)">
+      <rect y="12" width="148" height="135" rx="10" fill="${i?'#2e4c68':'#d2edf5'}"/>
+      <circle cx="${i?126:22}" cy="32" r="12" fill="${i?'#fff5bf':'#f5ab3b'}"/>
+      ${i?'<circle cx="131" cy="28" r="10" fill="#2e4c68"/>':''}
+      <text x="${i?64:85}" y="61" style="fill:${i?'#fff4d8':'#823818'}">暖空气</text>
+      <path fill="#438da9" d="M0 114H94V147H0Z"/><path stroke="#b3e9ee" d="M6 121h23m4 11h31m-17-9h9"/>
+      <path fill="#eaba77" d="M56 147Q83 99 148 98V147Z"/>
+      <path stroke="#779c4a" stroke-width="6" d="M100 108Q126 99 145 100"/>
+      <g transform="${i?'translate(148) scale(-1 1)':''}">
+        <path class="trace" pathLength="1" stroke="${i?'#91eeff':'#156392'}" stroke-width="3.5" d="M20 91H121l-10-7m10 7-10 7"/>
+        <path class="trace" pathLength="1" stroke="${i?'#ffc584':'#b3532b'}" stroke-width="3" d="M120 77Q134 55 112 41l2 9m-2-9 10-1"/>
+      </g>
+      <g style="font-weight:bold"><text x="34" y="140" style="fill:white">海</text><text x="118" y="140">陆</text></g>
+      <text x="74" y="177">${i?'夜里 · 陆风':'白天 · 海风'}</text>
+    </g>`).join("")}
+  </svg>`,
+  explain: "白天，陆地通常比海面升温快。陆地上方的空气受热上升，海上较凉的空气贴近地面补过来。夜里陆地降温快，海面相对暖，近地面的风可能反过来。遇上强风，这种变化就不一定明显。",
+  question: "傍晚，风从陆地吹向海面，该叫它什么？",
+  choices: ["海风", "陆风"], correct: 1,
+  hint: "风的名字取决于它从哪里来。",
+  answer: "陆风从陆地吹向海面，海风则从海上吹向陆地。"
+},
+{
+  id: "tides", form: "diagram", subject: "地理", accent: "#24665f",
+  scene: ["coast", 3, "早上还浮着的小渔船，怎么停在湿沙上了？"],
+  topic: "海洋与海岸", sources: [
+    ["美国国家海洋局 · 什么是潮汐", "https://oceanservice.noaa.gov/facts/tides.html"],
+    ["美国国家海洋局 · 太阴日与潮汐周期", "https://oceanservice.noaa.gov/facts/tidefrequency.html"],
+    ["美国国家海洋局 · 各地的潮汐类型", "https://oceanservice.noaa.gov/education/tutorial_tides/tides07_cycles.html"]
+  ],
+  title: "海水为什么会涨落？", keywords: "海边 seaside 潮水 潮汐 涨潮 退潮 引力",
+  related: ["shadows", "moon"],
+  prompt: "盯住码头柱子上的红线。水面升高时，小船和红线谁会跟着动？",
+  heading: "小船随水升降",
+  essence: "月球和太阳对地球各处的引力有差别，使海面有规律地升降，形成潮汐。",
+  svg: `<svg class="plate" viewBox="0 0 320 200">
+    <defs>
+      <linearGradient id="tide-sea" x2="0" y2="1"><stop stop-color="#74dbd1"/><stop offset="1" stop-color="#256c96"/></linearGradient>
+      <clipPath id="harbor"><rect x="9" y="12" width="302" height="141" rx="10"/></clipPath>
+    </defs>
+    <g clip-path="url(#harbor)">
+      <path fill="#cbe7f1" d="M9 12H311V153H9Z"/>
+      <path fill="#849f89" d="M9 98Q67 32 132 97Q247 43 311 72V153H9Z"/>
+      <path fill="#e7c088" d="M9 134L311 118V153H9Z"/>
+      <path fill="#975634" stroke="#704027" d="M53 42h21v101H53Z"/><path stroke="#fff1c8" stroke-width="4" d="M58 50v77"/>
+      <path stroke="#c33522" stroke-width="7" d="M51 61h25"/><path stroke="#994229" d="M34 61H49"/><text x="32" y="53">红线</text>
+      <g class="tide">
+        <path fill="url(#tide-sea)" fill-opacity=".87" d="M9 73Q51 69 92 73T176 73T260 73T311 73V160H9Z"/>
+        <path stroke="#fff" d="M26 81h24m49 7h33m72 9h67m-159 7h48m118-26h22"/>
+        <path fill="#f5e3c4" stroke="#734d3a" d="M145 57V33H194L209 57Z"/><path stroke="#99462e" stroke-width="5" d="M141 33H198"/>
+        <path stroke="#285265" stroke-width="9" d="M156 44h8m13 0h12"/>
+        <path fill="#d57b28" stroke="#7d4626" d="M119 54Q176 62 251 49L227 74H134Z"/>
+        <path stroke="#fff2d6" stroke-width="4" d="M128 60Q186 68 240 56"/>
+        <path stroke="#275874" stroke-width="3" d="M127 74h109"/>
+      </g>
+    </g>
+    <text x="160" y="177">同一个码头 · 水面升高</text>
+  </svg>`,
+  explain: "月球对靠近它的一侧拉得更强，对远离它的一侧拉得更弱。太阳也有类似的作用。海水在这些作用下运动，海岸和海底的形状也会影响潮汐。有的海岸在约 24 小时 50 分钟里有两次高潮，有的只有一次。图中把几小时的变化加快了。",
+  question: "涨潮时，码头柱子露出水面的部分会怎样？",
+  choices: ["变长", "变短", "不变"], correct: 1,
+  hint: "柱子固定在海底，水面在升高。",
+  answer: "水淹过了更多的柱身，水面以上的部分就短了。"
+},
+{
+  id: "shadows", form: "interactive-2d", subject: "物理", accent: "#3a6ea5",
+  scene: ["coast", 4, "沙滩上的红白杆，拖着一条斜斜的长影子。"],
+  topic: "几何光学", sources: [
+    ["得克萨斯农工大学 · 立杆测影实验", "https://people.tamu.edu/~kevinkrisciunas/gnomon.html"]
+  ],
+  title: "太阳越高，影子越短吗？", keywords: "海边 seaside 日影 光的直线传播 太阳高度角",
+  related: ["thunder", "seasons"],
+  prompt: "两根杆都高 1 米。把右边的太阳调低，看看影子尖端往哪儿走。",
+  heading: "看杆顶那束光",
+  essence: "同一根直杆立在平地上，太阳越高，光越接近竖直，影子就越短。",
+  explain: "看那条擦过杆顶的光线。它和地面相交的地方就是影子尖端。杆、影子和光线围成直角三角形。太阳光线与水平面的夹角叫太阳高度角。影长等于杆高除以这个角的正切值。",
+  question: "太阳高度角是 45°，1 米高的杆投下多长的影子？",
+  choices: ["0.5 米", "1 米", "2 米"], correct: 1,
+  hint: "把滑杆拖到 45°，比较杆和影子。",
+  answer: "这时直角三角形的两条直角边一样长，影长也是 1 米。"
+},
+{
+  id: "thunder", form: "interactive-2d", subject: "物理", accent: "#3a6ea5",
+  scene: ["coast", 5, "海面上空亮了一下，过了一会儿才听见雷声。"],
+  topic: "声波", sources: [
+    ["美国国家气象局 · 雷声的产生", "https://www.weather.gov/safety/lightning-science-thunder"],
+    ["《University Physics》第 1 卷 17.2　声速", "https://openstax.org/books/university-physics-volume-1/pages/17-2-speed-of-sound"]
+  ],
+  title: "为什么雷声比闪电晚到？", keywords: "海边 seaside 打雷 闪电 光速 声速 雷电",
+  related: ["echo", "clouds"],
+  prompt: "把右边的闪电调远。看加速演示，哪边的声波先到灯塔？",
+  heading: "光先到，声音后到",
+  essence: "闪电的光比雷声传播得快得多。离闪电越远，通常等得越久。",
+  explain: "闪电让周围的空气迅速升温、膨胀，产生雷声。把闪电简化成一个发声点，忽略光传播的时间，取空气中声速约每秒 340 米。声音只走一趟，等待时间约等于距离除以声速。图中声波加速播放。",
+  question: "闪电离灯塔 1 020 米，约几秒后雷声到达？",
+  choices: ["约 3 秒", "约 6 秒"], correct: 0,
+  hint: "雷声直接传到灯塔，需要像回声那样往返吗？",
+  answer: "只走一趟。1 020 除以 340，约为 3 秒。"
 }
 ];

@@ -7,6 +7,20 @@ global.window = {};
 require("./data.js");
 require("./en.js");
 
+test("每个问题都能从目录和「接着问」正确打开", () => {
+  const ids = new Set(window.CARDS.map(card => card.id));
+  assert.equal(ids.size, window.CARDS.length, "问题编号重复会打开错误的书页，请更换重复的 id");
+  for (const {id, form, svg, related} of window.CARDS) {
+    assert.match(id, /^[a-z0-9-]+$/, "请用小写字母、数字和连字符设置书页地址");
+    assert.ok(["diagram", "interactive-2d", "scene-3d"].includes(form), `${id} 请使用已注册的书页形式`);
+    if (form === "diagram") assert.match(svg, /<svg\b/, `${id} 请补上图解`);
+    assert.ok(Array.isArray(related), `${id} 请把关联页编号放在数组里`);
+    for (const target of related) {
+      assert.ok(ids.has(target) && target !== id, `${id} 请将关联问题 ${target} 换成其他现有书页的 id`);
+    }
+  }
+});
+
 test("每个问题都有独立的情境插画", () => {
   assert.ok(existsSync(`${__dirname}/art/sunflower.webp`), "请补齐叶序切换到向日葵时的花盘插图");
   const used = new Set();

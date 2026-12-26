@@ -403,5 +403,77 @@ window.EN = {
     "hint": "Which plan lets you try recalling the words another day?",
     "answer": "Try 10 minutes today, 10 tomorrow and 10 a few days later. Adjust the gaps as you learn which words are hard to remember.",
     "aesthetic": "The lines compare review with no review. They do not compare two review schedules."
+  },
+  "cat-eyes": {
+    "scene": "A ginger cat sits by the sea. Each eye has a thin black slit.",
+    "title": "Why do a cat’s pupils turn into slits?",
+    "prompt": "The cat steps into the sun. Watch the black center of each eye.",
+    "heading": "An opening for light",
+    "essence": "In bright light, a cat’s pupils usually narrow to vertical slits, letting in less light.",
+    "explain": "The pupil is an opening in the colored part of the eye, the iris. Muscles in the iris change its size. In dim light the pupil usually widens to let in more light.",
+    "question": "The cat goes back into a dim room. What do its pupils usually do?",
+    "choices": ["Narrow", "Widen"],
+    "hint": "In dim light, the eyes need to collect more light.",
+    "answer": "Wider pupils let in more light at the same light level."
+  },
+  "dolphin": {
+    "scene": "A dolphin surfaces, just clearing the water with the top of its head.",
+    "title": "Why do dolphins come up for air?",
+    "prompt": "You hear a puff beside the boat. Which part of the dolphin’s head breaks the surface?",
+    "heading": "Lungs need air",
+    "essence": "Dolphins use lungs. They need to bring the blowhole on top of the head above water to breathe air.",
+    "explain": "Dolphins are mammals. Unlike fish, they have no gills to take oxygen from water. At the surface a dolphin breathes out and then in through its blowhole. The opening seals shut during dives.",
+    "question": "Does a dolphin need to leap clear of the water to breathe?",
+    "choices": ["Just expose the blowhole", "Jump all the way out"],
+    "hint": "Where does air enter the dolphin’s body?",
+    "answer": "The dolphin can breathe once its blowhole is above water."
+  },
+  "sea-breeze": {
+    "scene": "A windsock points toward the dunes. Where is the wind coming from?",
+    "title": "Can a sea breeze reverse at night?",
+    "prompt": "The sea is on the left. Follow the blue arrows near the ground in each picture.",
+    "heading": "Where does the wind come from?",
+    "essence": "On clear, calm days a sea breeze often develops. At night a land breeze may take its place.",
+    "explain": "Land usually heats up faster than the sea during the day. Warm air rises over land and cooler air flows in from the sea. At night land cools faster, leaving the sea warmer. Surface winds may reverse. Strong winds can disrupt this pattern.",
+    "question": "A breeze blows from land toward the sea. What is it called?",
+    "choices": ["Sea breeze", "Land breeze"],
+    "hint": "A wind is named for where it comes from.",
+    "answer": "A land breeze blows out to sea. A sea breeze blows toward land."
+  },
+  "tides": {
+    "scene": "This boat was afloat this morning. Why is it resting on wet sand?",
+    "title": "What makes the tides rise and fall?",
+    "prompt": "Watch the red mark on the post. Which rises with the water, the boat or the mark?",
+    "heading": "The boat follows the tide",
+    "essence": "The Moon and Sun pull unevenly across Earth. This causes the regular rise and fall of sea level called tides.",
+    "explain": "The Moon pulls more strongly on the near side of Earth than the far side. The Sun also pulls unevenly. The shape of the coast and seafloor affects the tides. In a lunar day (about 24 hours and 50 minutes), some coasts see two high tides and others just one. The animation speeds up several hours.",
+    "question": "As the tide rises, what happens to the part of the post above water?",
+    "choices": ["Longer", "Shorter", "No change"],
+    "hint": "The post is fixed. The water level rises.",
+    "answer": "Water covers more of the post, so less of it sticks out."
+  },
+  "shadows": {
+    "scene": "A striped pole casts a long shadow on the sand.",
+    "title": "Does a higher Sun mean a shorter shadow?",
+    "prompt": "Both poles are one meter tall. Lower the Sun on the right. Where does the shadow tip go?",
+    "heading": "Trace the ray over the pole",
+    "essence": "On level ground, a vertical pole casts a shorter shadow as the Sun climbs higher.",
+    "explain": "Trace the ray past the top of the pole to the ground. It marks the shadow tip. The ray, pole and shadow form a right triangle. Divide the pole height by the tangent of the Sun’s angle above the horizon to find the shadow length.",
+    "question": "At a solar elevation of 45°, how long is the shadow of a 1 m pole?",
+    "choices": ["0.5 m", "1 m", "2 m"],
+    "hint": "Set the slider to 45° and compare the two lengths.",
+    "answer": "The legs of the right triangle are equal, so the shadow is also 1 m long."
+  },
+  "thunder": {
+    "scene": "The sky lights up over the sea. Thunder follows a few seconds later.",
+    "title": "Why do we see lightning before we hear thunder?",
+    "prompt": "Move the right bolt farther away. In this sped-up view, which sound wave reaches its lighthouse first?",
+    "heading": "Light arrives first",
+    "essence": "Light travels much faster than sound. The farther away the lightning, the longer the usual delay.",
+    "explain": "Lightning heats the air so quickly that it expands, creating thunder. Model the flash as a single point. Ignore light travel time and use a sound speed of about 340 meters per second. The one-way delay is distance divided by speed. The animation is sped up.",
+    "question": "Lightning strikes 1,020 m away. When will thunder reach the lighthouse?",
+    "choices": ["About 3 s", "About 6 s"],
+    "hint": "Does this sound have to travel back like an echo?",
+    "answer": "Sound makes a one-way trip. Divide 1,020 by 340 to get about 3 seconds."
   }
 };

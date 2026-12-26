@@ -111,6 +111,12 @@
     diagram(art, card) {
       art.innerHTML = card.svg;
       if (!reducedMotion.matches) {
+        art.insertAdjacentHTML("beforeend", '<button class="replay">↻ 再看一次' + translation("Replay") + '</button>');
+        art.querySelector(".replay").onclick = () => {
+          const svg = art.querySelector("svg");
+          svg.style.setProperty("--intro", "0s");
+          for (const motion of svg.getAnimations({subtree:true})) motion.currentTime = 0;
+        };
         art.classList.add("waiting");
         whenVisible(art, () => art.classList.remove("waiting"));
       }
@@ -126,6 +132,8 @@
 
   const rad = Math.PI / 180, ink = "#2b2620", red = "#b03a2e", blue = "#3a6ea5";
   const experiments = {
+    shadows: { label: "太阳高度角", unit: "°", min: 30, max: 75, step: 1, value: 60, reference: 45, draw: shadow },
+    thunder: { label: "闪电距离", unit: " 米", min: 340, max: 3060, step: 340, value: 2040, reference: 1020, draw: thunder },
     moon: { label: "从新月起转过", unit: "°", min: 0, max: 360, step: 15, value: 60, draw: moon },
     "cell-size": { label: "棱长", unit: "", min: 1, max: 4, step: 1, value: 2, reference: 1, draw: cellSize },
     pendulum: { label: "摆长", unit: " 米", min: .25, max: 1.25, step: .05, value: 1, reference: .25, draw: pendulum },
@@ -173,11 +181,13 @@
       ctx.scale(3, 3);
       ctx.font = '14px "Microsoft YaHei", sans-serif';
       ctx.lineCap = "round";
-      if (draw === pendulum) cell.insertAdjacentHTML("beforeend", "<b></b>");
+      if ([pendulum, thunder, shadow].includes(draw)) cell.insertAdjacentHTML("beforeend", "<b></b>");
       function set(n) {
         cell.firstChild.textContent = draw === moon ? (fixed ? "俯看月球轨道" : "从地球看月相") :
           (fixed ? "固定 " : "") + (draw === cellSize ? "棱长 " : "") + n + unit;
         if (draw === pendulum) cell.lastChild.textContent = "周期 " + period(n).toFixed(3) + " 秒";
+        if (draw === shadow) cell.lastChild.textContent = "影长 " + (1 / Math.tan(n * rad)).toFixed(2) + " 米";
+        if (draw === thunder) cell.lastChild.textContent = "约 " + n / 340 + " 秒";
       }
       set(initial);
       return {set, paint(n, progress) {
@@ -249,12 +259,22 @@
     input.oninput();
     if (draw === moon && !lunar.complete) lunar.decode().then(() => { if (art.isConnected) paint(); });
     if (draw === pendulum) animate(art, dt => { time += dt; paint(); });
-    else if (!reducedMotion.matches) whenVisible(art, () => trace(800));
+    else if (!reducedMotion.matches) {
+      const replay = document.createElement("button");
+      replay.textContent = "↻";
+      replay.ariaLabel = "重播实验 Replay";
+      replay.onclick = () => trace();
+      art.querySelector("figcaption").append(replay);
+      if (draw === thunder) input.onchange = () => trace();
+      whenVisible(art, () => trace(800));
+    }
     function trace(delay = 0) {
+      entrance?.disconnect();
+      cancelAnimationFrame(frame);
       const start = performance.now() + delay;
       function stepFrame(now) {
         if (!art.isConnected) return;
-        const progress = Math.max(0, Math.min(1, (now - start) / 1200));
+        const progress = Math.max(0, Math.min(1, (now - start) / (draw === thunder ? 3600 : 1200)));
         paint(progress);
         if (progress < 1) frame = requestAnimationFrame(stepFrame);
       }
@@ -277,6 +297,68 @@
   }
 
   const period = length => 2 * Math.PI * Math.sqrt(length / 9.81);
+
+  function shadow(ctx, angle, {progress}) {
+    const a = angle * rad, end = 60 + 72 / Math.tan(a);
+    const x = 60 - 47 * Math.cos(a), y = 73 - 47 * Math.sin(a);
+    const sand = ctx.createLinearGradient(0, 116, 0, 174);
+    sand.addColorStop(0, "#edd096");
+    sand.addColorStop(1, "#fff3ce");
+    ctx.fillStyle = sand;
+    ctx.beginPath();
+    ctx.ellipse(104, 145, 99, 28, 0, 0, Math.PI * 2);
+    ctx.fill();
+    dot(ctx, x, y, 18, "#ffdf853d");
+    dot(ctx, x, y, 12, "#ffbd38");
+    line(ctx, "#df9028", 1.8, x, y, 60, 73, 60 + (end - 60) * progress, 73 + 72 * progress);
+    line(ctx, "#635342", 6, 60, 145, 60 + (end - 60) * progress, 145);
+    line(ctx, "#a93723", 8, 60, 73, 60, 145);
+    ctx.fillStyle = "#fff8ed";
+    for (let y = 79; y < 145; y += 16) ctx.fillRect(56, y, 8, 7);
+    ctx.fillStyle = ink;
+    ctx.fillText("1 米", 20, 117);
+  }
+
+  function thunder(ctx, meters, {progress}) {
+    const x = 180 - meters / 20, front = x + 153 * progress;
+    const sky = ctx.createLinearGradient(0, 8, 0, 177);
+    sky.addColorStop(0, "#424b72");
+    sky.addColorStop(.74, "#ada9cc");
+    sky.addColorStop(.75, "#4a98ab");
+    sky.addColorStop(1, "#245676");
+    ctx.fillStyle = sky;
+    ctx.beginPath();
+    ctx.roundRect(5, 8, 198, 169, 12);
+    ctx.fill();
+    for (let i = 0; i < 8; i++) line(ctx, "#b4e2f5aa", 1.5, 14 + i * 22, 146 + i%3*9, 26 + i * 22, 146 + i%3*9);
+    line(ctx, "#444259", 14, 162, 157, 179, 145, 196, 151);
+    line(ctx, "#fff6e5", 13, 180, 107, 180, 141);
+    ctx.fillStyle = "#bc4735";
+    ctx.fillRect(173, 119, 14, 8);
+    line(ctx, "#752b29", 4, 171, 101, 180, 94, 189, 101);
+    ctx.save();
+    ctx.shadowColor = "#fff1aa";
+    ctx.shadowBlur = 16;
+    line(ctx, "#fffcd3", 3, x + 6, 37, x - 9, 62, x + 3, 60, x - 8, 83, x + 6, 80, x, 109);
+    dot(ctx, 180, 107, 5, "#fff799");
+    ctx.restore();
+    line(ctx, "#fff8ce", 1, x, 109, 180, 109);
+    for (let i = 0; i < 3 && front < 180; i++) {
+      const right = front - i * 6;
+      if (right <= x) continue;
+      ctx.beginPath();
+      ctx.arc(right - 21, 109, 21, -.75, .75);
+      ctx.strokeStyle = "#113750";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+    if (front >= 180) {
+      dot(ctx, 180, 107, 14, "#fff1a04a");
+      ctx.fillStyle = "#fff";
+      ctx.font = 'bold 15px "Microsoft YaHei", sans-serif';
+      ctx.fillText("雷声到了", 73, 31);
+    }
+  }
 
   function cellSize(ctx, n, {progress}) {
     ctx.save();
@@ -752,9 +834,10 @@
   }
 
   function illustration({scene: [sheet, tile, caption]}, decorative = false) {
-    const position = (tile % 3) * 50 + "% " + Math.floor(tile / 3) * 100 + "%";
+    const row = sheet === "coast" ? [10,10,2,90,82,90][tile] : Math.floor(tile / 3) * 100;
+    const position = (tile % 3) * 50 + "% " + row + "%";
     const alt = decorative ? "" : `role="img" aria-label="${esc(caption)}"`;
-    return `<span class="scene" ${alt} style="--scene:url(art/${sheet}.webp) ${position}"></span>`;
+    return `<span class="scene${sheet === "coast" ? " coast" : ""}" ${alt} style="--scene:url(art/${sheet}.webp) ${position}"></span>`;
   }
 
   function renderGrid() {
@@ -858,8 +941,9 @@
     forms[card.form](view.querySelector(".art"), card);
 
     const next = contents.options[contents.selectedIndex + 1];
-    if (next) $(".practice").insertAdjacentHTML("beforeend",
-      `<a class="continue" href="#${next.value}">下一页　${esc(byId.get(next.value).title)} →${translation(EN[next.value].title)}</a>`);
+    $(".practice").insertAdjacentHTML("beforeend", next
+      ? `<a class="continue" href="#${next.value}">下一页　${esc(byId.get(next.value).title)} →${translation(EN[next.value].title)}</a>`
+      : `<a class="continue" href="#">← ${$(".back").textContent}${translation($(".desk").hidden ? "Back to results" : "Back to shelf")}</a>`);
     const options = view.querySelectorAll(".reveal");
     const answer = view.querySelector(".answer");
     const show = view.querySelector(".show-answer");
@@ -883,11 +967,8 @@
         answer.insertAdjacentHTML("afterbegin", `<svg class="plate" aria-hidden="true" viewBox="204 50 80 80">${pore.outerHTML}</svg>`);
       }
       if (!reducedMotion.matches) {
-        const svg = card.form === "diagram" && view.querySelector(".art:not(.waiting) svg");
-        if (svg) whenVisible(svg, () => {
-          svg.style.setProperty("--intro", "0s");
-          for (const motion of svg.getAnimations({subtree:true})) motion.currentTime = 0;
-        });
+        const replay = view.querySelector(".art:not(.waiting) .replay");
+        if (replay) whenVisible(view.querySelector(".art svg"), replay.onclick);
         answer.animate([{opacity:0, transform:"translateY(-5px)"}, {opacity:1, transform:"none"}], 230);
         selected.querySelector("b").animate({transform:["scale(.75)", "scale(1.15)", "scale(1)"]}, 260);
       }

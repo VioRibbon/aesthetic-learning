@@ -132,6 +132,7 @@ button .en,.primary .en,summary .en,.turn .en,.block h3 .en{display:inline;font-
 
 .scene{display:block;position:relative;overflow:hidden;aspect-ratio:4/3}
 .scene::before{content:"";position:absolute;inset:-1%;background:var(--scene)/300% 200%}
+.coast::before{background-size:300% auto}
 .card .scene{margin-bottom:14px;border-radius:4px}
 .art svg,.art canvas{width:100%;height:auto;display:block;margin:auto}
 .plate{fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -170,7 +171,7 @@ button .en,.primary .en,summary .en,.turn .en,.block h3 .en{display:inline;font-
 .compare>div+div{border-left:1px solid var(--line);color:#235075}
 .compare b{font-weight:500}
 .pendulum canvas{max-width:210px}
-.detail :is(.phyllotaxis,.cell-size,.moon) canvas{max-width:300px}
+.detail :is(.phyllotaxis,.cell-size,.moon,.shadows,.thunder) canvas{max-width:300px}
 .readout .phase{font:800 28px var(--serif);color:var(--vermilion)}
 .detail .dispersion canvas{max-width:440px}
 .methane svg{max-width:280px}
@@ -300,12 +301,16 @@ footer{
 .detail .art{display:grid;grid-template-rows:subgrid;grid-row:1/3;min-width:0;padding:0;transform-origin:50% 80%;animation:unfold .75s .59s cubic-bezier(.22,.74,.25,1) both;background:none;border:0}
 .detail .art>svg,.detail .art>canvas,.detail .art>div>canvas{filter:drop-shadow(0 2px 1px #fffef6) drop-shadow(2px 4px 4px #4a3b1c23)}
 .detail .art>svg,.detail .art>canvas{margin-bottom:0}
-.exhibit:has(.pendulum,.cell-size,.dispersion) .paperbook{bottom:-8.5cqw}
-.exhibit:has(.pendulum,.cell-size,.dispersion) figcaption{margin-top:8.5cqw}
+.exhibit:has(.pendulum,.cell-size,.dispersion,.shadows,.thunder) .paperbook{bottom:-8.5cqw}
+.exhibit:has(.pendulum,.cell-size,.dispersion,.shadows,.thunder) figcaption{margin-top:8.5cqw}
 .pendulum b{position:relative;top:-8px}
 .echo-wave,.sap-flow{opacity:0}
 .detail .art:not(:has(figcaption)){padding-bottom:5cqw}
 .detail .art:not(:has(figcaption))::after{content:"";grid-row:2;height:3cqw}
+.detail .art:has(.replay){padding-bottom:0}
+.detail .art:has(.replay)::after{display:none}
+.replay{justify-self:center;grid-row:2;margin-top:6cqw;padding:9px 16px;color:#185841;background:none;border:0;cursor:pointer;font:16px var(--sans)}
+.replay:hover{text-decoration:underline;text-underline-offset:4px}
 .detail .compare{width:88%;margin:0 auto}
 .detail .art figcaption{background:#fffdf2e8;border:1px solid var(--line);border-radius:6px;padding:10px 17px;gap:16px;width:94%;margin:6cqw auto 0}
 .detail .compare figcaption{width:100%}
@@ -321,7 +326,9 @@ footer{
   .detail .compare{width:100%}
   .detail .art figcaption{margin:7cqw auto 0;width:100%;padding:8px;gap:9px}
   .turn>span{width:42px}
-  .detail .art:not(:has(figcaption)){padding-bottom:6cqw}
+  .detail .art:not(:has(figcaption,.replay)){padding-bottom:6cqw}
+  .detail .art .replay{margin-top:8cqw}
+  .detail .compare input{order:2;flex-basis:100%}
 }
 @media(max-width:620px){
   .exhibit:has(.dispersion){grid-template-rows:auto auto auto}
@@ -331,6 +338,12 @@ footer{
 .narrow .exchange{transform:scale(.38,.78)}
 @media(prefers-reduced-motion:no-preference){
   .detail .art.waiting svg *{animation-play-state:paused}
+  .pupil{animation:constrict 1.8s ease-in-out}
+  .surfacing{animation:surface 1.5s ease-out}
+  .breath{animation:pressure .3s;--wait:1.2s}
+  .exhale,.inhale{stroke-dasharray:60;animation:breathe .8s ease-out;--wait:1.5s}
+  .inhale{--wait:2.3s}
+  .tide{animation:tide 3.5s ease-in-out}
   .trace{stroke-dasharray:1;animation:trace var(--duration,.72s) linear both}
   .rise{animation:rise .55s ease-out both}
   .light-up{animation:pressure .55s both;--wait:.8s}
@@ -357,6 +370,11 @@ footer{
     animation-fill-mode:both;
   }
 }
+@media(prefers-reduced-motion:reduce){.replay{display:none}}
+@keyframes constrict{from{rx:29px}}
+@keyframes surface{from{transform:translate(-17px,40px) rotate(-5deg)}}
+@keyframes breathe{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+@keyframes tide{from{transform:translateY(51px)}}
 @keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes rise{from{opacity:0;transform:translateY(var(--height,18px))}}
 @keyframes float-up{0%{transform:translateY(23px)}40%{transform:translateY(-5px)}70%{transform:translateY(2px)}}
