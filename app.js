@@ -199,7 +199,7 @@
       art.innerHTML = card.svg;
       import("three").then(THREE => {
         if (art.isConnected) showModel(THREE, art, card);
-      });
+      }).catch(() => {});
     }
   };
 
@@ -692,7 +692,9 @@
 
   function showModel(T, art, card) {
     const readout = $(".readout");
-    const renderer = new T.WebGLRenderer({ alpha: true, antialias: true });
+    let renderer;
+    try { renderer = new T.WebGLRenderer({ alpha: true, antialias: true }); }
+    catch { return; }
     const width = Math.min(art.clientWidth || 560, 560) * devicePixelRatio;
     renderer.setSize(width, width * 5 / 8, false);
     const canvas = renderer.domElement;
@@ -734,7 +736,8 @@
       });
       group.clear();
     }
-    closeModel = () => { dispose(scene); renderer.dispose(); };
+    let stop;
+    closeModel = () => { stop?.(); dispose(scene); renderer.dispose(); };
 
     function methane() {
       readout.innerHTML = "<i>H–C–H</i><strong>≈ 109.5°</strong>";
@@ -877,6 +880,7 @@
       };
       latitude.onchange();
       const pause = animate(art, dt => spin(dt * .4));
+      stop = pause;
       return delta => { pause(); spin(delta); };
     }
 
